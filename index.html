@@ -213,6 +213,7 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
         <p style="margin-top:.8rem"><button class="btn" type="button" id="export">Export backup</button><label class="btn ghost" for="import" style="display:inline-block;margin:0 0 0 .5rem;cursor:pointer">Import backup</label><input id="import" type="file" accept="application/json,.json" hidden></p>
         <p class="note" id="b-msg" role="status"></p>
       </div></div>
+      <p class="note" id="sync-status" role="status">Not signed in. Your data stays on this device.</p>
       <p class="note" id="storage-warn" hidden>Saving is blocked in this browser (private mode or storage turned off). Your entries will be lost when you close the page, so export a backup before leaving.</p>
     </div></div>
 
@@ -335,6 +336,7 @@ document.getElementById('share').addEventListener('click',async()=>{
   </form>
   <p class="note" id="auth-msg" role="status"></p>
   <button class="linkbtn" type="button" id="auth-switch">Create an account</button>
+  <button class="linkbtn" type="button" id="auth-forgot" style="margin-left:1rem">Forgot password?</button>
   <button class="linkbtn" type="button" id="auth-close" style="float:right">Close</button>
 </dialog>
 <script>
@@ -360,6 +362,17 @@ document.getElementById('share').addEventListener('click',async()=>{
   };
   function stamp(el,ok){
     el.textContent=ok?'Saved on this device at '+new Date().toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'})+'.':'Could not save. Storage is blocked in this browser. Export a backup before you leave.';
+  }
+  function cloud(){var c=window.MySelfCloud;return c&&c.user?c:null}
+  function cloudSave(kind,it){var c=cloud();if(c)c.save(kind,it).catch(function(){$('sync-status').textContent='A change could not reach your account. It is saved on this device.'})}
+  function cloudDelete(kind,id){var c=cloud();if(c)c.remove(kind,id).catch(function(){$('sync-status').textContent='A delete could not reach your account. Try again when you are online.'})}
+  function authMsg(code){
+    var m={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.',
+      'auth/email-already-in-use':'That email already has an account. Try logging in.','auth/weak-password':'Use a password with at least 8 characters.',
+      'auth/invalid-email':'That email address does not look right.','auth/network-request-failed':'No connection. Check your data or Wi-Fi and try again.',
+      'auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/operation-not-allowed':'Email sign-in is not turned on in Firebase yet.',
+      'auth/unauthorized-domain':'This website address is not authorised in Firebase yet.'};
+    return m[code]||'Something went wrong ('+(code||'unknown')+'). Try again.';
   }
   var menu=$('menu'),mbtn=$('menu-btn');
   function closeMenu(){menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false')}
@@ -397,16 +410,16 @@ document.getElementById('share').addEventListener('click',async()=>{
     list.forEach(function(p){
       box.appendChild(item(p.title,p.plat+' · '+fmt(p.when),[
         ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus()}],
-        ['Delete',function(){if(editPost===p.id)resetPost();stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
+        ['Delete',function(){if(editPost===p.id)resetPost();cloudDelete('posts',p.id);stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
       ]));
     });
   }
   $('p-cancel').addEventListener('click',resetPost);
   $('post-form').addEventListener('submit',function(e){
-    e.preventDefault();var l=store.get('myself.posts'),t=$('p-title').value.trim();
-    if(editPost){l=l.map(function(x){return x.id===editPost?{id:x.id,title:t,plat:$('p-plat').value,when:$('p-when').value}:x})}
-    else l.push({id:Date.now(),title:t,plat:$('p-plat').value,when:$('p-when').value});
-    var ok=store.set('myself.posts',l);resetPost();drawPosts();stamp($('p-status'),ok);
+    e.preventDefault();var l=store.get('myself.posts');
+    var it={id:editPost||Date.now(),title:$('p-title').value.trim(),plat:$('p-plat').value,when:$('p-when').value};
+    if(editPost){l=l.map(function(x){return x.id===editPost?it:x})}else l.push(it);
+    var ok=store.set('myself.posts',l);cloudSave('posts',it);resetPost();drawPosts();stamp($('p-status'),ok);
   });
 
   /* Diary (draft autosaves while you type) */
@@ -423,7 +436,7 @@ document.getElementById('share').addEventListener('click',async()=>{
       var pp=document.createElement('p');pp.textContent=en.text;l.appendChild(sm);l.appendChild(pp);d.appendChild(l);
       var g=document.createElement('div');
       [['Edit',function(){editDiary=en.id;$('d-text').value=en.text;$('d-submit').textContent='Update entry';$('d-cancel').hidden=false;$('d-text').focus()}],
-       ['Delete',function(){if(editDiary===en.id)resetDiary();stamp($('d-status'),store.set('myself.diary',store.get('myself.diary').filter(function(z){return z.id!==en.id})));drawDiary()}]
+       ['Delete',function(){if(editDiary===en.id)resetDiary();cloudDelete('diary',en.id);stamp($('d-status'),store.set('myself.diary',store.get('myself.diary').filter(function(z){return z.id!==en.id})));drawDiary()}]
       ].forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.addEventListener('click',a[1]);g.appendChild(x);g.appendChild(document.createTextNode(' '))});
       d.appendChild(g);box.appendChild(d);
     });
@@ -431,10 +444,10 @@ document.getElementById('share').addEventListener('click',async()=>{
   $('d-text').addEventListener('input',function(){if(!editDiary)setDraft(this.value)});
   $('d-cancel').addEventListener('click',function(){resetDiary();$('d-text').value=getDraft()});
   $('diary-form').addEventListener('submit',function(e){
-    e.preventDefault();var l=store.get('myself.diary'),t=$('d-text').value.trim();
-    if(editDiary){l=l.map(function(x){return x.id===editDiary?{id:x.id,text:t}:x})}
-    else l.push({id:Date.now(),text:t});
-    var ok=store.set('myself.diary',l);
+    e.preventDefault();var l=store.get('myself.diary');
+    var it={id:editDiary||Date.now(),text:$('d-text').value.trim()};
+    if(editDiary){l=l.map(function(x){return x.id===editDiary?it:x})}else l.push(it);
+    var ok=store.set('myself.diary',l);cloudSave('diary',it);
     if(ok&&!editDiary)setDraft('');
     resetDiary();drawDiary();stamp($('d-status'),ok);
   });
@@ -468,10 +481,10 @@ document.getElementById('share').addEventListener('click',async()=>{
         var posts=store.get('myself.posts'),diary=store.get('myself.diary'),np=0,nd=0;
         var pid={},did={};posts.forEach(function(x){pid[x.id]=1});diary.forEach(function(x){did[x.id]=1});
         (Array.isArray(d.posts)?d.posts:[]).forEach(function(x){
-          if(x&&typeof x.id==='number'&&typeof x.title==='string'&&typeof x.plat==='string'&&typeof x.when==='string'&&!pid[x.id]){posts.push({id:x.id,title:x.title.slice(0,120),plat:x.plat.slice(0,30),when:x.when.slice(0,16)});pid[x.id]=1;np++}
+          if(x&&typeof x.id==='number'&&typeof x.title==='string'&&typeof x.plat==='string'&&typeof x.when==='string'&&!pid[x.id]){var it={id:x.id,title:x.title.slice(0,120),plat:x.plat.slice(0,30),when:x.when.slice(0,16)};posts.push(it);cloudSave('posts',it);pid[x.id]=1;np++}
         });
         (Array.isArray(d.diary)?d.diary:[]).forEach(function(x){
-          if(x&&typeof x.id==='number'&&typeof x.text==='string'&&!did[x.id]){diary.push({id:x.id,text:x.text.slice(0,2000)});did[x.id]=1;nd++}
+          if(x&&typeof x.id==='number'&&typeof x.text==='string'&&!did[x.id]){var it={id:x.id,text:x.text.slice(0,2000)};diary.push(it);cloudSave('diary',it);did[x.id]=1;nd++}
         });
         var ok=store.set('myself.posts',posts)&&store.set('myself.diary',diary);
         $('b-msg').textContent=ok?'Restored '+np+' posts and '+nd+' diary entries. Existing items were kept.':'Could not save the restored items. Storage is blocked in this browser.';
@@ -507,21 +520,111 @@ document.getElementById('share').addEventListener('click',async()=>{
     $('auth-title').textContent=login?'Log in':'Sign up';
     $('auth-submit').textContent=login?'Log in':'Create account';
     $('auth-switch').textContent=login?'Create an account':'I already have an account';
-    $('a-pass').autocomplete=login?'current-password':'new-password';$('auth-msg').textContent='';
+    $('a-pass').autocomplete=login?'current-password':'new-password';$('auth-msg').textContent='';$('auth-forgot').hidden=!login;
   }
   function openAuth(m){setMode(m||'login');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
-  $('open-auth').addEventListener('click',function(){openAuth('login')});
-  $('menu-auth').addEventListener('click',function(e){e.preventDefault();closeMenu();openAuth('login')});
+  function authClick(){
+    var c=cloud();
+    if(c){if(confirm('Log out? Your calendar and diary stay safe in your account and come back when you log in.'))c.logout();return}
+    openAuth('login');
+  }
+  $('open-auth').addEventListener('click',authClick);
+  $('menu-auth').addEventListener('click',function(e){e.preventDefault();closeMenu();authClick()});
   $('auth-switch').addEventListener('click',function(){setMode(mode==='login'?'signup':'login')});
   $('auth-close').addEventListener('click',function(){dlg.close()});
   $('auth-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    $('auth-msg').textContent='Accounts are not live yet, so nothing was sent. Email hello@myself.example to join the waitlist.';
+    e.preventDefault();var c=window.MySelfCloud,msg=$('auth-msg'),btn=$('auth-submit');
+    if(!c||!c.enabled){msg.textContent='Cloud accounts are not connected yet. Nothing was sent.';return}
+    btn.disabled=true;msg.textContent='Please wait...';
+    c[mode==='login'?'login':'signup']($('a-email').value.trim(),$('a-pass').value)
+      .then(function(){msg.textContent='';$('auth-form').reset();dlg.close()})
+      .catch(function(err){msg.textContent=authMsg(err&&err.code)})
+      .then(function(){btn.disabled=false});
   });
+  $('auth-forgot').addEventListener('click',function(){
+    var c=window.MySelfCloud,em=$('a-email').value.trim(),msg=$('auth-msg');
+    if(!c||!c.enabled){msg.textContent='Cloud accounts are not connected yet.';return}
+    if(!em){msg.textContent='Type your email above first, then tap Forgot password.';return}
+    c.reset(em).then(function(){msg.textContent='If that email has an account, a reset link is on its way.'}).catch(function(err){msg.textContent=authMsg(err&&err.code)});
+  });
+
+  /* Hooks the cloud module calls */
+  window.MySelfApp={
+    local:function(kind){return store.get('myself.'+kind)},
+    setList:function(kind,list){
+      var k='myself.'+kind,prev=store.get(k);
+      if(prev.length>list.length)store.set(k+'.prev',prev);
+      store.set(k,list);if(kind==='posts')drawPosts();else drawDiary();dash();
+    },
+    syncStatus:function(t){$('sync-status').textContent=t},
+    authUI:function(u){
+      $('open-auth').textContent=u?'Log out':'Log in';
+      $('menu-auth').textContent=u?'Log out':'Login / Sign up';
+      $('sync-status').textContent=u?'Signed in as '+u.email+'. Connecting...':'Not signed in. Your data stays on this device.';
+      if(u&&dlg.open)dlg.close();
+    },
+    clearLocal:function(){
+      ['posts','diary','draft'].forEach(function(n){try{localStorage.removeItem('myself.'+n);localStorage.removeItem('myself.'+n+'.prev')}catch(e){}});
+      resetPost();resetDiary();drawPosts();drawDiary();dash();
+    }
+  };
 
   $("d-text").value=getDraft();
   drawPosts();drawDiary();route();
 })();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* Paste your Firebase web app config here (Project settings > General > Your apps). */
+const firebaseConfig={
+  apiKey:"PASTE_API_KEY",
+  authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+  projectId:"PASTE_PROJECT_ID",
+  appId:"PASTE_APP_ID"
+};
+
+const enabled=!/^PASTE/.test(firebaseConfig.apiKey);
+const cloud={enabled:enabled,user:null};
+window.MySelfCloud=cloud;
+
+if(enabled){
+  const app=initializeApp(firebaseConfig),auth=getAuth(app);
+  let db;
+  try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+  catch(e){db=getFirestore(app)}
+  const ref=(kind)=>collection(db,"users",cloud.user.uid,kind);
+  cloud.save=(kind,it)=>setDoc(doc(db,"users",cloud.user.uid,kind,String(it.id)),it);
+  cloud.remove=(kind,id)=>deleteDoc(doc(db,"users",cloud.user.uid,kind,String(id)));
+  cloud.login=(e,p)=>signInWithEmailAndPassword(auth,e,p);
+  cloud.signup=(e,p)=>createUserWithEmailAndPassword(auth,e,p);
+  cloud.reset=(e)=>sendPasswordResetEmail(auth,e);
+  cloud.logout=()=>signOut(auth);
+
+  let unsubs=[];
+  onAuthStateChanged(auth,async(user)=>{
+    unsubs.forEach(u=>u());unsubs=[];
+    const App=window.MySelfApp;
+    if(!user){const had=cloud.user;cloud.user=null;App.authUI(null);if(had)App.clearLocal();return}
+    cloud.user=user;App.authUI(user);
+    /* Upload what is already on this device first, so nothing is lost. */
+    try{
+      const uploads=["posts","diary"].flatMap(k=>App.local(k).map(it=>cloud.save(k,it)));
+      await Promise.race([Promise.all(uploads),new Promise(res=>setTimeout(res,8000))]);
+    }catch(err){
+      App.syncStatus("Signed in, but cloud saving failed ("+(err.code||"error")+"). Check your Firestore rules. Your data stays on this device.");
+      return;
+    }
+    ["posts","diary"].forEach(kind=>{
+      unsubs.push(onSnapshot(ref(kind),(snap)=>{
+        App.setList(kind,snap.docs.map(d=>d.data()));
+        App.syncStatus("Signed in as "+user.email+". Your calendar and diary sync across devices.");
+      },(err)=>App.syncStatus("Could not read from your account ("+(err.code||"error")+"). Your data stays on this device.")));
+    });
+  });
+}
 </script>
 </body>
 </html>
