@@ -14,7 +14,7 @@ Plan, post and grow your content from one place. My Self is a social media plann
 | Media library | Add photos and videos to preview them (stays on your device, clears on close) |
 | Link in bio | Edit your name and three links and see the page update live |
 | Influencers | Sample creator groups only |
-| Login / Sign up | Email and password accounts with password reset, powered by Firebase |
+| Login / Sign up | Sign in with Google, or use email and password with password reset, powered by Firebase |
 
 When you are logged in, your calendar and diary sync across your devices. When you are not, they save on your device only.
 
@@ -56,7 +56,7 @@ To log in from localhost, add `localhost` to Authentication, Settings, Authorize
 ## Firebase setup
 
 1. Create a Firebase project and add a web app.
-2. Turn on Email/Password under Authentication, Sign-in method.
+2. Turn on Email/Password and Google under Authentication, Sign-in method. For Google, set a public-facing name and a support email.
 3. Create a Firestore database.
 4. Paste your web app config into the `firebaseConfig` object near the bottom of `index.html`.
 5. Publish these Firestore rules (merge them into your existing rules if the project is shared):
