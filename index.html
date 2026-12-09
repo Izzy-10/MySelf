@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Self | Plan, post and grow from one dashboard</title>
+<meta name="description" content="My Self helps South African creators, brands and agencies schedule, publish and track content from one dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --panel:#F4F4F5; --line:#E2E2E4;
+  --gold:#D9A93E; --gold-soft:#C99A2E; --gold-ink:#8A6410;
+  --text:#111111; --muted:#5E5E63;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --panel:#141416; --line:#2A2A2E;
+    --gold:#D9A93E; --gold-soft:#8C6D25; --gold-ink:#E0B14A;
+    --text:#F5F5F5; --muted:#A1A1A8;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:.94rem;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--gold-ink)}
+.btn{display:inline-block;background:var(--gold);color:#1A1307;font-weight:600;text-decoration:none;padding:.7rem 1.3rem;border-radius:999px;border:0;cursor:pointer;font-size:.92rem}
+.btn:hover{background:#E8BB55}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--gold-soft);margin-left:.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:3.5rem 0 4.5rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:34rem;margin:1.25rem 0 2rem}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+.week h2{font-family:var(--display);font-size:1rem;font-weight:700;margin-bottom:.75rem;color:var(--muted)}
+.slot{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .25rem;border-top:1px solid var(--line);font-size:.86rem}
+.slot:first-of-type{border-top:0}
+.slot b{font-weight:600}
+.slot span{color:var(--muted);white-space:nowrap}
+.slot em{font-style:normal;color:var(--gold-ink)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin-bottom:2rem;max-width:30rem}
+.row{display:grid;grid-template-columns:14rem 1fr;gap:2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.row h3{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--gold-ink)}
+.row p{color:var(--muted);max-width:38rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:320px}
+.grid3 div{aspect-ratio:1;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:end;padding:.4rem;font-size:.7rem;color:var(--muted)}
+.grid3 .g{background:linear-gradient(145deg,var(--gold),var(--gold-soft));color:#1A1307;border:0;font-weight:600}
+.bio{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.5rem;max-width:340px;text-align:center}
+.bio .av{width:64px;height:64px;border-radius:50%;background:var(--gold);margin:0 auto .75rem}
+.bio a{display:block;margin-top:.6rem;padding:.7rem;border:1px solid var(--gold-soft);border-radius:12px;text-decoration:none}
+.bio a:hover{background:var(--line)}
+.bio small{color:var(--muted)}
+.cta{text-align:left}
+.cta p{color:var(--muted);margin:-1rem 0 1.75rem}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--muted)}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.55rem;letter-spacing:.18em;color:var(--text)}
+.brand span{color:var(--gold-ink)}
+.tag{font-size:1rem;line-height:1.5;max-width:30rem;margin:.9rem 0 1.1rem}
+.status{display:flex;align-items:center;gap:.7rem;color:var(--text);margin-bottom:1.5rem}
+.dot{width:14px;height:14px;border-radius:50%;background:#E5604D;flex:none}
+.fbtns{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.5rem}
+.fbtns .btn{font-size:.95rem;padding:.8rem 1.3rem;border-radius:16px;font-family:inherit}
+.fbtns .btn.ghost{margin:0;color:var(--gold-ink);border:1px solid var(--gold-soft);font-weight:600}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.fcols h4{font-weight:500;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:1rem}
+.fcols a{display:block;color:var(--text);text-decoration:none;font-size:.98rem;padding:.45rem 0}
+.fcols a:hover{color:var(--gold-ink)}
+.legal{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem;font-size:.85rem}
+.legal p+p{margin-top:.4rem}
+@media (max-width:760px){
+  .hero,.split{grid-template-columns:1fr;gap:2rem}
+  .row{grid-template-columns:1fr;gap:.4rem}
+  .btn.ghost{margin:.75rem 0 0}
+}
+.hbtns{display:flex;gap:.6rem;align-items:center}
+.hbtns .btn{padding:.55rem 1.1rem;font-size:.88rem}
+.menu-btn{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font:inherit;font-size:.88rem;cursor:pointer}
+.menu-btn:hover{border-color:var(--gold-soft)}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.4rem 0 .8rem}
+.menu.open{display:block}
+.menu a{display:block;padding:.75rem .25rem;text-decoration:none;color:var(--text);font-size:.98rem;border-top:1px solid var(--line)}
+.menu a:first-child{border-top:0}
+.menu a:hover,.menu a[aria-current="page"]{color:var(--gold-ink)}
+.view{display:none}.view.active{display:block}
+.page{padding:2rem 0 4rem}
+.page .lead{color:var(--muted);max-width:34rem;margin:-1rem 0 1.5rem}
+input,textarea,select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;font:inherit;font-size:.92rem}
+textarea{min-height:130px;resize:vertical}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.8rem 0 .3rem}
+.form{max-width:30rem}
+.form .btn{margin-top:1rem}
+.list{margin-top:1.5rem;max-width:40rem}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding:.8rem 0;border-top:1px solid var(--line)}
+.item small{color:var(--muted);display:block}
+.item p{white-space:pre-wrap;margin-top:.25rem}
+.item button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
+.item button:hover{color:var(--gold-ink)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:1.5rem}
+.mgrid div{aspect-ratio:1;border-radius:10px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--muted);padding:.4rem;text-align:center}
+.mgrid img,.mgrid video{width:100%;height:100%;object-fit:cover}
+.empty{color:var(--muted);margin-top:1.25rem}
+.note{color:var(--muted);font-size:.85rem;margin-top:1rem;max-width:34rem}
+dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:1.5rem;max-width:380px;width:calc(100% - 2rem)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
+.linkbtn{background:none;border:0;color:var(--gold-ink);font:inherit;font-size:.88rem;cursor:pointer;padding:0;margin-top:1rem;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">My Self</a>
+    <div class="hbtns">
+      <button class="btn" type="button" id="open-auth">Log in</button>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main menu">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#calendar">Calendar and scheduling</a>
+      <a href="#media">Media library</a>
+      <a href="#link-in-bio">Link in bio</a>
+      <a href="#influencers">Influencers</a>
+      <a href="#diary">My Diary</a>
+      <a href="#login" id="menu-auth">Login / Sign up</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="view active" id="v-home">
+    <div class="hero">
+      <div>
+        <h1>Plan it. Post it. Grow it.</h1>
+        <p>My Self helps South African creators, brands and agencies schedule, publish and track content from one dashboard, so you stop juggling five apps.</p>
+        <a class="btn" href="#start">Start free</a><a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <div class="week" aria-label="Example posting schedule">
+        <h2>This week on My Self</h2>
+        <div class="slot"><b>Sim Wear drop teaser</b><span>Instagram, Fri 18:00</span></div>
+        <div class="slot"><b>Amapiano Friday reel</b><span>TikTok, Fri 20:30</span></div>
+        <div class="slot"><b>Behind the stitching</b><span>YouTube Shorts, Sat 10:00</span></div>
+        <div class="slot"><b>New collection pin</b><span>Pinterest, Sun 09:00</span></div>
+        <div class="slot"><b>Monday motivation</b><span>LinkedIn, Mon 07:30</span></div>
+        <div class="slot"><em>Best time to post found for each account</em></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2 class="title">Everything you post, in one place</h2>
+      <div class="row"><h3>Post everywhere</h3><p>Schedule once and auto-publish to Instagram, Facebook, TikTok, Pinterest, LinkedIn, Threads, YouTube Shorts and Snapchat.</p></div>
+      <div class="row"><h3>See it before it goes live</h3><p>Keep every photo and video in a shared media library, and preview your Instagram grid before you publish.</p></div>
+      <div class="row"><h3>One link, every sale</h3><p>Build a Link in Bio page with shoppable links and click tracking, so you know what people tap.</p></div>
+      <div class="row"><h3>Know what works</h3><p>See how each post performed, get best-time-to-post suggestions, and use AI to draft captions and hashtags.</p></div>
+      <div class="row"><h3>Work with creators</h3><p>Find influencers, run campaigns and track results without leaving the dashboard.</p></div>
+    </section>
+
+    <section id="grid">
+      <div class="split">
+        <div>
+          <h2 class="title">Plan your grid like a gallery</h2>
+          <p style="color:var(--muted);max-width:30rem">Drag posts around, spot the gaps and keep your feed looking sharp. The gold tiles are posts scheduled for this week.</p>
+        </div>
+        <div class="grid3" role="img" aria-label="Example 3 by 3 Instagram grid with 4 scheduled posts">
+          <div class="g">Fri</div><div>Posted</div><div>Posted</div>
+          <div>Posted</div><div class="g">Sat</div><div>Posted</div>
+          <div class="g">Sun</div><div>Posted</div><div class="g">Mon</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bio">
+      <div class="split">
+        <div class="bio">
+          <div class="av" aria-hidden="true"></div>
+          <b>Your Brand</b><br><small>Durban, South Africa</small>
+          <a href="#bio">Shop the new drop</a>
+          <a href="#bio">Latest playlist</a>
+          <a href="#bio">Book a collab</a>
+        </div>
+        <div>
+          <h2 class="title">A link that sells</h2>
+          <p style="color:var(--muted);max-width:30rem">Send people from your bio to the exact product, playlist or booking page they came for, and see which link they tapped.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="cta">
+      <h2 class="title">Your content calendar, sorted</h2>
+      <p>Free to start. No card needed.</p>
+      <a class="btn" href="mailto:hello@myself.example?subject=Join%20My%20Self">Join the waitlist</a>
+    </section>
+    </div>
+
+    <div class="view" id="v-dashboard"><div class="page">
+      <h2 class="title">Dashboard</h2>
+      <p class="lead">Your week at a glance. These numbers come from what you add in this browser.</p>
+      <div class="row"><h3>Scheduled posts</h3><p id="d-count">0</p></div>
+      <div class="row"><h3>Next post</h3><p id="d-next">Nothing scheduled yet. Add one in Calendar and scheduling.</p></div>
+      <div class="row"><h3>Diary entries</h3><p id="d-diary">0</p></div>
+      <div class="row"><h3>Backup</h3><div>
+        <p>Download a copy of your calendar and diary, or restore one.</p>
+        <p style="margin-top:.8rem"><button class="btn" type="button" id="export">Export backup</button><label class="btn ghost" for="import" style="display:inline-block;margin:0 0 0 .5rem;cursor:pointer">Import backup</label><input id="import" type="file" accept="application/json,.json" hidden></p>
+        <p class="note" id="b-msg" role="status"></p>
+      </div></div>
+      <p class="note" id="storage-warn" hidden>Saving is blocked in this browser (private mode or storage turned off). Your entries will be lost when you close the page, so export a backup before leaving.</p>
+    </div></div>
+
+    <div class="view" id="v-calendar"><div class="page">
+      <h2 class="title">Calendar and scheduling</h2>
+      <p class="lead">Plan a post and pick when it goes out.</p>
+      <form class="form" id="post-form">
+        <label for="p-title">Post idea</label><input id="p-title" required maxlength="120" placeholder="Sim Wear drop teaser">
+        <label for="p-plat">Platform</label>
+        <select id="p-plat"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Pinterest</option><option>LinkedIn</option><option>Threads</option><option>YouTube Shorts</option><option>Snapchat</option></select>
+        <label for="p-when">Date and time</label><input id="p-when" type="datetime-local" required>
+        <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
+        <p class="note" id="p-status" role="status"></p>
+      </form>
+      <div class="list" id="post-list"></div>
+      <p class="note">Posts save on this device automatically. Auto-publishing and syncing across devices come with accounts.</p>
+    </div></div>
+
+    <div class="view" id="v-media"><div class="page">
+      <h2 class="title">Media library</h2>
+      <p class="lead">Add photos and videos for your next posts.</p>
+      <label for="m-file">Choose files</label><input id="m-file" type="file" accept="image/*,video/*" multiple>
+      <div class="mgrid" id="m-grid"></div>
+      <p class="empty" id="m-empty">No media yet.</p>
+      <p class="note">Files stay on your device and clear when you close the page. Cloud storage comes later.</p>
+    </div></div>
+
+    <div class="view" id="v-link-in-bio"><div class="page">
+      <h2 class="title">Link in bio</h2>
+      <p class="lead">Edit the fields and watch your page update.</p>
+      <div class="split">
+        <div class="form">
+          <label for="b-name">Name</label><input id="b-name" value="Your Brand" maxlength="40">
+          <label for="b-1">Link 1</label><input id="b-1" value="Shop the new drop" maxlength="40">
+          <label for="b-2">Link 2</label><input id="b-2" value="Latest playlist" maxlength="40">
+          <label for="b-3">Link 3</label><input id="b-3" value="Book a collab" maxlength="40">
+        </div>
+        <div class="bio">
+          <div class="av" aria-hidden="true"></div>
+          <b id="bp-name">Your Brand</b><br><small>Durban, South Africa</small>
+          <a href="#link-in-bio" id="bp-1">Shop the new drop</a>
+          <a href="#link-in-bio" id="bp-2">Latest playlist</a>
+          <a href="#link-in-bio" id="bp-3">Book a collab</a>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="view" id="v-influencers"><div class="page">
+      <h2 class="title">Influencers</h2>
+      <p class="lead">Find creators to work with. These are sample profiles.</p>
+      <div class="row"><h3>Amapiano and dance</h3><p>TikTok and Instagram Reels creators in Durban and Johannesburg.</p></div>
+      <div class="row"><h3>Streetwear and style</h3><p>Fashion creators who show outfits, drops and styling tips.</p></div>
+      <div class="row"><h3>Food and lifestyle</h3><p>Home cooks and shisanyama fans who share recipes and spots.</p></div>
+      <div class="row"><h3>Tech and study</h3><p>Student developers and learning creators on YouTube Shorts and LinkedIn.</p></div>
+      <p class="note">Real creator matching and campaign tracking are not live yet.</p>
+    </div></div>
+
+    <div class="view" id="v-diary"><div class="page">
+      <h2 class="title">My Diary</h2>
+      <p class="lead">Write down your day, your ideas and your content plans.</p>
+      <form class="form" id="diary-form">
+        <label for="d-text">Today</label><textarea id="d-text" required maxlength="2000" placeholder="Good food, good music, a great movie..."></textarea>
+        <button class="btn" type="submit" id="d-submit">Save entry</button> <button class="linkbtn" type="button" id="d-cancel" hidden>Cancel edit</button>
+        <p class="note" id="d-status" role="status"></p>
+      </form>
+      <div class="list" id="diary-list"></div>
+      <p class="note">Your draft saves as you type, and entries stay on this device. Use Export backup on the Dashboard to keep a copy.</p>
+    </div></div>
+  </main>
+
+  <footer>
+    <div class="brand">MY <span>SELF</span></div>
+    <p class="tag">Made in South Africa. Plan, post and grow your content from one place.</p>
+    <p class="status"><i class="dot" aria-hidden="true"></i>Available for projects &amp; collaborations</p>
+    <div class="fbtns">
+      <a class="btn" href="#top">About My Self &rarr;</a>
+      <button class="btn ghost" type="button" id="share">Share My Self</button>
+    </div>
+    <div class="fcols">
+      <nav aria-label="Pages">
+        <h4>Pages</h4>
+        <a href="#top">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#calendar">Calendar and scheduling</a>
+        <a href="#media">Media library</a>
+        <a href="#link-in-bio">Link in bio</a>
+        <a href="#influencers">Influencers</a>
+        <a href="#diary">My Diary</a>
+      </nav>
+      <nav aria-label="Connect">
+        <h4>Connect</h4>
+        <a href="https://www.tiktok.com/@sizwesibiya7" target="_blank" rel="noopener">Follow me on TikTok</a>
+        <a href="https://www.instagram.com/mudes2026" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/sizwe.sbiya.5439" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://wa.me/qr/FZLHEACFAODGC1" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>&copy; 2026 My Self. All rights reserved.</p>
+      <p>Built by Sizwe Sicelimpilo Sibiya &middot; Durban, South Africa</p>
+    </div>
+  </footer>
+</div>
+<script>
+document.getElementById('share').addEventListener('click',async()=>{
+  const data={title:'My Self',text:'Plan, post and grow from one dashboard.',url:location.href};
+  try{
+    if(navigator.share){await navigator.share(data);}
+    else{await navigator.clipboard.writeText(location.href);alert('Link copied');}
+  }catch(e){}
+});
+</script>
+<dialog id="auth" aria-labelledby="auth-title">
+  <h2 id="auth-title">Log in</h2>
+  <p class="note" style="margin-top:0">Welcome back to My Self.</p>
+  <form id="auth-form">
+    <label for="a-email">Email</label><input id="a-email" type="email" required autocomplete="email">
+    <label for="a-pass">Password</label><input id="a-pass" type="password" required minlength="8" autocomplete="current-password">
+    <button class="btn" type="submit" id="auth-submit">Log in</button>
+  </form>
+  <p class="note" id="auth-msg" role="status"></p>
+  <button class="linkbtn" type="button" id="auth-switch">Create an account</button>
+  <button class="linkbtn" type="button" id="auth-close" style="float:right">Close</button>
+</dialog>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var views=['dashboard','calendar','media','link-in-bio','influencers','diary'];
+  var storageOK=true;
+  try{localStorage.setItem('myself.test','1');localStorage.removeItem('myself.test')}catch(e){storageOK=false}
+  var store={
+    get:function(k){
+      var raw=null;
+      try{raw=localStorage.getItem(k)}catch(e){return []}
+      if(!raw)return [];
+      try{var v=JSON.parse(raw);return Array.isArray(v)?v:[]}
+      catch(e){try{localStorage.setItem(k+'.corrupt',raw)}catch(_){}return []}
+    },
+    set:function(k,v){
+      try{localStorage.setItem(k,JSON.stringify(v));
+        if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+        return true}
+      catch(e){var w=$('storage-warn');if(w)w.hidden=false;return false}
+    }
+  };
+  function stamp(el,ok){
+    el.textContent=ok?'Saved on this device at '+new Date().toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'})+'.':'Could not save. Storage is blocked in this browser. Export a backup before you leave.';
+  }
+  var menu=$('menu'),mbtn=$('menu-btn');
+  function closeMenu(){menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false')}
+  mbtn.addEventListener('click',function(){var o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==mbtn)closeMenu()});
+
+  function route(){
+    var h=location.hash.slice(1),v=views.indexOf(h)>-1?h:'home';
+    document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-'+v)});
+    menu.querySelectorAll('a').forEach(function(a){a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page')});
+    closeMenu();
+    if(v==='home'&&h&&h!=='top'&&h!=='login'){var t=$(h);if(t)t.scrollIntoView()}else{window.scrollTo(0,0)}
+    if(v==='dashboard')dash();
+  }
+  addEventListener('hashchange',route);
+
+  function fmt(iso){try{return new Date(iso).toLocaleString('en-ZA',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}}
+  function item(main,sub,actions){
+    var d=document.createElement('div');d.className='item';
+    var l=document.createElement('div'),b=document.createElement('b');b.textContent=main;l.appendChild(b);
+    var sm=document.createElement('small');sm.textContent=sub;l.appendChild(sm);d.appendChild(l);
+    var g=document.createElement('div');
+    actions.forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.addEventListener('click',a[1]);g.appendChild(x);g.appendChild(document.createTextNode(' '))});
+    d.appendChild(g);return d;
+  }
+  function empty(box,t){var e=document.createElement('p');e.className='empty';e.textContent=t;box.appendChild(e)}
+
+  /* Calendar */
+  var editPost=null;
+  function resetPost(){editPost=null;$('post-form').reset();$('p-submit').textContent='Schedule post';$('p-cancel').hidden=true}
+  function drawPosts(){
+    var list=store.get('myself.posts').sort(function(a,b){return a.when<b.when?-1:1}),box=$('post-list');box.innerHTML='';
+    if(!list.length)empty(box,'No posts scheduled yet.');
+    list.forEach(function(p){
+      box.appendChild(item(p.title,p.plat+' · '+fmt(p.when),[
+        ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus()}],
+        ['Delete',function(){if(editPost===p.id)resetPost();stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
+      ]));
+    });
+  }
+  $('p-cancel').addEventListener('click',resetPost);
+  $('post-form').addEventListener('submit',function(e){
+    e.preventDefault();var l=store.get('myself.posts'),t=$('p-title').value.trim();
+    if(editPost){l=l.map(function(x){return x.id===editPost?{id:x.id,title:t,plat:$('p-plat').value,when:$('p-when').value}:x})}
+    else l.push({id:Date.now(),title:t,plat:$('p-plat').value,when:$('p-when').value});
+    var ok=store.set('myself.posts',l);resetPost();drawPosts();stamp($('p-status'),ok);
+  });
+
+  /* Diary (draft autosaves while you type) */
+  var editDiary=null,DRAFT='myself.draft';
+  function getDraft(){try{return localStorage.getItem(DRAFT)||''}catch(e){return ''}}
+  function setDraft(v){try{if(v)localStorage.setItem(DRAFT,v);else localStorage.removeItem(DRAFT)}catch(e){}}
+  function resetDiary(){editDiary=null;$('diary-form').reset();$('d-submit').textContent='Save entry';$('d-cancel').hidden=true}
+  function drawDiary(){
+    var list=store.get('myself.diary').sort(function(a,b){return b.id-a.id}),box=$('diary-list');box.innerHTML='';
+    if(!list.length)empty(box,'No entries yet. Start with today.');
+    list.forEach(function(en){
+      var d=document.createElement('div');d.className='item';var l=document.createElement('div');
+      var sm=document.createElement('small');sm.textContent=new Date(en.id).toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      var pp=document.createElement('p');pp.textContent=en.text;l.appendChild(sm);l.appendChild(pp);d.appendChild(l);
+      var g=document.createElement('div');
+      [['Edit',function(){editDiary=en.id;$('d-text').value=en.text;$('d-submit').textContent='Update entry';$('d-cancel').hidden=false;$('d-text').focus()}],
+       ['Delete',function(){if(editDiary===en.id)resetDiary();stamp($('d-status'),store.set('myself.diary',store.get('myself.diary').filter(function(z){return z.id!==en.id})));drawDiary()}]
+      ].forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.addEventListener('click',a[1]);g.appendChild(x);g.appendChild(document.createTextNode(' '))});
+      d.appendChild(g);box.appendChild(d);
+    });
+  }
+  $('d-text').addEventListener('input',function(){if(!editDiary)setDraft(this.value)});
+  $('d-cancel').addEventListener('click',function(){resetDiary();$('d-text').value=getDraft()});
+  $('diary-form').addEventListener('submit',function(e){
+    e.preventDefault();var l=store.get('myself.diary'),t=$('d-text').value.trim();
+    if(editDiary){l=l.map(function(x){return x.id===editDiary?{id:x.id,text:t}:x})}
+    else l.push({id:Date.now(),text:t});
+    var ok=store.set('myself.diary',l);
+    if(ok&&!editDiary)setDraft('');
+    resetDiary();drawDiary();stamp($('d-status'),ok);
+  });
+
+  /* Dashboard */
+  function dash(){
+    var now=new Date().toISOString().slice(0,16);
+    var all=store.get('myself.posts');
+    var up=all.filter(function(p){return p.when>=now}).sort(function(a,b){return a.when<b.when?-1:1});
+    $('d-count').textContent=all.length;
+    $('d-next').textContent=up.length?up[0].title+' on '+up[0].plat+', '+fmt(up[0].when):'Nothing scheduled yet. Add one in Calendar and scheduling.';
+    $('d-diary').textContent=store.get('myself.diary').length;
+    $('storage-warn').hidden=storageOK;
+  }
+
+  /* Backup: export and import */
+  $('export').addEventListener('click',function(){
+    var data={app:'My Self',version:1,exported:new Date().toISOString(),posts:store.get('myself.posts'),diary:store.get('myself.diary')};
+    var a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.href=u;a.download='my-self-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},1000);
+    $('b-msg').textContent='Backup downloaded. Keep the file somewhere safe.';
+  });
+  $('import').addEventListener('change',function(){
+    var f=this.files[0],inp=this;if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var d=JSON.parse(rd.result);
+        if(!d||d.app!=='My Self')throw new Error('not a My Self backup');
+        var posts=store.get('myself.posts'),diary=store.get('myself.diary'),np=0,nd=0;
+        var pid={},did={};posts.forEach(function(x){pid[x.id]=1});diary.forEach(function(x){did[x.id]=1});
+        (Array.isArray(d.posts)?d.posts:[]).forEach(function(x){
+          if(x&&typeof x.id==='number'&&typeof x.title==='string'&&typeof x.plat==='string'&&typeof x.when==='string'&&!pid[x.id]){posts.push({id:x.id,title:x.title.slice(0,120),plat:x.plat.slice(0,30),when:x.when.slice(0,16)});pid[x.id]=1;np++}
+        });
+        (Array.isArray(d.diary)?d.diary:[]).forEach(function(x){
+          if(x&&typeof x.id==='number'&&typeof x.text==='string'&&!did[x.id]){diary.push({id:x.id,text:x.text.slice(0,2000)});did[x.id]=1;nd++}
+        });
+        var ok=store.set('myself.posts',posts)&&store.set('myself.diary',diary);
+        $('b-msg').textContent=ok?'Restored '+np+' posts and '+nd+' diary entries. Existing items were kept.':'Could not save the restored items. Storage is blocked in this browser.';
+        drawPosts();drawDiary();dash();
+      }catch(err){$('b-msg').textContent='That file is not a My Self backup, so nothing changed.'}
+      inp.value='';
+    };
+    rd.readAsText(f);
+  });
+
+  /* Media */
+  $('m-file').addEventListener('change',function(){
+    var g=$('m-grid');
+    Array.prototype.forEach.call(this.files,function(f){
+      var d=document.createElement('div'),u=URL.createObjectURL(f),m;
+      if(f.type.indexOf('image/')===0){m=document.createElement('img');m.src=u;m.alt=f.name}
+      else if(f.type.indexOf('video/')===0){m=document.createElement('video');m.src=u;m.muted=true;m.preload='metadata'}
+      else{d.textContent=f.name}
+      if(m)d.appendChild(m);g.appendChild(d);
+    });
+    $('m-empty').style.display=g.children.length?'none':'block';this.value='';
+  });
+
+  /* Link in bio */
+  [['b-name','bp-name'],['b-1','bp-1'],['b-2','bp-2'],['b-3','bp-3']].forEach(function(x){
+    $(x[0]).addEventListener('input',function(){$(x[1]).textContent=this.value||' '});
+  });
+
+  /* Login / Sign up */
+  var dlg=$('auth'),mode='login';
+  function setMode(m){
+    mode=m;var login=m==='login';
+    $('auth-title').textContent=login?'Log in':'Sign up';
+    $('auth-submit').textContent=login?'Log in':'Create account';
+    $('auth-switch').textContent=login?'Create an account':'I already have an account';
+    $('a-pass').autocomplete=login?'current-password':'new-password';$('auth-msg').textContent='';
+  }
+  function openAuth(m){setMode(m||'login');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+  $('open-auth').addEventListener('click',function(){openAuth('login')});
+  $('menu-auth').addEventListener('click',function(e){e.preventDefault();closeMenu();openAuth('login')});
+  $('auth-switch').addEventListener('click',function(){setMode(mode==='login'?'signup':'login')});
+  $('auth-close').addEventListener('click',function(){dlg.close()});
+  $('auth-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    $('auth-msg').textContent='Accounts are not live yet, so nothing was sent. Email hello@myself.example to join the waitlist.';
+  });
+
+  $("d-text").value=getDraft();
+  drawPosts();drawDiary();route();
+})();
+</script>
+</body>
+</html>
