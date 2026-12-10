@@ -111,6 +111,17 @@ label{display:block;font-size:.85rem;color:var(--muted);margin:.8rem 0 .3rem}
 .mgrid img,.mgrid video{width:100%;height:100%;object-fit:cover}
 .empty{color:var(--muted);margin-top:1.25rem}
 .note{color:var(--muted);font-size:.85rem;margin-top:1rem;max-width:34rem}
+.guide-intro{max-width:42rem;color:var(--muted);margin:-1rem 0 1.5rem}
+.guide-toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem}
+.guide-toc a{display:inline-block;padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.85rem}
+.guide-toc a:hover{border-color:var(--gold-soft);color:var(--gold-ink)}
+.guide-section{padding:1.5rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.guide-section h3{font-family:var(--display);font-size:1.2rem;color:var(--gold-ink);margin-bottom:.6rem}
+.guide-section p,.guide-section li{max-width:42rem;color:var(--muted)}
+.guide-section ol,.guide-section ul{padding-left:1.35rem;margin:.75rem 0}
+.guide-section li+li{margin-top:.45rem}
+.guide-callout{max-width:42rem;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:1rem 0}
+.guide-callout strong{display:block;margin-bottom:.25rem}
 dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:1.5rem;max-width:380px;width:calc(100% - 2rem)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.7rem 1rem;font:inherit;font-size:.92rem;cursor:pointer}
@@ -186,6 +197,7 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <a href="#link-in-bio" data-p>Link in bio</a>
       <a href="#influencers" data-p>Influencers</a>
       <a href="#diary" data-p>My Diary</a>
+      <a href="#guide">User guide</a>
       <a href="#login" id="menu-auth">Login / Sign up</a>
     </nav>
   </header>
@@ -343,7 +355,23 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <p class="note">Your draft saves as you type, and entries stay on this device. Use Export backup on the Dashboard to keep a copy.</p>
     </div></div>
 
-    <div class="view" id="v-privacy"><div class="page">
+	<div class="view" id="v-guide"><div class="page">
+      <h2 class="title">My Self user guide</h2>
+      <p class="guide-intro">A quick walkthrough of your profile, content planner, diary, and the tools that help you keep your work organized. The guide is public; sign in to use your private planning pages.</p>
+      <nav class="guide-toc" aria-label="User guide sections">
+        <a href="#guide-start">Get started</a><a href="#guide-profile">Profile</a><a href="#guide-calendar">Plan posts</a><a href="#guide-diary">Diary</a><a href="#guide-dashboard">Dashboard</a><a href="#guide-media">Media</a><a href="#guide-links">Link in bio</a><a href="#guide-data">Privacy and data</a>
+      </nav>
+      <section class="guide-section" id="guide-start"><h3>Get started</h3><ol><li>Choose Log in and sign in with Google or your email and password, or create an account.</li><li>Open Menu to move between your profile, dashboard, calendar, diary, and other tools.</li><li>Start with My Profile, then add your first planned post in Calendar and scheduling.</li></ol></section>
+      <section class="guide-section" id="guide-profile"><h3>Build and share your profile</h3><p>In My Profile, add your name, a short headline and bio, a profile-picture link, social links, education, availability, and a hire-me link. Pick a page colour and save your changes. Set a page name if you want a short share link.</p><p>Use Share My Self or the share control on your profile to share your public page. Endorsements can be reviewed and approved before they appear. Messages sent from your public page are for you to read in your account.</p></section>
+      <section class="guide-section" id="guide-calendar"><h3>Plan posts in Calendar and scheduling</h3><ol><li>Open Calendar and add a post with its platform, date, time, and content details.</li><li>Review your scheduled list, then edit or delete plans when things change.</li><li>Check Dashboard to see the number of planned posts and what is coming next.</li></ol><div class="guide-callout"><strong>Planning versus publishing</strong><p>Most platforms are planning-only. Telegram auto-posting works only when the Telegram feature has been configured for the project; My Self does not currently auto-publish to Instagram, TikTok, Facebook, or other platforms.</p></div></section>
+      <section class="guide-section" id="guide-diary"><h3>Keep a diary</h3><p>Open My Diary to write a daily note, reflection, or content idea. Your draft saves as you type. When signed in, your entries sync with your account; if signed out, data stays on this device. Use Dashboard’s backup controls to keep an export.</p></section>
+      <section class="guide-section" id="guide-dashboard"><h3>Use Dashboard and backups</h3><p>Dashboard brings together scheduled posts, your next post, diary entry count, and backup options. Choose Export backup to download a copy of your calendar and diary. To restore a saved copy, choose Import backup and select your JSON backup file.</p></section>
+      <section class="guide-section" id="guide-media"><h3>Preview your media</h3><p>Add photos and videos in Media library to preview them while planning. Media is stored only in the browser for this session and clears when the app closes. Cloud media storage is not currently available.</p></section>
+      <section class="guide-section" id="guide-links"><h3>Edit Link in bio</h3><p>Open Link in bio to update your name and three links. Check the live preview, then share the page with your audience.</p><p>Influencers currently shows sample creator groups; real creator matching and campaign tracking are not available yet.</p></section>
+      <section class="guide-section" id="guide-data"><h3>Privacy and your data</h3><p>Your profile page is public when shared. Calendar, diary, and account pages are private. Sign in to sync your planning data across devices, and sign out when using a shared device. Export a backup periodically if you want an extra copy. Account and data deletion is available in My Profile.</p><p>For more detail, read the <a href="#privacy">Privacy page</a>.</p></section>
+    </div></div>
+
+	<div class="view" id="v-privacy"><div class="page">
       <h2 class="title">Privacy</h2>
       <p class="lead">Plain-language summary. Last updated December 2026.</p>
       <div class="row"><h3>What we keep</h3><p>Your email and login, your profile (name, headline, links, bio, education), your calendar, your diary, and endorsements and messages people send you.</p></div>
@@ -465,6 +493,7 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <nav aria-label="Pages">
         <h4>Pages</h4>
         <a href="#top">Home</a>
+        <a href="#guide">User guide</a>
         <a href="#privacy">Privacy</a>
         <a href="#profile" data-p>My Profile</a>
         <a href="#dashboard" data-p>Dashboard</a>
@@ -565,7 +594,7 @@ document.getElementById('share').addEventListener('click',async()=>{
   function route(){
     if(PUB){document.body.classList.add('pubmode');document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-public')});return}
     var h=location.hash.slice(1),v=views.indexOf(h)>-1?h:'home';
-    if(h==='privacy'){document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-privacy')});closeMenu();window.scrollTo(0,0);return}
+    if(h==='privacy'||h==='guide'||h.indexOf('guide-')===0){var infoView=h==='privacy'?'v-privacy':'v-guide';document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id===infoView)});closeMenu();if(h.indexOf('guide-')===0){var section=$(h);if(section)section.scrollIntoView()}else window.scrollTo(0,0);return}
     if(v!=='home'&&!loggedIn){
       document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-gate')});
       $('gate-msg').textContent=authReady?'This page is private. Log in to continue.':'Checking your login...';
