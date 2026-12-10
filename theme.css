@@ -1,4 +1,4 @@
-/* My Self — six-color theme extracted for modular use */
+/* My Self — complete six-color South African theme */
 :root {
   --theme-red: #E8584D;
   --theme-green: #17A06B;
@@ -12,9 +12,10 @@
 
 [data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: #B3261E; }
 [data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: #00573A; }
-[data-theme="gold"] { --theme-accent: var(--theme-gold); --theme-accent-ink: #8A6410; }
+[data-theme="gold"],
+[data-theme="yellow"] { --theme-accent: var(--theme-gold); --theme-accent-ink: #8A6410; }
 [data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: #001489; }
-[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #111111; }
+[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #FFFFFF; }
 [data-theme="white"] { --theme-accent: var(--theme-white); --theme-accent-ink: #111111; }
 
 .save-btn,
