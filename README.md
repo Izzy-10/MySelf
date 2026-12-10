@@ -8,6 +8,7 @@ Plan, post and grow your content from one place. My Self is a social media plann
 
 | Screen | What it does |
 | --- | --- |
+| My Profile | Your landing page after login: name, headline, picture from a social link, Hire me button (any link), bio with starters, education, social links (platform plus link, shown as icons and names), an availability line, a page color picked from the six South African flag colors (red, green, gold, blue, black, white) around a white card, endorsements you approve, and a contact form. Share it at `?u=<your id>` |
 | Calendar and scheduling | Add, edit and delete planned posts with a platform and a date and time |
 | My Diary | Write daily entries. Your draft saves as you type |
 | Dashboard | Shows scheduled posts, your next post and diary entries. Export and import backups |
@@ -65,8 +66,41 @@ To log in from localhost, add `localhost` to Authentication, Settings, Authorize
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /handles/{handle} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && handle.matches('^[a-z0-9_]{3,20}$');
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    match /profiles/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid;
+
+      match /endorsements/{id} {
+        allow create: if request.resource.data.keys().hasOnly(['name','text','approved','created'])
+          && request.resource.data.approved == false
+          && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          && request.resource.data.text is string && request.resource.data.text.size() <= 400;
+        allow read: if resource.data.approved == true
+          || (request.auth != null && request.auth.uid == uid);
+        allow update, delete: if request.auth != null && request.auth.uid == uid;
+      }
+
+      match /messages/{id} {
+        allow create: if request.resource.data.keys().hasOnly(['name','email','text','created'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          && request.resource.data.email is string && request.resource.data.email.size() <= 120
+          && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+      }
     }
   }
 }
@@ -74,17 +108,66 @@ service cloud.firestore {
 
 The web API key is not a secret. These rules are what keep each person's data private, so do not skip them.
 
+## Privacy
+
+- Only your public profile page can be shared. Every other screen (dashboard, calendar, media, diary and the rest) needs a login and is only for you.
+- The screens are locked in the page, and your data is locked by the Firestore rules, so nobody else can read it even if they open the site.
+
 ## How your data is stored
 
+- Profiles are public at `profiles/{uid}`. Endorsements and contact messages are saved under it, and only you can read your messages.
 - Posts are saved at `users/{uid}/posts/{id}` and diary entries at `users/{uid}/diary/{id}`.
 - On this device, data is mirrored in the browser's local storage so the app works offline.
 - Logging out clears the local copy, so the next person on a shared phone cannot read your diary. Your data comes back when you log in.
 - Use Export backup on the Dashboard to keep a copy of your calendar and diary as a file.
 
+## Extra setup
+
+### 1. Stop spam with App Check
+1. In Firebase, open Build, then App Check, and register your web app with **reCAPTCHA v3** (create a key at google.com/recaptcha/admin, add `izzy-10.github.io` as a domain).
+2. Paste the **site key** into `RECAPTCHA_SITE_KEY` near the bottom of `index.html`.
+3. Upload, open the site, and use it for a few minutes. Check App Check, then Firestore, shows verified requests.
+4. Only then tap **Enforce** for Cloud Firestore. Enforcing before the key is in the page will block your own site.
+5. To test on `localhost`, App Check prints a debug token in the browser console. Add it under App Check, then Apps, then Manage debug tokens.
+
+### 2. Email alerts and Telegram auto-posting (Cloud Functions)
+These need the Firebase **Blaze** (pay as you go) plan. Light use usually stays inside the free allowance, but set a budget alert.
+
+1. Install the tools: `npm install -g firebase-tools`, then `firebase login`.
+2. Create a Telegram bot: message @BotFather, send `/newbot`, copy the **token** and the bot's **@username**. Put the @username in `index.html` where it says `@PASTE_BOT_USERNAME`.
+3. For email, use a Gmail account with 2-step verification on, then create an **App password** (Google Account, Security).
+4. In the repo folder, set the secrets (each command asks for the value):
+   ```bash
+   firebase functions:secrets:set SMTP_USER
+   firebase functions:secrets:set SMTP_PASS
+   firebase functions:secrets:set TELEGRAM_BOT_TOKEN
+   ```
+5. Deploy:
+   ```bash
+   cd functions && npm install && cd ..
+   firebase deploy --only functions,firestore:indexes
+   ```
+6. The index can take a few minutes to build. Until it is ready, the Telegram job logs an error with a link.
+
+What you get: an email when someone messages or endorses a profile owner, and posts scheduled for **Telegram** go out within about 5 minutes of their time. Each person adds the bot as an admin of their own channel and types the channel name in Calendar and scheduling. Instagram and TikTok need Meta and TikTok app approval, which is the next step.
+
+### 3. Short profile links
+Pick a page name in My Profile and share `https://izzy-10.github.io/my-self/yourname`. The `404.html` file makes that work on GitHub Pages, so keep it in the repo root.
+
+### 4. Custom domain
+1. Buy a domain (for example a `.co.za`).
+2. In the repo, go to Settings, then Pages, then Custom domain, enter it and Save (GitHub adds a `CNAME` file).
+3. At your registrar add the DNS records GitHub shows: `A` records for the root domain (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) or a `CNAME` record for `www` pointing to `izzy-10.github.io`.
+4. Tick **Enforce HTTPS** when it is available.
+5. In Firebase, add the new domain under Authentication, Settings, Authorized domains, and under the reCAPTCHA key's domains.
+
+### 5. Privacy and deleting data
+The Privacy page is in the footer. Replace `privacy@myself.example` in `index.html` with a real address and have the text reviewed. Each person can delete their account and all their data from My Profile.
+
 ## Roadmap
 
 - Cloud media library
-- Platform connections and auto-publishing
+- Auto-publishing to Instagram, TikTok and other platforms (Telegram works today)
 - Analytics
 - Creator discovery
 

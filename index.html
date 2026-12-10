@@ -120,6 +120,53 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
 dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
 .linkbtn{background:none;border:0;color:var(--gold-ink);font:inherit;font-size:.88rem;cursor:pointer;padding:0;margin-top:1rem;text-decoration:underline}
+.avl{width:96px;height:96px;border-radius:50%;background:var(--gold);color:#1A1307;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.7rem;overflow:hidden;margin:0 0 1rem}
+.avl img{width:100%;height:100%;object-fit:cover}
+.pub{max-width:34rem;margin:0 auto;text-align:center}
+.pub .avl{width:120px;height:120px;margin:-60px auto 1rem;border:4px solid #fff;font-size:2rem;background:var(--tb,#001489);color:var(--tt,#fff)}
+.pub .btn{margin-top:.5rem;display:inline-block}
+.pub .btn[hidden]{display:none}
+.sec{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);text-align:left}
+.sec h3{font-family:var(--display);font-size:1.1rem;color:var(--gold-ink);margin-bottom:.6rem}
+.starters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .6rem}
+.starters button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.82rem;cursor:pointer}
+.starters button:hover{border-color:var(--gold-soft)}
+.form input+input{margin-top:.5rem}
+.pubmode .hbtns,.pubmode .menu{display:none}
+.quote{padding:.7rem 0;border-top:1px solid var(--line)}
+.quote small{color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.menu a[data-p]{display:none}
+.authed .menu a[data-p]{display:block}
+.fcols a[data-p]{display:none}
+.authed .fcols a[data-p]{display:block}
+.sico{width:20px;height:20px;flex:none;display:inline-block}
+@media (prefers-color-scheme:dark){img.sico{filter:invert(1)}}
+.soc-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.soc-row a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--text)}
+.soc-row a:hover{border-color:var(--gold-soft)}
+.fcols a.so{display:flex;align-items:center;gap:.6rem}
+.pfoot{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2rem;color:var(--muted);text-align:left}
+.pfoot .brand{font-size:1.3rem;text-transform:uppercase}
+.pubmode footer{display:none}
+.pubmode{background:linear-gradient(180deg,var(--t1,#000C5E),var(--t2,#2E43D1)) fixed no-repeat;min-height:100vh}
+.pubmode .wrap{max-width:none;padding:0}
+.pubmode header{background:#fff;border-bottom:0;padding:.9rem 1.25rem}
+.pubmode header .logo{color:#8A6410}
+.pubmode .pub{padding:2rem 1rem 3rem;position:relative}
+.pcard{display:flow-root;--bg:#fff;--panel:#F4F4F5;--line:#E2E2E4;--text:#111;--muted:#5E5E63;--gold-ink:#8A6410;--gold-soft:#C99A2E;background:#fff;color:var(--text);border-radius:14px;margin-top:64px;padding:0 1.25rem 1.5rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.pcard img.sico{filter:none}
+.pcard .btn:not(.ghost){background:var(--tb,#001489);color:var(--tt,#fff)}
+.pcard .btn:not(.ghost):hover{filter:brightness(1.15)}
+.pcard .btn.ghost{color:var(--text);border-color:var(--tb,#001489)}
+#pb-name{text-transform:uppercase;letter-spacing:.12em;font-size:1.4rem}
+.sw{display:flex;gap:.6rem;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(128,128,128,.55)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg,#fff),0 0 0 5px var(--text,#111)}
+.theme-btn{position:absolute;top:.6rem;right:1rem;z-index:5;display:flex;align-items:center;gap:.5rem;background:#fff;color:#111;border:0;border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.pal{width:18px;height:18px;border-radius:50%;display:inline-block;background:conic-gradient(#E03C31,#FFB81C,#007749,#001489,#000,#ddd,#E03C31)}
+.theme-pop{position:absolute;top:3.4rem;right:1rem;z-index:5;background:#fff;color:#111;border-radius:12px;padding:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.3);--bg:#fff;--text:#111}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -132,12 +179,13 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
     <nav class="menu" id="menu" aria-label="Main menu">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#calendar">Calendar and scheduling</a>
-      <a href="#media">Media library</a>
-      <a href="#link-in-bio">Link in bio</a>
-      <a href="#influencers">Influencers</a>
-      <a href="#diary">My Diary</a>
+      <a href="#profile" data-p>My Profile</a>
+      <a href="#dashboard" data-p>Dashboard</a>
+      <a href="#calendar" data-p>Calendar and scheduling</a>
+      <a href="#media" data-p>Media library</a>
+      <a href="#link-in-bio" data-p>Link in bio</a>
+      <a href="#influencers" data-p>Influencers</a>
+      <a href="#diary" data-p>My Diary</a>
       <a href="#login" id="menu-auth">Login / Sign up</a>
     </nav>
   </header>
@@ -202,8 +250,8 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
 
     <section id="start" class="cta">
       <h2 class="title">Your content calendar, sorted</h2>
-      <p>Free to start. No card needed.</p>
-      <a class="btn" href="mailto:hello@myself.example?subject=Join%20My%20Self">Join the waitlist</a>
+      <p>Free to start. Your planner stays private. Only your profile page can be shared.</p>
+      <button class="btn" type="button" id="cta-signup">Create your free account</button>
     </section>
     </div>
 
@@ -228,11 +276,18 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <form class="form" id="post-form">
         <label for="p-title">Post idea</label><input id="p-title" required maxlength="120" placeholder="Sim Wear drop teaser">
         <label for="p-plat">Platform</label>
-        <select id="p-plat"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Pinterest</option><option>LinkedIn</option><option>Threads</option><option>YouTube Shorts</option><option>Snapchat</option></select>
+        <select id="p-plat"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Pinterest</option><option>LinkedIn</option><option>Threads</option><option>YouTube Shorts</option><option>Snapchat</option><option>Telegram</option></select>
         <label for="p-when">Date and time</label><input id="p-when" type="datetime-local" required>
         <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
         <p class="note" id="p-status" role="status"></p>
       </form>
+      <div class="sec" style="margin-top:1.5rem;max-width:30rem">
+        <h3>Auto-post to Telegram</h3>
+        <p class="note" style="margin-top:0">Posts you schedule for Telegram go out by themselves. Add <b>@PASTE_BOT_USERNAME</b> as an admin of your channel, then type the channel name.</p>
+        <label for="tg-channel">Your channel</label><input id="tg-channel" maxlength="40" placeholder="@yourchannel" autocapitalize="none">
+        <button class="linkbtn" type="button" id="tg-save">Save channel</button>
+        <p class="note" id="tg-status" role="status"></p>
+      </div>
       <div class="list" id="post-list"></div>
       <p class="note">Posts save on this device automatically. Auto-publishing and syncing across devices come with accounts.</p>
     </div></div>
@@ -287,6 +342,115 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <div class="list" id="diary-list"></div>
       <p class="note">Your draft saves as you type, and entries stay on this device. Use Export backup on the Dashboard to keep a copy.</p>
     </div></div>
+
+    <div class="view" id="v-privacy"><div class="page">
+      <h2 class="title">Privacy</h2>
+      <p class="lead">Plain-language summary. Last updated December 2026.</p>
+      <div class="row"><h3>What we keep</h3><p>Your email and login, your profile (name, headline, links, bio, education), your calendar, your diary, and endorsements and messages people send you.</p></div>
+      <div class="row"><h3>Who can see it</h3><p>Only your profile page is public, and only what you put on it. Your calendar, diary and messages are private to you. Endorsements show on your page only after you approve them.</p></div>
+      <div class="row"><h3>Where it is stored</h3><p>On Google Firebase servers. Profile pictures are loaded from the social site you link, and we do not store them.</p></div>
+      <div class="row"><h3>Your rights</h3><p>Under South Africa's POPIA you can see, correct and delete your information. Edit it in My Profile, or use Delete my account and data to remove everything.</p></div>
+      <div class="row"><h3>Contact</h3><p>Questions about your data: privacy@myself.example</p></div>
+      <p class="note">This is a plain summary, not legal advice. Have it reviewed before you launch.</p>
+    </div></div>
+
+    <div class="view" id="v-gate"><div class="page">
+      <h2 class="title">Private page</h2>
+      <p class="lead" id="gate-msg">Checking your login...</p>
+      <button class="btn" id="gate-login" type="button" hidden>Log in or sign up</button>
+    </div></div>
+
+    <div class="view" id="v-profile"><div class="page">
+      <h2 class="title">My Profile</h2>
+      <div id="pf-gate"><p class="lead">Log in to create your profile page.</p></div>
+      <div id="pf-wrap" hidden>
+        <p class="lead">Build the page people see when they open your link.</p>
+        <div class="form">
+          <div class="avl" id="pe-av" aria-hidden="true"></div>
+          <label for="pf-avatar">Picture (social media link)</label>
+          <input id="pf-avatar" placeholder="https://github.com/yourname" maxlength="200">
+          <p class="note" style="margin-top:.4rem">You cannot upload photos. Paste a link to your GitHub, Instagram, TikTok or X profile and we show that profile picture. If it cannot load, you get your initials.</p>
+          <label for="pf-name">Name</label><input id="pf-name" maxlength="60" autocomplete="name">
+          <label for="pf-handle">Your page name (for your link)</label><input id="pf-handle" maxlength="20" placeholder="sizwe" autocapitalize="none">
+          <p class="note" style="margin-top:.4rem">3 to 20 letters, numbers or underscores. Your link becomes .../my-self/yourname</p>
+          <label for="pf-head">Headline</label><input id="pf-head" maxlength="100" placeholder="Web developer and student in Durban">
+          <label>Page color (South African flag)</label>
+          <div class="sw" id="sw-edit" role="group" aria-label="Page color"></div>
+          <p class="note" style="margin-top:.5rem">Changes the color around your white page. The white middle stays white.</p>
+          <label for="pf-hl">Hire me button text</label><input id="pf-hl" maxlength="30" placeholder="Hire me">
+          <label for="pf-hu">Hire me link (any link you want)</label><input id="pf-hu" maxlength="300" placeholder="https://wa.me/27... or mailto:you@email.com">
+          <label for="pf-avail">Availability line</label><input id="pf-avail" maxlength="80" placeholder="Available for projects &amp; collaborations">
+          <label for="pf-bio">Bio</label>
+          <p class="note" style="margin:0 0 .5rem">A great bio is unique and relatable. Start with one of these or write your own, then edit it.</p>
+          <div class="starters"><button type="button" data-s="0">Starter 1</button><button type="button" data-s="1">Starter 2</button><button type="button" data-s="2">Starter 3</button></div>
+          <textarea id="pf-bio" maxlength="600"></textarea>
+          <label for="ed-school">Education</label>
+          <input id="ed-school" maxlength="80" placeholder="School or university">
+          <input id="ed-deg" maxlength="80" placeholder="Qualification or subject">
+          <input id="ed-yrs" maxlength="20" placeholder="Years, e.g. 2025 to 2027">
+          <button class="linkbtn" type="button" id="ed-add">Add education</button>
+          <div class="list" id="ed-list"></div>
+          <label for="so-plat">Social links</label>
+          <select id="so-plat"></select>
+          <input id="so-url" maxlength="300" placeholder="Paste the link to your profile">
+          <button class="linkbtn" type="button" id="so-add">Add social link</button>
+          <div class="list" id="so-list"></div>
+          <button class="btn" type="button" id="pf-save">Save profile</button>
+          <p class="note" id="pf-status" role="status"></p>
+          <p class="note" id="pf-link"></p>
+        </div>
+        <div class="sec"><h3>Endorsements</h3><p class="note" style="margin-top:0">People can endorse you from your public page. Approve the ones you want shown.</p><div class="list" id="own-end"></div></div>
+        <div class="sec"><h3>Delete my account</h3><p class="note" style="margin-top:0">Deletes your profile, calendar, diary, endorsements, messages and login for good.</p><button class="btn ghost" type="button" id="del-acct" style="margin:0">Delete my account and data</button><p class="note" id="del-status" role="status"></p></div>
+        <div class="sec"><h3>Messages</h3><p class="note" style="margin-top:0">Messages sent from the contact form on your page.</p><div class="list" id="own-msg"></div></div>
+      </div>
+    </div></div>
+
+    <div class="view" id="v-public"><div class="page pub">
+      <button class="theme-btn" id="theme-btn" type="button" aria-expanded="false" aria-controls="theme-pop" hidden><i class="pal" aria-hidden="true"></i>Page color</button>
+      <div class="theme-pop" id="theme-pop" hidden><div class="sw" id="sw-pub" role="group" aria-label="Page color"></div></div>
+      <div class="pcard" id="pcard">
+      <div class="avl" id="pb-av" aria-hidden="true"></div>
+      <h2 class="title" id="pb-name" style="margin:0 auto .25rem">Loading...</h2>
+      <p class="lead" id="pb-head" style="margin:0 auto 1rem"></p>
+      <a class="btn" id="pb-hire" hidden></a>
+      <div class="soc-row" id="pb-soc"></div>
+      <p class="empty" id="pb-miss" hidden>This profile was not found.</p>
+      <div id="pb-body" hidden>
+        <div class="sec" id="pb-bio-s"><h3>About me</h3><p id="pb-bio" style="white-space:pre-wrap"></p></div>
+        <div class="sec" id="pb-edu-s"><h3>Education</h3><div id="pb-edu"></div></div>
+        <div class="sec" id="pb-end-s"><h3>Endorsements</h3><div id="pb-end"></div>
+          <form class="form" id="end-form">
+            <label for="en-name">Your name</label><input id="en-name" required maxlength="60">
+            <label for="en-text">Your endorsement</label><textarea id="en-text" required maxlength="400" style="min-height:90px"></textarea>
+            <input class="hp" id="en-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Endorse</button>
+            <p class="note" id="en-status" role="status"></p>
+          </form>
+        </div>
+        <div class="sec" id="pb-msg-s"><h3>Contact me</h3>
+          <form class="form" id="msg-form">
+            <label for="mg-name">Name</label><input id="mg-name" required maxlength="60">
+            <label for="mg-email">Email</label><input id="mg-email" type="email" required maxlength="120">
+            <label for="mg-text">Message</label><textarea id="mg-text" required maxlength="1000"></textarea>
+            <input class="hp" id="mg-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Send</button>
+            <p class="note" id="mg-status" role="status"></p>
+          </form>
+        </div>
+        <div class="pfoot">
+          <div class="brand" id="pf-brand"></div>
+          <p class="tag" id="pf-tag"></p>
+          <p class="status" id="pf-avail-line"><i class="dot" aria-hidden="true"></i><span id="pf-avail-t"></span></p>
+          <div class="fbtns"><a class="btn" href="#pb-bio-s">About me</a><button class="btn ghost" type="button" id="pf-share">Share</button></div>
+          <div class="fcols">
+            <nav aria-label="Pages"><h4>Pages</h4><a href="#pb-bio-s" id="a-bio">About me</a><a href="#pb-edu-s" id="a-edu">Education</a><a href="#pb-end-s">Endorsements</a><a href="#pb-msg-s">Contact</a></nav>
+            <nav aria-label="Connect" id="pf-conn-col"><h4>Connect</h4><div id="pf-conn"></div></nav>
+          </div>
+          <div class="legal"><p id="pf-copy"></p><p>Made with <a href="./">My Self</a> &middot; <a href="./#privacy">Privacy</a></p></div>
+        </div>
+      </div>
+      </div>
+    </div></div>
   </main>
 
   <footer>
@@ -301,12 +465,14 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
       <nav aria-label="Pages">
         <h4>Pages</h4>
         <a href="#top">Home</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#calendar">Calendar and scheduling</a>
-        <a href="#media">Media library</a>
-        <a href="#link-in-bio">Link in bio</a>
-        <a href="#influencers">Influencers</a>
-        <a href="#diary">My Diary</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#profile" data-p>My Profile</a>
+        <a href="#dashboard" data-p>Dashboard</a>
+        <a href="#calendar" data-p>Calendar and scheduling</a>
+        <a href="#media" data-p>Media library</a>
+        <a href="#link-in-bio" data-p>Link in bio</a>
+        <a href="#influencers" data-p>Influencers</a>
+        <a href="#diary" data-p>My Diary</a>
       </nav>
       <nav aria-label="Connect">
         <h4>Connect</h4>
@@ -352,7 +518,7 @@ document.getElementById('share').addEventListener('click',async()=>{
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var views=['dashboard','calendar','media','link-in-bio','influencers','diary'];
+  var views=['profile','dashboard','calendar','media','link-in-bio','influencers','diary'];
   var storageOK=true;
   try{localStorage.setItem('myself.test','1');localStorage.removeItem('myself.test')}catch(e){storageOK=false}
   var store={
@@ -394,8 +560,17 @@ document.getElementById('share').addEventListener('click',async()=>{
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
   document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==mbtn)closeMenu()});
 
+  var PUB=new URLSearchParams(location.search).get('u'),PUBUID=PUB,authReady=false,loggedIn=false;
+  setTimeout(function(){if(!authReady){authReady=true;route()}},6000);
   function route(){
+    if(PUB){document.body.classList.add('pubmode');document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-public')});return}
     var h=location.hash.slice(1),v=views.indexOf(h)>-1?h:'home';
+    if(h==='privacy'){document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-privacy')});closeMenu();window.scrollTo(0,0);return}
+    if(v!=='home'&&!loggedIn){
+      document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-gate')});
+      $('gate-msg').textContent=authReady?'This page is private. Log in to continue.':'Checking your login...';
+      $('gate-login').hidden=!authReady;closeMenu();window.scrollTo(0,0);return;
+    }
     document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-'+v)});
     menu.querySelectorAll('a').forEach(function(a){a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page')});
     closeMenu();
@@ -416,13 +591,18 @@ document.getElementById('share').addEventListener('click',async()=>{
   function empty(box,t){var e=document.createElement('p');e.className='empty';e.textContent=t;box.appendChild(e)}
 
   /* Calendar */
+  function postSub(p){
+    var t=p.plat+' · '+fmt(p.when);
+    if(p.status==='sent')t+=' · Sent';else if(p.status==='failed')t+=' · Failed: '+(p.error||'error');else if(p.plat==='Telegram')t+=' · Posts automatically';
+    return t;
+  }
   var editPost=null;
   function resetPost(){editPost=null;$('post-form').reset();$('p-submit').textContent='Schedule post';$('p-cancel').hidden=true}
   function drawPosts(){
     var list=store.get('myself.posts').sort(function(a,b){return a.when<b.when?-1:1}),box=$('post-list');box.innerHTML='';
     if(!list.length)empty(box,'No posts scheduled yet.');
     list.forEach(function(p){
-      box.appendChild(item(p.title,p.plat+' · '+fmt(p.when),[
+      box.appendChild(item(p.title,postSub(p),[
         ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus()}],
         ['Delete',function(){if(editPost===p.id)resetPost();cloudDelete('posts',p.id);stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
       ]));
@@ -431,9 +611,16 @@ document.getElementById('share').addEventListener('click',async()=>{
   $('p-cancel').addEventListener('click',resetPost);
   $('post-form').addEventListener('submit',function(e){
     e.preventDefault();var l=store.get('myself.posts');
-    var it={id:editPost||Date.now(),title:$('p-title').value.trim(),plat:$('p-plat').value,when:$('p-when').value};
+    var it={id:editPost||Date.now(),title:$('p-title').value.trim(),plat:$('p-plat').value,when:$('p-when').value,at:new Date($('p-when').value).getTime(),status:'scheduled'};
     if(editPost){l=l.map(function(x){return x.id===editPost?it:x})}else l.push(it);
     var ok=store.set('myself.posts',l);cloudSave('posts',it);resetPost();drawPosts();stamp($('p-status'),ok);
+  });
+
+  $('tg-save').addEventListener('click',function(){
+    var v=$('tg-channel').value.trim(),st=$('tg-status'),c=cloud();
+    if(!c){st.textContent='Log in first.';return}
+    if(v&&!/^@[A-Za-z0-9_]{5,32}$/.test(v)){st.textContent='Use the form @yourchannel (5 to 32 letters, numbers or underscores).';return}
+    c.saveTelegram(v).then(function(){st.textContent=v?'Saved. Telegram posts will go to '+v+'.':'Channel removed.'}).catch(function(){st.textContent='Could not save. Check your Firestore rules.'});
   });
 
   /* Diary (draft autosaves while you type) */
@@ -543,6 +730,8 @@ document.getElementById('share').addEventListener('click',async()=>{
     openAuth('login');
   }
   $('open-auth').addEventListener('click',authClick);
+  $('gate-login').addEventListener('click',function(){openAuth('login')});
+  $('cta-signup').addEventListener('click',function(){var c=cloud();if(c)location.hash='profile';else openAuth('signup')});
   $('menu-auth').addEventListener('click',function(e){e.preventDefault();closeMenu();authClick()});
   $('auth-switch').addEventListener('click',function(){setMode(mode==='login'?'signup':'login')});
   $('auth-close').addEventListener('click',function(){dlg.close()});
@@ -570,6 +759,218 @@ document.getElementById('share').addEventListener('click',async()=>{
     c.reset(em).then(function(){msg.textContent='If that email has an account, a reset link is on its way.'}).catch(function(err){msg.textContent=authMsg(err&&err.code)});
   });
 
+  /* Profiles */
+  var dirty=false,edu=[],soc=[],theme="blue",pubTheme="blue",curHandle="";
+  function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+  function safeUrl(u){
+    u=(u||'').trim();if(!u)return '';
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
+    try{var x=new URL(u);return ['https:','http:','mailto:','tel:'].indexOf(x.protocol)>-1?x.href:''}catch(e){return ''}
+  }
+  var PLAT=[['github.com','github','GitHub'],['instagram.com','instagram','Instagram'],['tiktok.com','tiktok','TikTok'],['twitter.com','x','X'],['x.com','x','X'],['youtube.com','youtube','YouTube'],['facebook.com','facebook','Facebook'],['linkedin.com','','LinkedIn']];
+  function avatarSrc(link){
+    var h=safeUrl(link),u;if(!h||h.indexOf('http')!==0)return null;
+    try{u=new URL(h)}catch(e){return null}
+    var host=u.hostname.replace(/^www\./,''),seg=(u.pathname.split('/').filter(Boolean)[0]||'').replace(/^@/,'');
+    for(var i=0;i<PLAT.length;i++){var p=PLAT[i];
+      if(host===p[0]||host.slice(-p[0].length-1)==='.'+p[0]){
+        if(!seg||!p[1])return null;
+        return p[1]==='github'?'https://github.com/'+encodeURIComponent(seg)+'.png?size=200':'https://unavatar.io/'+p[1]+'/'+encodeURIComponent(seg);
+      }
+    }
+    return null;
+  }
+  function drawAvatar(box,link,name){
+    box.innerHTML='';
+    var init=(name||'').trim().split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase()||'?';
+    function badge(){box.innerHTML='';box.appendChild(el('span',init))}
+    var src=avatarSrc(link);
+    if(!src){badge();return}
+    var im=new Image();im.alt='';im.referrerPolicy='no-referrer';
+    im.addEventListener('error',badge);im.src=src;box.appendChild(im);
+  }
+  var STARTERS=["I'm [your name], a [what you do] in [your city]. When I'm not working, you'll find me [what you love].","[Your name] here. I help [who you help] with [what you do]. Ask me about [your topic].","Hi, I'm [your name], a student at [your school] building [your project]. Let's collaborate."];
+  document.querySelectorAll('.starters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=$('pf-name').value.trim(),t=STARTERS[+b.getAttribute('data-s')];
+      $('pf-bio').value=n?t.replace(/\[your name\]/gi,n):t;dirty=true;$('pf-bio').focus();
+    });
+  });
+  ['pf-avatar','pf-handle','pf-name','pf-head','pf-hl','pf-hu','pf-bio','pf-avail'].forEach(function(id){
+    $(id).addEventListener('input',function(){dirty=true;if(id==='pf-avatar'||id==='pf-name')drawAvatar($('pe-av'),$('pf-avatar').value,$('pf-name').value)});
+  });
+  function drawEdu(){
+    var box=$('ed-list');box.innerHTML='';
+    if(!edu.length)empty(box,'No education added yet.');
+    edu.forEach(function(e,i){box.appendChild(item(e.school,[e.deg,e.yrs].filter(Boolean).join(' · '),[['Remove',function(){edu.splice(i,1);dirty=true;drawEdu()}]]))});
+  }
+  $('ed-add').addEventListener('click',function(){
+    var sc=$('ed-school').value.trim();if(!sc||edu.length>=10)return;
+    edu.push({school:sc,deg:$('ed-deg').value.trim(),yrs:$('ed-yrs').value.trim()});
+    ['ed-school','ed-deg','ed-yrs'].forEach(function(i){$(i).value=''});dirty=true;drawEdu();
+  });
+  function pubLink(){var c=cloud();if(!c)return '';var b=location.origin+location.pathname.replace(/[^/]*$/,'');return curHandle?b+curHandle:b+'?u='+c.user.uid}
+  function showLink(){
+    var box=$('pf-link');box.innerHTML='';var l=pubLink();if(!l)return;
+    box.appendChild(document.createTextNode('Your public page: '));
+    var a=el('a',l);a.href=l;a.target='_blank';a.rel='noopener';box.appendChild(a);
+    var b=el('button','Copy link','linkbtn');b.type='button';b.style.marginLeft='.6rem';
+    b.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(l).then(function(){b.textContent='Copied'})});
+    box.appendChild(b);
+  }
+  $('pf-save').addEventListener('click',function(){
+    var c=cloud(),st=$('pf-status');
+    if(!c){st.textContent='Log in to save your profile.';return}
+    var hu=$('pf-hu').value.trim();
+    if(hu&&!safeUrl(hu)){st.textContent='That Hire me link does not look right. Use https://, mailto: or tel:.';return}
+    var o={name:$('pf-name').value.trim().slice(0,60),headline:$('pf-head').value.trim().slice(0,100),avatarUrl:$('pf-avatar').value.trim().slice(0,200),
+      hireLabel:$('pf-hl').value.trim().slice(0,30),hireUrl:hu.slice(0,300),bio:$('pf-bio').value.trim().slice(0,600),education:edu.slice(0,10),theme:theme,socials:soc.slice(0,10),status:$('pf-avail').value.trim().slice(0,80),updated:Date.now()};
+    var h=$('pf-handle').value.trim().toLowerCase();
+    if(h&&!/^[a-z0-9_]{3,20}$/.test(h)){st.textContent='Page name: 3 to 20 letters, numbers or underscores.';return}
+    o.handle=h;st.textContent='Saving...';
+    (h!==curHandle?c.claimHandle(h,curHandle):Promise.resolve()).then(function(){return c.saveProfile(o)})
+      .then(function(){curHandle=h;dirty=false;st.textContent='Saved. Your public page is up to date.';showLink()})
+      .catch(function(err){st.textContent=err&&err.code==='handle-taken'?'That page name is taken. Try another.':'Could not save ('+(err&&err.code||'error')+'). Check your Firestore rules.'});
+  });
+  function setProfile(p,force){
+    if(dirty&&!force)return;
+    p=p||{};
+    $('pf-avatar').value=p.avatarUrl||'';$('pf-name').value=p.name||'';$('pf-head').value=p.headline||'';
+    $('pf-hl').value=p.hireLabel||'';$('pf-hu').value=p.hireUrl||'';$('pf-bio').value=p.bio||'';
+    edu=Array.isArray(p.education)?p.education.slice(0,10):[];
+    soc=Array.isArray(p.socials)?p.socials.slice(0,10):[];$('pf-avail').value=p.status||'';theme=THEMES[p.theme]?p.theme:'blue';curHandle=p.handle||'';$('pf-handle').value=curHandle;
+    drawEdu();drawSoc();drawEditSw();drawAvatar($('pe-av'),p.avatarUrl,p.name);dirty=false;showLink();
+  }
+  function setOwner(kind,list){
+    var box=$(kind==='endorsements'?'own-end':'own-msg'),c=cloud();box.innerHTML='';
+    list.sort(function(a,b){return (b.created||0)-(a.created||0)});
+    if(!list.length)empty(box,kind==='endorsements'?'No endorsements yet.':'No messages yet.');
+    list.forEach(function(x){
+      var acts=[];
+      if(kind==='endorsements'&&!x.approved)acts.push(['Approve',function(){c&&c.approve(x.id)}]);
+      acts.push(['Delete',function(){c&&c.removeSub(kind,x.id)}]);
+      var main=kind==='endorsements'?x.name+(x.approved?'':' (waiting for approval)'):x.name+' · '+x.email;
+      box.appendChild(item(main,x.text,acts));
+    });
+  }
+  function renderPublic(p,list){
+    pubTheme=p&&THEMES[p.theme]?p.theme:'blue';applyTheme(pubTheme);drawPubSw();updateThemeBtn();
+    $('pb-miss').hidden=!!p;$('pb-body').hidden=!p;
+    if(!p){$('pb-name').textContent='Profile';$('pb-head').textContent='';return}
+    $('pb-name').textContent=p.name||'My Self member';$('pb-head').textContent=p.headline||'';
+    document.title=(p.name||'Profile')+' | My Self';
+    drawAvatar($('pb-av'),p.avatarUrl,p.name);
+    var h=safeUrl(p.hireUrl),a=$('pb-hire');a.hidden=!h;
+    if(h){a.href=h;a.textContent=p.hireLabel||'Hire me';a.target='_blank';a.rel='noopener noreferrer'}
+    $('pb-bio').textContent=p.bio||'';$('pb-bio-s').hidden=!p.bio;
+    var eb=$('pb-edu');eb.innerHTML='';var es=Array.isArray(p.education)?p.education:[];$('pb-edu-s').hidden=!es.length;
+    es.forEach(function(e){var d=el('div',null,'quote');d.appendChild(el('b',e.school));d.appendChild(el('small',[e.deg,e.yrs].filter(Boolean).join(' · '))).style.display='block';eb.appendChild(d)});
+    var nb=$('pb-end');nb.innerHTML='';
+    if(!list.length)empty(nb,'No endorsements yet. Be the first.');
+    list.sort(function(a,b){return (b.created||0)-(a.created||0)}).forEach(function(x){var d=el('div',null,'quote');d.appendChild(el('p',x.text));d.appendChild(el('small','by '+x.name));nb.appendChild(d)});
+    /* Owner-branded footer and social links */
+    var so=(Array.isArray(p.socials)?p.socials:[]).slice(0,10),row=$('pb-soc'),cn=$('pf-conn'),nm=(p.name||'My Self member').trim(),w=nm.split(/\s+/);
+    row.innerHTML='';cn.innerHTML='';var n=0;
+    so.forEach(function(x){var a=socEl(x,false),b=socEl(x,true);if(a&&b){row.appendChild(a);cn.appendChild(b);n++}});
+    $('pf-conn-col').hidden=!n;
+    var br=$('pf-brand');br.innerHTML='';
+    if(w.length>1){br.appendChild(document.createTextNode(w.slice(0,-1).join(' ')+' '));br.appendChild(el('span',w[w.length-1]))}else br.textContent=nm;
+    $('pf-tag').textContent=p.headline||'';$('pf-tag').hidden=!p.headline;
+    $('pf-avail-t').textContent=p.status||'';$('pf-avail-line').hidden=!p.status;
+    $('a-bio').hidden=!p.bio;$('a-edu').hidden=!es.length;
+    $('pf-copy').textContent='\u00a9 '+new Date().getFullYear()+' '+nm+'. All rights reserved.';
+  }
+  function pubSubmit(formId,statusId,webId,build,ok,call){
+    $(formId).addEventListener('submit',function(e){
+      e.preventDefault();var c=window.MySelfCloud,st=$(statusId);
+      if($(webId).value){st.textContent=ok;this.reset();return}
+      if(!c||!c.enabled||!PUB){st.textContent='Sending is not connected yet.';return}
+      var f=this;st.textContent='Sending...';
+      c[call](PUBUID,build()).then(function(){st.textContent=ok;f.reset()}).catch(function(){st.textContent='Could not send. Try again in a moment.'});
+    });
+  }
+  pubSubmit('end-form','en-status','en-web',function(){return {name:$('en-name').value.trim(),text:$('en-text').value.trim(),approved:false,created:Date.now()}},'Thank you. Your endorsement will show once it is approved.','addEndorsement');
+  pubSubmit('msg-form','mg-status','mg-web',function(){return {name:$('mg-name').value.trim(),email:$('mg-email').value.trim(),text:$('mg-text').value.trim(),created:Date.now()}},'Message sent. Thank you.','sendMessage');
+
+  /* Page colors: the six colors of the South African flag */
+  var THEMES={
+    red:{n:'Red',a:'#A8271F',b:'#E8584D',btn:'#C8332A',bt:'#fff',ink:'#B3261E'},
+    green:{n:'Green',a:'#00573A',b:'#17A06B',btn:'#007749',bt:'#fff',ink:'#00573A'},
+    yellow:{n:'Gold',a:'#D99A00',b:'#FFD35C',btn:'#FFB81C',bt:'#1A1307',ink:'#8A6410'},
+    blue:{n:'Blue',a:'#000C5E',b:'#2E43D1',btn:'#001489',bt:'#fff',ink:'#001489'},
+    black:{n:'Black',a:'#000000',b:'#3A3A3A',btn:'#111111',bt:'#fff',ink:'#111111'},
+    white:{n:'White',a:'#E6E6E6',b:'#FFFFFF',btn:'#111111',bt:'#fff',ink:'#111111'}
+  };
+  function swatches(box,cur,onPick){
+    box.innerHTML='';
+    Object.keys(THEMES).forEach(function(k){
+      var t=THEMES[k],b=document.createElement('button');b.type='button';b.title=t.n;
+      b.setAttribute('aria-label',t.n+' page color');b.setAttribute('aria-pressed',k===cur?'true':'false');
+      b.style.background='linear-gradient('+t.a+','+t.b+')';b.addEventListener('click',function(){onPick(k)});box.appendChild(b);
+    });
+  }
+  function drawEditSw(){swatches($('sw-edit'),theme,function(k){theme=k;dirty=true;drawEditSw()})}
+  function applyTheme(k){
+    var t=THEMES[k]||THEMES.blue,b=document.body.style,c=$('pcard').style;
+    b.setProperty('--t1',t.a);b.setProperty('--t2',t.b);
+    c.setProperty('--tb',t.btn);c.setProperty('--tt',t.bt);c.setProperty('--gold-ink',t.ink);
+  }
+  function drawPubSw(){
+    swatches($('sw-pub'),pubTheme,function(k){
+      pubTheme=k;applyTheme(k);drawPubSw();
+      var c=cloud();if(c&&c.setTheme)c.setTheme(k).catch(function(){$('theme-btn').lastChild.textContent='Could not save'});
+    });
+  }
+  function updateThemeBtn(){
+    var c=cloud(),btn=$('theme-btn');
+    btn.hidden=!(PUB&&c&&c.user.uid===PUBUID);if(btn.hidden)$('theme-pop').hidden=true;
+  }
+  $('theme-btn').addEventListener('click',function(){var o=$('theme-pop').hidden;$('theme-pop').hidden=!o;this.setAttribute('aria-expanded',o?'true':'false')});
+  drawEditSw();
+
+  /* Social links */
+  var SOC=[['instagram','Instagram'],['tiktok','TikTok'],['facebook','Facebook'],['x','X'],['linkedin','LinkedIn'],['youtube','YouTube'],['github','GitHub'],['whatsapp','WhatsApp'],['snapchat','Snapchat'],['pinterest','Pinterest'],['threads','Threads'],['telegram','Telegram'],['website','Website']],SOCN={};
+  SOC.forEach(function(x){SOCN[x[0]]=x[1];var o=document.createElement('option');o.value=x[0];o.textContent=x[1];$('so-plat').appendChild(o)});
+  function socIcon(k){
+    if(k==='website'||!SOCN[k]){
+      var d=el('span',null,'sico');
+      d.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+      return d;
+    }
+    var i=new Image();i.className='sico';i.alt='';i.src='https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/'+k+'.svg';
+    i.addEventListener('error',function(){i.style.visibility='hidden'});return i;
+  }
+  function socEl(x,withName){
+    var h=safeUrl(x&&x.url);if(!h)return null;
+    var name=SOCN[x.p]||'Website',a=el('a',null,withName?'so':'');
+    a.href=h;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name);a.appendChild(socIcon(x.p));
+    if(withName)a.appendChild(el('span',name));return a;
+  }
+  function drawSoc(){
+    var box=$('so-list');box.innerHTML='';
+    if(!soc.length)empty(box,'No social links yet.');
+    soc.forEach(function(x,i){box.appendChild(item(SOCN[x.p]||'Website',x.url,[['Remove',function(){soc.splice(i,1);dirty=true;drawSoc()}]]))});
+  }
+  $('so-add').addEventListener('click',function(){
+    var u=$('so-url').value.trim(),st=$('pf-status');
+    if(!safeUrl(u)){st.textContent='Paste a link that starts with https:// for the platform you chose.';return}
+    if(soc.length>=10){st.textContent='You can add up to 10 social links.';return}
+    soc.push({p:$('so-plat').value,url:safeUrl(u).slice(0,300)});$('so-url').value='';st.textContent='';dirty=true;drawSoc();
+  });
+  $('pf-share').addEventListener('click',function(){
+    var d={title:document.title,url:location.href};
+    if(navigator.share)navigator.share(d).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){$('pf-share').textContent='Link copied'});
+  });
+
+  $('del-acct').addEventListener('click',function(){
+    var c=cloud(),st=$('del-status');if(!c)return;
+    if(prompt('This deletes your profile, calendar, diary, messages and login for good. Type DELETE to confirm.')!=='DELETE')return;
+    st.textContent='Deleting...';
+    c.deleteAccount().then(function(){st.textContent='Your account and data were deleted.'})
+      .catch(function(err){st.textContent=err&&err.code==='auth/requires-recent-login'?'Your data is deleted. For security, log out, log in again, then tap Delete once more to remove the login itself.':'Could not finish ('+(err&&err.code||'error')+'). Try again.'});
+  });
+
   /* Hooks the cloud module calls */
   window.MySelfApp={
     local:function(kind){return store.get('myself.'+kind)},
@@ -580,10 +981,15 @@ document.getElementById('share').addEventListener('click',async()=>{
     },
     syncStatus:function(t){$('sync-status').textContent=t},
     authUI:function(u){
+      authReady=true;loggedIn=!!u;document.body.classList.toggle('authed',!!u);updateThemeBtn();
       $('open-auth').textContent=u?'Log out':'Log in';
       $('menu-auth').textContent=u?'Log out':'Login / Sign up';
       $('sync-status').textContent=u?'Signed in as '+u.email+'. Connecting...':'Not signed in. Your data stays on this device.';
       if(u&&dlg.open)dlg.close();
+      $('pf-gate').hidden=!!u;$('pf-wrap').hidden=!u;
+      if(!u)setProfile(null,true);
+      if(u&&!PUB&&views.indexOf(location.hash.slice(1))===-1)location.hash='profile';
+      route();
     },
     clearLocal:function(){
       ['posts','diary','draft'].forEach(function(n){try{localStorage.removeItem('myself.'+n);localStorage.removeItem('myself.'+n+'.prev')}catch(e){}});
@@ -591,16 +997,22 @@ document.getElementById('share').addEventListener('click',async()=>{
     }
   };
 
+  Object.assign(window.MySelfApp,{setPubUid:function(u){PUBUID=u;updateThemeBtn()},setTelegram:function(v){$('tg-channel').value=v||''},setProfile:setProfile,setOwner:setOwner,renderPublic:renderPublic});
   $("d-text").value=getDraft();
   drawPosts();drawDiary();route();
 })();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,getDoc,getDocs,query,where,addDoc,updateDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* Paste your Firebase web app config here (Project settings > General > Your apps). */
+import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+
+/* Optional but recommended: reCAPTCHA v3 site key for Firebase App Check (stops bots on the forms). */
+const RECAPTCHA_SITE_KEY="PASTE_RECAPTCHA_V3_SITE_KEY";
+
 const firebaseConfig={
   apiKey:"AIzaSyCXDxAg-6clwtPtMEIXebuK5fAUUo19GuU",
   authDomain:"mutation-soon.firebaseapp.com",
@@ -613,7 +1025,12 @@ const cloud={enabled:enabled,user:null};
 window.MySelfCloud=cloud;
 
 if(enabled){
-  const app=initializeApp(firebaseConfig),auth=getAuth(app);
+  const app=initializeApp(firebaseConfig);
+  if(!/^PASTE/.test(RECAPTCHA_SITE_KEY)){
+    if(location.hostname==="localhost")self.FIREBASE_APPCHECK_DEBUG_TOKEN=true;
+    initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
+  }
+  const auth=getAuth(app);
   let db;
   try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
   catch(e){db=getFirestore(app)}
@@ -625,6 +1042,30 @@ if(enabled){
   cloud.reset=(e)=>sendPasswordResetEmail(auth,e);
   cloud.google=()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)};
   cloud.logout=()=>signOut(auth);
+  cloud.getProfile=async(u)=>{const s=await getDoc(doc(db,"profiles",u));return s.exists()?s.data():null};
+  cloud.getEndorsements=async(u)=>(await getDocs(query(collection(db,"profiles",u,"endorsements"),where("approved","==",true)))).docs.map(d=>d.data());
+  cloud.saveProfile=(p)=>setDoc(doc(db,"profiles",cloud.user.uid),p);
+  cloud.resolve=async(u)=>{const k=u.toLowerCase();if(/^[a-z0-9_]{3,20}$/.test(k)){try{const s=await getDoc(doc(db,"handles",k));if(s.exists())return s.data().uid}catch(e){}}return u};
+  cloud.claimHandle=(nh,oh)=>runTransaction(db,async(tx)=>{
+    const uid=cloud.user.uid;
+    if(nh){const r=doc(db,"handles",nh),s=await tx.get(r);if(s.exists()&&s.data().uid!==uid)throw {code:"handle-taken"};if(!s.exists())tx.set(r,{uid})}
+    if(oh&&oh!==nh)tx.delete(doc(db,"handles",oh));
+  });
+  cloud.saveTelegram=(ch)=>setDoc(doc(db,"users",cloud.user.uid,"settings","telegram"),{channel:ch});
+  cloud.deleteAccount=async()=>{
+    const uid=cloud.user.uid,wipe=async(...path)=>{const s=await getDocs(collection(db,...path));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)))};
+    await wipe("users",uid,"posts");await wipe("users",uid,"diary");await wipe("users",uid,"settings");
+    await wipe("profiles",uid,"endorsements");await wipe("profiles",uid,"messages");
+    const pr=await getDoc(doc(db,"profiles",uid));
+    if(pr.exists()&&pr.data().handle)await deleteDoc(doc(db,"handles",pr.data().handle));
+    await deleteDoc(doc(db,"profiles",uid));
+    await deleteUser(auth.currentUser);
+  };
+  cloud.setTheme=(t)=>setDoc(doc(db,"profiles",cloud.user.uid),{theme:t},{merge:true});
+  cloud.addEndorsement=(u,e)=>addDoc(collection(db,"profiles",u,"endorsements"),e);
+  cloud.sendMessage=(u,m)=>addDoc(collection(db,"profiles",u,"messages"),m);
+  cloud.approve=(id)=>updateDoc(doc(db,"profiles",cloud.user.uid,"endorsements",id),{approved:true});
+  cloud.removeSub=(k,id)=>deleteDoc(doc(db,"profiles",cloud.user.uid,k,id));
 
   let unsubs=[];
   onAuthStateChanged(auth,async(user)=>{
@@ -640,6 +1081,9 @@ if(enabled){
       App.syncStatus("Signed in, but cloud saving failed ("+(err.code||"error")+"). Check your Firestore rules. Your data stays on this device.");
       return;
     }
+    unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","telegram"),(s)=>App.setTelegram(s.exists()?s.data().channel:""),()=>{}));
+    unsubs.push(onSnapshot(doc(db,"profiles",user.uid),(s)=>App.setProfile(s.exists()?s.data():null),()=>{}));
+    ["endorsements","messages"].forEach(k=>unsubs.push(onSnapshot(collection(db,"profiles",user.uid,k),(snap)=>App.setOwner(k,snap.docs.map(d=>({id:d.id,...d.data()}))),()=>{})));
     ["posts","diary"].forEach(kind=>{
       unsubs.push(onSnapshot(ref(kind),(snap)=>{
         App.setList(kind,snap.docs.map(d=>d.data()));
@@ -647,7 +1091,12 @@ if(enabled){
       },(err)=>App.syncStatus("Could not read from your account ("+(err.code||"error")+"). Your data stays on this device.")));
     });
   });
-}
+  const pubUid=new URLSearchParams(location.search).get("u");
+  if(pubUid){(async()=>{
+    try{const uid=await cloud.resolve(pubUid);window.MySelfApp.setPubUid(uid);const [p,l]=await Promise.all([cloud.getProfile(uid),cloud.getEndorsements(uid)]);window.MySelfApp.renderPublic(p,l)}
+    catch(e){window.MySelfApp.renderPublic(null,[])}
+  })()}
+}else if(new URLSearchParams(location.search).get("u")){window.MySelfApp.renderPublic(null,[])}
 </script>
 </body>
 </html>

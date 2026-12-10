@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>My Self</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Turns /my-self/yourname into /my-self/?u=yourname so short profile links work on GitHub Pages. */
+(function(){
+  var segs=location.pathname.split('/').filter(Boolean);
+  var gh=/github\.io$/.test(location.hostname)&&segs.length>0;
+  var base=gh?'/'+segs[0]+'/':'/';
+  var rest=gh?segs.slice(1):segs;
+  var h=(rest[0]||'').toLowerCase();
+  location.replace(base+(rest.length===1&&/^[a-z0-9_]{3,20}$/.test(h)?'?u='+h:''));
+})();
+</script>
+<noscript><a href="./">Go to My Self</a></noscript>
