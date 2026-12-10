@@ -1,28 +1,52 @@
-/* My Self — complete six-color South African theme */
+/* My Self — complete six-color theme: red, blue, white, green, black, yellow */
 :root {
-  --theme-red: #E8584D;
-  --theme-green: #17A06B;
-  --theme-gold: #FFB81C;
-  --theme-blue: #2E43D1;
-  --theme-black: #111111;
+  --theme-red: #A8271F;
+  --theme-blue: #001489;
   --theme-white: #FFFFFF;
-  --theme-accent: var(--theme-gold);
-  --theme-accent-ink: #8A6410;
+  --theme-green: #007749;
+  --theme-black: #111111;
+  --theme-yellow: #FFB81C;
+  --theme-accent: var(--theme-blue);
+  --theme-accent-ink: #FFFFFF;
 }
 
-[data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: #B3261E; }
-[data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: #00573A; }
-[data-theme="gold"],
-[data-theme="yellow"] { --theme-accent: var(--theme-gold); --theme-accent-ink: #8A6410; }
-[data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: #001489; }
-[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #FFFFFF; }
+[data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: #FFFFFF; }
+[data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: #FFFFFF; }
 [data-theme="white"] { --theme-accent: var(--theme-white); --theme-accent-ink: #111111; }
+[data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: #FFFFFF; }
+[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #FFFFFF; }
+[data-theme="yellow"] { --theme-accent: var(--theme-yellow); --theme-accent-ink: #111111; }
 
+/* Apply the selected theme to controls across every page. */
+.btn:not(.ghost),
 .save-btn,
-.btn.save-btn {
+.btn.save-btn,
+.fbtns .btn:not(.ghost) {
   background: var(--theme-accent);
   color: var(--theme-accent-ink);
-  border: 1px solid var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+.btn.ghost,
+.menu-btn,
+.gbtn,
+.guide-toc a,
+.starters button,
+.swatch,
+.theme-btn {
+  border-color: var(--theme-accent);
+}
+
+.logo,
+.brand span,
+.row h3,
+.guide-section h3,
+.sec h3,
+.fcols h4,
+.linkbtn,
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: var(--theme-accent);
 }
 
 .delete-btn {
@@ -34,8 +58,8 @@
   height: 30px;
   border: 0;
   border-radius: 50%;
-  background: #A8271F;
-  color: #fff;
+  background: var(--theme-red);
+  color: #FFFFFF;
   cursor: pointer;
   font-weight: 800;
   line-height: 30px;
