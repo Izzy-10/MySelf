@@ -1,69 +1,89 @@
-(function(){
+(function () {
   const fields = [
-    'name','title','email','phone','location','summary',
-    'experience','education','skills','references'
+    'name', 'title', 'email', 'phone', 'location',
+    'summary', 'experience', 'education', 'skills', 'references'
   ];
 
-  const get = id => document.getElementById(id);
-  const STORE = 'myself.cv';
+  const $ = id => document.getElementById(id);
 
-  function read(){
-    try{return JSON.parse(localStorage.getItem(STORE)) || {}}
-    catch(e){return {}}
+  function loadCV() {
+    try {
+      return JSON.parse(localStorage.getItem('myself.cv')) || {};
+    } catch (_) {
+      return {};
+    }
   }
 
-  function refresh(){
-    const cv = read();
-    fields.forEach(name=>{
-      const input=get('cv-'+name);
-      if(input && cv[name] !== undefined) input.value=cv[name];
+  function updatePreview() {
+    $('cv-preview-name').textContent =
+      $('cv-name').value.trim() || 'Your Name';
+
+    $('cv-preview-title').textContent =
+      $('cv-title').value.trim();
+
+    $('cv-preview-contact').textContent = [
+      $('cv-location').value.trim(),
+      $('cv-email').value.trim(),
+      $('cv-phone').value.trim()
+    ].filter(Boolean).join(' • ');
+
+    fields.forEach(function (name) {
+      if (['name', 'title', 'email', 'phone', 'location'].includes(name)) return;
+      $('cv-preview-' + name).textContent =
+        $('cv-' + name).value.trim();
     });
-    get('cv-public').checked=!!cv.public;
+  }
+
+  function loadSavedCV() {
+    const cv = loadCV();
+
+    fields.forEach(function (name) {
+      $('cv-' + name).value = cv[name] || '';
+    });
+
+    $('cv-public').checked = cv.public === true;
     updatePreview();
   }
 
-  function updatePreview(){
-    get('cv-preview-name').textContent=get('cv-name').value.trim() || 'Your Name';
-    get('cv-preview-title').textContent=get('cv-title').value.trim();
-    get('cv-preview-contact').textContent=[
-      get('cv-location').value.trim(),
-      get('cv-email').value.trim(),
-      get('cv-phone').value.trim()
-    ].filter(Boolean).join('  •  ');
-    fields.forEach(name=>{
-      if(name==='name'||name==='title'||name==='email'||name==='phone'||name==='location')return;
-      get('cv-preview-'+name).textContent=get('cv-'+name).value.trim();
+  $('cv-form').addEventListener('input', updatePreview);
+
+  $('cv-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const cv = {
+      public: $('cv-public').checked
+    };
+
+    fields.forEach(function (name) {
+      cv[name] = $('cv-' + name).value.trim();
     });
-  }
 
-  document.addEventListener('input',e=>{
-    if(e.target.closest('#cv-form')) updatePreview();
-  });
+    localStorage.setItem('myself.cv', JSON.stringify(cv));
 
-  get('cv-form').addEventListener('submit',async function(e){
-    e.prevent(){
-      const cv={public:get('cv-public').checked};
-      fields.forEach(name=>cv[name]=get('cv-'+name).value.trim());
-      localStorage.setItem(STORE,JSON.stringify(cv));
+    const cloud = window.MySelfCloud;
+    if (cloud && cloud.user && cloud.saveProfile) {
+      try {
+        const profile = await cloud.getProfile(cloud.user.uid) || {};
 
-      const cloud=window.MySelfCloud;
-      if(cloud && cloud.user && cloud.getProfile && cloud.saveProfile){
-        try{
-          const existing=await cloud.getProfile(cloud.user.uid)||{};
-          await cloud.saveProfile({...existing,cv,cvPublic:cv.public});
-          get('cv-status').textContent='CV saved privately to your account.';
-          if(cv.public)get('cv-status').textContent='CV saved and will appear on your public page.';
-        }catch(error){
-          get('cv-status').textContent='CV saved on this device, but cloud saving failed.';
-        }
-      }else{
-        get('cv-status').textContent='CV saved on this device.';
-      }
+        await cloud.saveProfile({
+          ...profile,
+          cv: cv.public ? cv : null,
+          cvPublic: cv.public
+        });
+
+        $('cv-status').textContent = cv.public
+          ? 'CV saved and shared publicly.'
+          : 'CV saved privately.';
+        return;
+      } catch (_) {}
     }
+
+    $('cv-status').textContent = 'CV saved on this device.';
   });
 
-  get('cv-print').addEventListener('click',()=>window.print());
+  $('cv-print').addEventListener('click', function () {
+    window.print();
+  });
 
-  refresh();
+  loadSavedCV();
 })();
-```
