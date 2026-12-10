@@ -1,0 +1,52 @@
+/* My Self — six-color theme extracted for modular use */
+:root {
+  --theme-red: #E8584D;
+  --theme-green: #17A06B;
+  --theme-gold: #FFB81C;
+  --theme-blue: #2E43D1;
+  --theme-black: #111111;
+  --theme-white: #FFFFFF;
+  --theme-accent: var(--theme-gold);
+  --theme-accent-ink: #8A6410;
+}
+
+[data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: #B3261E; }
+[data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: #00573A; }
+[data-theme="gold"] { --theme-accent: var(--theme-gold); --theme-accent-ink: #8A6410; }
+[data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: #001489; }
+[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #111111; }
+[data-theme="white"] { --theme-accent: var(--theme-white); --theme-accent-ink: #111111; }
+
+.save-btn,
+.btn.save-btn {
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
+  border: 1px solid var(--theme-accent);
+}
+
+.delete-btn {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #A8271F;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 30px;
+  text-align: center;
+}
+
+.mgrid div { position: relative; }
+
+.link-save-row,
+.media-save-row {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1rem;
+}
