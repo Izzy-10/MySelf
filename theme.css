@@ -50,3 +50,9 @@
   gap: .6rem;
   margin-top: 1rem;
 }
+
+/* Smaller footer/bottom-menu links across the landing page and app pages. */
+.fcols a {
+  font-size: .86rem;
+  padding: .35rem 0;
+}
