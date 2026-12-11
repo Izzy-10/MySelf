@@ -33,6 +33,34 @@ When you are logged in, your calendar and diary sync across your devices. When y
 - GitHub Pages for hosting
 - Light and dark theme that follows the device setting
 
+## Project structure
+
+```
+index.html        page frame: header, footer and login box
+views/            one small file per screen
+  home.html  dashboard.html  calendar.html  media.html  link-in-bio.html
+  influencers.html  diary.html  cv.html  guide.html  privacy.html
+  gate.html  profile.html  public.html
+css/styles.css    all styles
+js/loader.js      loads the views, then the scripts below in order
+js/core.js        helpers, saving on this device, menu and page routing
+js/planner.js     calendar, Telegram channel, diary, dashboard, backups, media, link in bio
+js/auth.js        login, sign up, Google sign-in, password reset
+js/profile.js     My Profile editor and the public profile page
+js/theme.js       page colors (South African flag)
+js/social.js      social links and the Share button
+js/hooks.js       delete account, bridge to Firebase, start-up
+js/cv-builder.js  CV Builder screen (private copy, optional public CV)
+js/firebase.js    Firebase: accounts, cloud saving, handles (module)
+js/share.js       footer Share button
+404.html          short profile links on GitHub Pages
+functions/        Cloud Functions (email alerts, Telegram posting)
+```
+
+To change a screen, edit its file in `views/`. To add a screen, add `views/name.html`, add `name` to the `VIEWS` list in `js/loader.js`, and add it to the `views` list in `js/core.js` if it should be private.
+
+The scripts are plain files that share one scope, so keep their order in `js/loader.js`. The page now loads its screens with `fetch`, so it must be opened through a web server (GitHub Pages or `python3 -m http.server`), not by double-clicking `index.html`.
+
 ## Run it locally
 
 1. Clone the repo:
