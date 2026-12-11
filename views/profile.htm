@@ -1,0 +1,44 @@
+<div class="view" id="v-profile"><div class="page">
+  <h2 class="title">My Profile</h2>
+  <div id="pf-gate"><p class="lead">Log in to create your profile page.</p></div>
+  <div id="pf-wrap" hidden>
+    <p class="lead">Build the page people see when they open your link.</p>
+    <div class="form">
+      <div class="avl" id="pe-av" aria-hidden="true"></div>
+      <label for="pf-avatar">Picture (social media link)</label>
+      <input id="pf-avatar" placeholder="https://github.com/yourname" maxlength="200">
+      <p class="note" style="margin-top:.4rem">You cannot upload photos. Paste a link to your GitHub, Instagram, TikTok or X profile and we show that profile picture. If it cannot load, you get your initials.</p>
+      <label for="pf-name">Name</label><input id="pf-name" maxlength="60" autocomplete="name">
+      <label for="pf-handle">Your page name (for your link)</label><input id="pf-handle" maxlength="20" placeholder="sizwe" autocapitalize="none">
+      <p class="note" style="margin-top:.4rem">3 to 20 letters, numbers or underscores. Your link becomes .../my-self/yourname</p>
+      <label for="pf-head">Headline</label><input id="pf-head" maxlength="100" placeholder="Web developer and student in Durban">
+      <label>Page color (South African flag)</label>
+      <div class="sw" id="sw-edit" role="group" aria-label="Page color"></div>
+      <p class="note" style="margin-top:.5rem">Changes the color around your white page. The white middle stays white.</p>
+      <label for="pf-hl">Hire me button text</label><input id="pf-hl" maxlength="30" placeholder="Hire me">
+      <label for="pf-hu">Hire me link (any link you want)</label><input id="pf-hu" maxlength="300" placeholder="https://wa.me/27... or mailto:you@email.com">
+      <label for="pf-avail">Availability line</label><input id="pf-avail" maxlength="80" placeholder="Available for projects &amp; collaborations">
+      <label for="pf-bio">Bio</label>
+      <p class="note" style="margin:0 0 .5rem">A great bio is unique and relatable. Start with one of these or write your own, then edit it.</p>
+      <div class="starters"><button type="button" data-s="0">Starter 1</button><button type="button" data-s="1">Starter 2</button><button type="button" data-s="2">Starter 3</button></div>
+      <textarea id="pf-bio" maxlength="600"></textarea>
+      <label for="ed-school">Education</label>
+      <input id="ed-school" maxlength="80" placeholder="School or university">
+      <input id="ed-deg" maxlength="80" placeholder="Qualification or subject">
+      <input id="ed-yrs" maxlength="20" placeholder="Years, e.g. 2025 to 2027">
+      <button class="linkbtn" type="button" id="ed-add">Add education</button>
+      <div class="list" id="ed-list"></div>
+      <label for="so-plat">Social links</label>
+      <select id="so-plat"></select>
+      <input id="so-url" maxlength="300" placeholder="Paste the link to your profile">
+      <button class="linkbtn" type="button" id="so-add">Add social link</button>
+      <div class="list" id="so-list"></div>
+      <button class="btn" type="button" id="pf-save">Save profile</button>
+      <p class="note" id="pf-status" role="status"></p>
+      <p class="note" id="pf-link"></p>
+    </div>
+    <div class="sec"><h3>Endorsements</h3><p class="note" style="margin-top:0">People can endorse you from your public page. Approve the ones you want shown.</p><div class="list" id="own-end"></div></div>
+    <div class="sec"><h3>Delete my account</h3><p class="note" style="margin-top:0">Deletes your profile, calendar, diary, endorsements, messages and login for good.</p><button class="btn ghost" type="button" id="del-acct" style="margin:0">Delete my account and data</button><p class="note" id="del-status" role="status"></p></div>
+    <div class="sec"><h3>Messages</h3><p class="note" style="margin-top:0">Messages sent from the contact form on your page.</p><div class="list" id="own-msg"></div></div>
+  </div>
+</div></div>
