@@ -1,0 +1,47 @@
+<div class="view" id="v-public"><div class="page pub">
+  <button class="theme-btn" id="theme-btn" type="button" aria-expanded="false" aria-controls="theme-pop" hidden><i class="pal" aria-hidden="true"></i>Page color</button>
+  <div class="theme-pop" id="theme-pop" hidden><div class="sw" id="sw-pub" role="group" aria-label="Page color"></div></div>
+  <div class="pcard" id="pcard">
+  <div class="avl" id="pb-av" aria-hidden="true"></div>
+  <h2 class="title" id="pb-name" style="margin:0 auto .25rem">Loading...</h2>
+  <p class="lead" id="pb-head" style="margin:0 auto 1rem"></p>
+  <a class="btn" id="pb-hire" hidden></a>
+  <div class="soc-row" id="pb-soc"></div>
+  <p class="empty" id="pb-miss" hidden>This profile was not found.</p>
+  <div id="pb-body" hidden>
+    <div class="sec" id="pb-bio-s"><h3>About me</h3><p id="pb-bio" style="white-space:pre-wrap"></p></div>
+    <div class="sec" id="pb-edu-s"><h3>Education</h3><div id="pb-edu"></div></div>
+    <div class="sec" id="pb-cv-s" hidden><h3>CV</h3><div class="cvp" id="pb-cv"></div></div>
+    <div class="sec" id="pb-end-s"><h3>Endorsements</h3><div id="pb-end"></div>
+      <form class="form" id="end-form">
+        <label for="en-name">Your name</label><input id="en-name" required maxlength="60">
+        <label for="en-text">Your endorsement</label><textarea id="en-text" required maxlength="400" style="min-height:90px"></textarea>
+        <input class="hp" id="en-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Endorse</button>
+        <p class="note" id="en-status" role="status"></p>
+      </form>
+    </div>
+    <div class="sec" id="pb-msg-s"><h3>Contact me</h3>
+      <form class="form" id="msg-form">
+        <label for="mg-name">Name</label><input id="mg-name" required maxlength="60">
+        <label for="mg-email">Email</label><input id="mg-email" type="email" required maxlength="120">
+        <label for="mg-text">Message</label><textarea id="mg-text" required maxlength="1000"></textarea>
+        <input class="hp" id="mg-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Send</button>
+        <p class="note" id="mg-status" role="status"></p>
+      </form>
+    </div>
+    <div class="pfoot">
+      <div class="brand" id="pf-brand"></div>
+      <p class="tag" id="pf-tag"></p>
+      <p class="status" id="pf-avail-line"><i class="dot" aria-hidden="true"></i><span id="pf-avail-t"></span></p>
+      <div class="fbtns"><a class="btn" href="#pb-bio-s">About me</a><button class="btn ghost" type="button" id="pf-share">Share</button></div>
+      <div class="fcols">
+        <nav aria-label="Pages"><h4>Pages</h4><a href="#pb-bio-s" id="a-bio">About me</a><a href="#pb-edu-s" id="a-edu">Education</a><a href="#pb-cv-s" id="a-cv">CV</a><a href="#pb-end-s">Endorsements</a><a href="#pb-msg-s">Contact</a></nav>
+        <nav aria-label="Connect" id="pf-conn-col"><h4>Connect</h4><div id="pf-conn"></div></nav>
+      </div>
+      <div class="legal"><p id="pf-copy"></p><p>Made with <a href="./">My Self</a> &middot; <a href="./#privacy">Privacy</a></p></div>
+    </div>
+  </div>
+  </div>
+</div></div>
