@@ -118,7 +118,12 @@ function renderPublic(p,list){
   $('pf-tag').textContent=p.headline||'';$('pf-tag').hidden=!p.headline;
   $('pf-avail-t').textContent=p.status||'';$('pf-avail-line').hidden=!p.status;
   $('a-bio').hidden=!p.bio;$('a-edu').hidden=!es.length;
-  var cv=p.cv&&p.cvPublic!==false?p.cv:null,cb=$('pb-cv');cb.innerHTML='';
+  var bl=$('pb-links');bl.innerHTML='';
+(Array.isArray(p.bioLinks)&&p.bioLinksPublic!==false?p.bioLinks:[]).slice(0,3).forEach(function(l){
+  var h=safeUrl(l&&l.url);if(!h||!l.label)return;
+  var a=el('a',String(l.label).slice(0,40),'btn ghost');a.href=h;a.target='_blank';a.rel='noopener noreferrer';bl.appendChild(a);
+});
+var cv=p.cv&&p.cvPublic!==false?p.cv:null,cb=$('pb-cv');cb.innerHTML='';
   $('pb-cv-s').hidden=!cv;$('a-cv').hidden=!cv;
   if(cv){
     [cv.title,[cv.location,cv.email,cv.phone].filter(Boolean).join(' · ')].forEach(function(t){if(t)cb.appendChild(el('p',t))});

@@ -5,6 +5,23 @@ function postSub(p){
   if(p.status==='sent')t+=' · Sent';else if(p.status==='failed')t+=' · Failed: '+(p.error||'error');else if(p.plat==='Telegram')t+=' · Posts automatically';
   return t;
 }
+var POST_URL={
+  'Instagram':['https://www.instagram.com/',false],
+  'TikTok':['https://www.tiktok.com/upload',false],
+  'Facebook':['https://www.facebook.com/',false],
+  'Pinterest':['https://www.pinterest.com/pin-builder/',false],
+  'LinkedIn':['https://www.linkedin.com/feed/?shareActive=true&text=',true],
+  'Threads':['https://www.threads.net/intent/post?text=',true],
+  'YouTube Shorts':['https://studio.youtube.com/',false],
+  'Snapchat':['https://www.snapchat.com/',false],
+  'Telegram':['https://t.me/share/url?url=&text=',true]
+};
+function postNow(p){
+  var t=POST_URL[p.plat],st=$('p-status');if(!t)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(p.title).catch(function(){});
+  window.open(t[0]+(t[1]?encodeURIComponent(p.title):''),'_blank','noopener');
+  st.textContent=t[1]?'Opened '+p.plat+' with your text ready. Check it and tap Post there.':'Your text is copied. Paste it into '+p.plat+', add your photo or video, then post.';
+}
 var editPost=null;
 function resetPost(){editPost=null;$('post-form').reset();$('p-submit').textContent='Schedule post';$('p-cancel').hidden=true}
 function drawPosts(){
@@ -12,6 +29,7 @@ function drawPosts(){
   if(!list.length)empty(box,'No posts scheduled yet.');
   list.forEach(function(p){
     box.appendChild(item(p.title,postSub(p),[
+      ['Post now',function(){postNow(p)}],
       ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus()}],
       ['Delete',function(){if(editPost===p.id)resetPost();cloudDelete('posts',p.id);stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
     ]));
@@ -105,20 +123,102 @@ $('import').addEventListener('change',function(){
   rd.readAsText(f);
 });
 
-/* Media */
-$('m-file').addEventListener('change',function(){
-  var g=$('m-grid');
-  Array.prototype.forEach.call(this.files,function(f){
-    var d=document.createElement('div'),u=URL.createObjectURL(f),m;
-    if(f.type.indexOf('image/')===0){m=document.createElement('img');m.src=u;m.alt=f.name}
-    else if(f.type.indexOf('video/')===0){m=document.createElement('video');m.src=u;m.muted=true;m.preload='metadata'}
-    else{d.textContent=f.name}
-    if(m)d.appendChild(m);g.appendChild(d);
+/* Media library: Save to library keeps files on this device (IndexedDB) */
+var MEDIA_MAX=24,MEDIA_MB=25,mediaPending=[],mediaUrls=[],mediaTok=0;
+function mediaTx(mode,fn){
+  return new Promise(function(ok,fail){
+    if(!window.indexedDB){fail(new Error('no storage'));return}
+    var r=indexedDB.open('myself-media',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('files',{keyPath:'id'})};
+    r.onerror=function(){fail(r.error)};
+    r.onsuccess=function(){
+      var db=r.result,tx=db.transaction('files',mode),res=fn(tx.objectStore('files'));
+      tx.oncomplete=function(){db.close();ok(res&&res.result)};
+      tx.onerror=tx.onabort=function(){db.close();fail(tx.error||new Error('Could not save'))};
+    };
   });
-  $('m-empty').style.display=g.children.length?'none':'block';this.value='';
+}
+function mediaAll(){return mediaTx('readonly',function(st){return st.getAll()}).then(function(x){return x||[]})}
+function mediaPutAll(list){return mediaTx('readwrite',function(st){list.forEach(function(r){st.put(r)})})}
+function mediaDel(id){return mediaTx('readwrite',function(st){st.delete(id)})}
+function mediaClear(){return mediaTx('readwrite',function(st){st.clear()})}
+function mediaTile(rec,pending,onRemove){
+  var d=document.createElement('div'),u=URL.createObjectURL(rec.blob),m;mediaUrls.push(u);
+  if(rec.type.indexOf('image/')===0){m=document.createElement('img');m.src=u;m.alt=rec.name}
+  else if(rec.type.indexOf('video/')===0){m=document.createElement('video');m.src=u;m.muted=true;m.preload='metadata'}
+  else d.textContent=rec.name;
+  if(m)d.appendChild(m);
+  if(pending){var t=document.createElement('span');t.className='mbadge';t.textContent='Not saved';d.appendChild(t)}
+  var b=document.createElement('button');b.type='button';b.className='mdel';b.textContent='Remove';b.setAttribute('aria-label','Remove '+rec.name);
+  b.addEventListener('click',onRemove);d.appendChild(b);return d;
+}
+function drawMedia(){
+  var tok=++mediaTok,g=$('m-grid');
+  mediaUrls.forEach(function(u){URL.revokeObjectURL(u)});mediaUrls=[];g.innerHTML='';
+  function paint(saved){
+    if(tok!==mediaTok)return;
+    mediaPending.forEach(function(r,i){g.appendChild(mediaTile(r,true,function(){mediaPending.splice(i,1);drawMedia()}))});
+    saved.sort(function(a,b){return b.added-a.added}).forEach(function(r){g.appendChild(mediaTile(r,false,function(){mediaDel(r.id).then(drawMedia).catch(function(){})}))});
+    $('m-empty').hidden=!!(mediaPending.length||saved.length);
+  }
+  mediaAll().then(paint).catch(function(){
+    paint([]);$('m-status').textContent='Saving files on this device is not available in this browser.';
+  });
+}
+$('m-file').addEventListener('change',function(){
+  var st=$('m-status'),files=Array.prototype.slice.call(this.files),skipped=0;this.value='';
+  files.forEach(function(f){
+    var ok=(f.type.indexOf('image/')===0||f.type.indexOf('video/')===0)&&f.size<=MEDIA_MB*1048576;
+    if(!ok){skipped++;return}
+    mediaPending.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name:f.name,type:f.type,blob:f,added:Date.now()});
+  });
+  st.textContent=skipped?skipped+' file'+(skipped===1?'':'s')+' skipped. Only photos and videos up to '+MEDIA_MB+' MB are allowed.':(mediaPending.length?'Tap Save to library to keep your files.':'');
+  drawMedia();
+});
+$('m-save').addEventListener('click',function(){
+  var st=$('m-status');
+  if(!mediaPending.length){st.textContent='Choose photos or videos first, then tap Save to library.';return}
+  mediaAll().then(function(saved){
+    if(saved.length+mediaPending.length>MEDIA_MAX)throw {limit:true};
+    return mediaPutAll(mediaPending);
+  }).then(function(){
+    var n=mediaPending.length;mediaPending=[];
+    st.textContent='Saved '+n+' file'+(n===1?'':'s')+' to your library on this device.';drawMedia();
+  }).catch(function(e){
+    st.textContent=e&&e.limit?'Your library holds up to '+MEDIA_MAX+' files. Remove some first.':'Could not save. Your browser may be out of space.';
+  });
 });
 
-/* Link in bio */
-[['b-name','bp-name'],['b-1','bp-1'],['b-2','bp-2'],['b-3','bp-3']].forEach(function(x){
-  $(x[0]).addEventListener('input',function(){$(x[1]).textContent=this.value||' '});
+/* Link in bio: Save keeps it on this device and in your account; it can also show on your public page */
+var BIO_KEY='myself.bio',BIO_DEFAULT=['Shop the new drop','Latest playlist','Book a collab'];
+function bioLocal(){try{return JSON.parse(localStorage.getItem(BIO_KEY))||null}catch(e){return null}}
+function drawBioPreview(){
+  $('bp-name').textContent=$('b-name').value||' ';
+  [1,2,3].forEach(function(i){
+    var a=$('bp-'+i),l=$('b-'+i).value.trim(),u=safeUrl($('b-u'+i).value);
+    a.textContent=l;a.hidden=!l;
+    if(u){a.href=u;a.target='_blank';a.rel='noopener noreferrer'}else{a.href='#link-in-bio';a.removeAttribute('target')}
+  });
+}
+function fillBio(o){
+  o=o||{};
+  $('b-name').value=o.name!=null?o.name:'Your Brand';
+  [1,2,3].forEach(function(i){
+    var l=(o.links||[])[i-1]||{};
+    $('b-'+i).value=l.label!=null?l.label:BIO_DEFAULT[i-1];$('b-u'+i).value=l.url||'';
+  });
+  $('b-public').checked=o.public===true;drawBioPreview();
+}
+['b-name','b-1','b-2','b-3','b-u1','b-u2','b-u3'].forEach(function(id){$(id).addEventListener('input',drawBioPreview)});
+$('b-save').addEventListener('click',function(){
+  var st=$('b-status'),links=[1,2,3].map(function(i){return {label:$('b-'+i).value.trim().slice(0,40),url:$('b-u'+i).value.trim().slice(0,300)}});
+  for(var i=0;i<3;i++){if(links[i].url&&!safeUrl(links[i].url)){st.textContent='Link '+(i+1)+' address does not look right. Use https://, mailto: or tel:.';return}}
+  var o={name:$('b-name').value.trim().slice(0,40),links:links,public:$('b-public').checked},ok=true;
+  try{localStorage.setItem(BIO_KEY,JSON.stringify(o))}catch(e){ok=false}
+  var c=cloud();
+  if(!c){stamp(st,ok);return}
+  var pub=o.public?links.filter(function(l){return l.label&&safeUrl(l.url)}).map(function(l){return {label:l.label,url:safeUrl(l.url).slice(0,300)}}):[];
+  c.saveBio(o).then(function(){return c.saveProfile({bioLinks:pub,bioLinksPublic:o.public})})
+    .then(function(){st.textContent=o.public?'Saved. Your links show on your public page.':'Saved privately.'})
+    .catch(function(){st.textContent='Saved on this device. It could not reach your account.'});
 });
