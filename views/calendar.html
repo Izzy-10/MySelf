@@ -1,0 +1,21 @@
+<div class="view" id="v-calendar"><div class="page">
+  <h2 class="title">Calendar and scheduling</h2>
+  <p class="lead">Plan a post and pick when it goes out.</p>
+  <form class="form" id="post-form">
+    <label for="p-title">Post idea</label><input id="p-title" required maxlength="120" placeholder="Sim Wear drop teaser">
+    <label for="p-plat">Platform</label>
+    <select id="p-plat"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Pinterest</option><option>LinkedIn</option><option>Threads</option><option>YouTube Shorts</option><option>Snapchat</option><option>Telegram</option></select>
+    <label for="p-when">Date and time</label><input id="p-when" type="datetime-local" required>
+    <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
+    <p class="note" id="p-status" role="status"></p>
+  </form>
+  <div class="sec" style="margin-top:1.5rem;max-width:30rem">
+    <h3>Auto-post to Telegram</h3>
+    <p class="note" style="margin-top:0">Posts you schedule for Telegram go out by themselves. Add <b>@PASTE_BOT_USERNAME</b> as an admin of your channel, then type the channel name.</p>
+    <label for="tg-channel">Your channel</label><input id="tg-channel" maxlength="40" placeholder="@yourchannel" autocapitalize="none">
+    <button class="linkbtn" type="button" id="tg-save">Save channel</button>
+    <p class="note" id="tg-status" role="status"></p>
+  </div>
+  <div class="list" id="post-list"></div>
+  <p class="note">Posts save on this device automatically. Auto-publishing and syncing across devices come with accounts.</p>
+</div></div>
