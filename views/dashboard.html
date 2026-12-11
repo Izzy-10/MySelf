@@ -1,0 +1,14 @@
+<div class="view" id="v-dashboard"><div class="page">
+  <h2 class="title">Dashboard</h2>
+  <p class="lead">Your week at a glance. These numbers come from what you add in this browser.</p>
+  <div class="row"><h3>Scheduled posts</h3><p id="d-count">0</p></div>
+  <div class="row"><h3>Next post</h3><p id="d-next">Nothing scheduled yet. Add one in Calendar and scheduling.</p></div>
+  <div class="row"><h3>Diary entries</h3><p id="d-diary">0</p></div>
+  <div class="row"><h3>Backup</h3><div>
+    <p>Download a copy of your calendar and diary, or restore one.</p>
+    <p style="margin-top:.8rem"><button class="btn" type="button" id="export">Export backup</button><label class="btn ghost" for="import" style="display:inline-block;margin:0 0 0 .5rem;cursor:pointer">Import backup</label><input id="import" type="file" accept="application/json,.json" hidden></p>
+    <p class="note" id="b-msg" role="status"></p>
+  </div></div>
+  <p class="note" id="sync-status" role="status">Not signed in. Your data stays on this device.</p>
+  <p class="note" id="storage-warn" hidden>Saving is blocked in this browser (private mode or storage turned off). Your entries will be lost when you close the page, so export a backup before leaving.</p>
+</div></div>
