@@ -1,8 +1,10 @@
 <div class="view" id="v-media"><div class="page">
   <h2 class="title">Media library</h2>
-  <p class="lead">Add photos and videos for your next posts.</p>
+  <p class="lead">Add photos and videos for your next posts, then tap Save to library to keep them.</p>
   <label for="m-file">Choose files</label><input id="m-file" type="file" accept="image/*,video/*" multiple>
+  <p style="margin-top:1rem"><button class="btn" type="button" id="m-save">Save to library</button></p>
+  <p class="note" id="m-status" role="status"></p>
   <div class="mgrid" id="m-grid"></div>
   <p class="empty" id="m-empty">No media yet.</p>
-  <p class="note">Files stay on your device and clear when you close the page. Cloud storage comes later.</p>
+  <p class="note">Saved files stay in this browser on this device (up to 24 files, 25 MB each). Files marked Not saved are lost if you leave. Cloud storage comes later.</p>
 </div></div>
