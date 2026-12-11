@@ -187,3 +187,12 @@ dialog h2{font-family:var(--display);font-size:1.4rem;margin-bottom:.25rem}
   .cv-preview{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;background:#fff;color:#000;padding:0}
   .cv-preview h2,.cv-preview h3,.cv-preview p{color:#000}
 }
+
+/* Media library and Link in bio */
+.mgrid div{position:relative}
+.mbadge{position:absolute;left:4px;top:4px;background:var(--gold);color:#1A1307;font-size:.65rem;font-weight:600;padding:.1rem .45rem;border-radius:999px}
+.mdel{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:.2rem .55rem;font:inherit;font-size:.7rem;cursor:pointer}
+.mdel:hover{background:#000}
+input[type=checkbox]{width:auto;padding:0;margin-right:.5rem;vertical-align:middle}
+.bio-links{display:flex;flex-direction:column;gap:.6rem;margin:1rem auto 0;max-width:22rem}
+.bio-links .btn.ghost{margin:0;display:block;text-align:center}
