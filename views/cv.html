@@ -1,0 +1,69 @@
+<div class="view" id="v-cv">
+  <div class="page">
+    <h2 class="title">Build your CV</h2>
+    <p class="lead">Create a CV privately and choose whether to show it publicly.</p>
+
+    <form class="form" id="cv-form">
+      <label for="cv-name">Full name</label>
+      <input id="cv-name" required maxlength="80">
+
+      <label for="cv-title">Professional title</label>
+      <input id="cv-title" maxlength="100">
+
+      <label for="cv-email">Email</label>
+      <input id="cv-email" type="email" maxlength="120">
+
+      <label for="cv-phone">Phone</label>
+      <input id="cv-phone" maxlength="30">
+
+      <label for="cv-location">Location</label>
+      <input id="cv-location" maxlength="80">
+
+      <label for="cv-summary">Professional summary</label>
+      <textarea id="cv-summary" maxlength="1000"></textarea>
+
+      <label for="cv-experience">Experience</label>
+      <textarea id="cv-experience" maxlength="4000"></textarea>
+
+      <label for="cv-education">Education</label>
+      <textarea id="cv-education" maxlength="3000"></textarea>
+
+      <label for="cv-skills">Skills</label>
+      <textarea id="cv-skills" maxlength="2000"></textarea>
+
+      <label for="cv-references">References</label>
+      <textarea id="cv-references" maxlength="2000"></textarea>
+
+      <label>
+        <input id="cv-public" type="checkbox">
+        Show this CV on my public landing page
+      </label>
+<p class="note">If you tick this, your email, phone number, location and references show on your public page for anyone with your link. Leave out anything you do not want shared.</p>
+
+      <button class="btn" type="submit">Save CV</button>
+      <button class="btn ghost" type="button" id="cv-print">Print / Save PDF</button>
+      <p class="note" id="cv-status" role="status"></p>
+    </form>
+
+    <section class="cv-preview">
+      <h2 id="cv-preview-name">Your Name</h2>
+      <p id="cv-preview-title"></p>
+      <p id="cv-preview-contact"></p>
+
+      <h3>Professional summary</h3>
+      <p id="cv-preview-summary"></p>
+
+      <h3>Experience</h3>
+      <p id="cv-preview-experience"></p>
+
+      <h3>Education</h3>
+      <p id="cv-preview-education"></p>
+
+      <h3>Skills</h3>
+      <p id="cv-preview-skills"></p>
+
+      <h3>References</h3>
+      <p id="cv-preview-references"></p>
+    </section>
+  </div>
+</div>
