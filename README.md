@@ -39,7 +39,7 @@ When you are logged in, your calendar and diary sync across your devices. When y
 index.html        page frame: header, footer and login box
 views/            one small file per screen
   home.html  dashboard.html  calendar.html  media.html  link-in-bio.html
-  influencers.html  diary.html  cv.html  guide.html  privacy.html
+  influencers.html  diary.html  cv.html  guide.html  privacy.html  terms.html
   gate.html  profile.html  public.html
 css/styles.css    all styles
 js/loader.js      loads the views, then the scripts below in order
@@ -54,7 +54,7 @@ js/cv-builder.js  CV Builder screen (private copy, optional public CV)
 js/firebase.js    Firebase: accounts, cloud saving, handles (module)
 js/share.js       footer Share button
 404.html          short profile links on GitHub Pages
-functions/        Cloud Functions (email alerts, Telegram posting)
+functions/        Cloud Functions (email alerts, Telegram and LinkedIn posting)
 ```
 
 To change a screen, edit its file in `views/`. To add a screen, add `views/name.html`, add `name` to the `VIEWS` list in `js/loader.js`, and add it to the `views` list in `js/core.js` if it should be private.
@@ -178,6 +178,32 @@ These need the Firebase **Blaze** (pay as you go) plan. Light use usually stays 
 6. The index can take a few minutes to build. Until it is ready, the Telegram job logs an error with a link.
 
 What you get: an email when someone messages or endorses a profile owner, and posts scheduled for **Telegram** go out within about 5 minutes of their time. Each person adds the bot as an admin of their own channel and types the channel name in Calendar and scheduling. Instagram and TikTok need Meta and TikTok app approval, which is the next step.
+
+### 2b. LinkedIn auto-posting
+You do the LinkedIn side once. Each person who uses My Self then connects their own LinkedIn.
+
+1. **LinkedIn Page:** create a LinkedIn Page for My Self (linkedin.com/company/setup/new). LinkedIn needs an app to be linked to a Page.
+2. **LinkedIn app:** go to linkedin.com/developers, tap Create app, pick your Page, and add a privacy policy address (your site's `#privacy` page).
+3. **Products:** on the app's Products tab, add **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
+4. **Deploy first to get the callback address:** the deploy prints the address of `linkedinCallback`. It looks like `https://us-central1-mutation-soon.cloudfunctions.net/linkedinCallback`.
+5. **Redirect address:** on the app's Auth tab, add that exact address under Authorized redirect URLs for your app.
+6. **Settings file:** copy `functions/.env.example` to `functions/.env` and set `LINKEDIN_REDIRECT_URI` (the same address) and `SITE_URL` (your website address, for example `https://myself-social.vercel.app`).
+7. **Secrets:** copy the Client ID and Client Secret from the Auth tab, then run these. Never paste the secret into a chat or into the repo:
+   ```bash
+   firebase functions:secrets:set LINKEDIN_CLIENT_ID
+   firebase functions:secrets:set LINKEDIN_CLIENT_SECRET
+   ```
+8. **Deploy:** `firebase deploy --only functions,firestore:indexes`
+9. **Test:** log in, open Calendar and scheduling, tap **Connect LinkedIn**, approve, then schedule a LinkedIn post a few minutes ahead.
+
+Good to know:
+- LinkedIn logins last about 60 days and cannot be renewed quietly. The page shows the date, and a post waits (up to a day) if the login has expired.
+- Text posts only for now. Photos and videos need online storage first.
+- The token is kept in a server-only collection (`linkedinTokens`). The Firestore rules do not open it to the website, so leave it that way.
+- If LinkedIn retires the API version used, change `API_VERSION` in `functions/linkedin.js`.
+
+### 2c. TikTok
+Not switched on yet. See `docs/TIKTOK-SETUP.md` for how to register and apply, with paste-ready answers and a demo video script.
 
 ### 3. Short profile links
 Pick a page name in My Profile and share `https://izzy-10.github.io/my-self/yourname`. The `404.html` file makes that work on GitHub Pages, so keep it in the repo root.
