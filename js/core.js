@@ -47,7 +47,7 @@ setTimeout(function(){if(!authReady){authReady=true;route()}},6000);
 function route(){
   if(PUB){document.body.classList.add('pubmode');document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-public')});return}
   var h=location.hash.slice(1),v=views.indexOf(h)>-1?h:'home';
-  if(h==='privacy'||h==='guide'||h.indexOf('guide-')===0){var infoView=h==='privacy'?'v-privacy':'v-guide';document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id===infoView)});closeMenu();if(h.indexOf('guide-')===0){var section=$(h);if(section)section.scrollIntoView()}else window.scrollTo(0,0);return}
+  if(h==='privacy'||h==='terms'||h==='guide'||h.indexOf('guide-')===0){var infoView=h==='privacy'?'v-privacy':(h==='terms'?'v-terms':'v-guide');document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id===infoView)});closeMenu();if(h.indexOf('guide-')===0){var section=$(h);if(section)section.scrollIntoView()}else window.scrollTo(0,0);return}
   if(v!=='home'&&!loggedIn){
     document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-gate')});
     $('gate-msg').textContent=authReady?'This page is private. Log in to continue.':'Checking your login...';
