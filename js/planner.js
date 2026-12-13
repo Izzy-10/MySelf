@@ -3,6 +3,8 @@
 function postSub(p){
   var t=p.plat+' · '+fmt(p.when);
   if(p.status==='sent')t+=' · Sent';else if(p.status==='failed')t+=' · Failed: '+(p.error||'error');else if(p.plat==='Telegram')t+=' · Posts automatically';
+    else if(p.plat==='LinkedIn')t+=liActive()?' · Posts automatically':' · Connect LinkedIn to post automatically';
+    if(p.status==='scheduled'&&p.error)t+=' · '+p.error;
   return t;
 }
 var POST_URL={
@@ -48,6 +50,33 @@ $('tg-save').addEventListener('click',function(){
   if(!c){st.textContent='Log in first.';return}
   if(v&&!/^@[A-Za-z0-9_]{5,32}$/.test(v)){st.textContent='Use the form @yourchannel (5 to 32 letters, numbers or underscores).';return}
   c.saveTelegram(v).then(function(){st.textContent=v?'Saved. Telegram posts will go to '+v+'.':'Channel removed.'}).catch(function(){st.textContent='Could not save. Check your Firestore rules.'});
+});
+
+/* LinkedIn auto-posting: needs the Cloud Functions from the README */
+var li=null;
+function liActive(){return !!(li&&li.connected&&li.expiresAt>Date.now())}
+function drawLinkedIn(){
+  var st=$('li-state'),c=$('li-connect'),d=$('li-disconnect');
+  if(!li||!li.connected){st.textContent='Not connected.';c.textContent='Connect LinkedIn';d.hidden=true;return}
+  var left=li.expiresAt-Date.now(),when=new Date(li.expiresAt).toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'});
+  st.textContent=left<=0?'Your LinkedIn login expired on '+when+'. Reconnect to keep posting.':'Connected'+(li.name?' as '+li.name:'')+'. Reconnect before '+when+(left<7*864e5?' (soon).':'.');
+  c.textContent='Reconnect LinkedIn';d.hidden=false;
+}
+function liReturn(){
+  var q=new URLSearchParams(location.search).get('li');if(!q)return;
+  $('li-status').textContent={ok:'LinkedIn connected.',denied:'The LinkedIn login was cancelled.',error:'Something went wrong connecting LinkedIn. Try again.'}[q]||'';
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+}
+$('li-connect').addEventListener('click',function(){
+  var c=cloud(),st=$('li-status');
+  if(!c){st.textContent='Log in first.';return}
+  if(!c.linkedinConnect){st.textContent='LinkedIn is not set up on this site yet.';return}
+  st.textContent='Opening LinkedIn...';
+  c.linkedinConnect().catch(function(){st.textContent='Could not start the LinkedIn login. The server part may not be set up yet.'});
+});
+$('li-disconnect').addEventListener('click',function(){
+  var c=cloud(),st=$('li-status');if(!c||!c.linkedinDisconnect)return;
+  c.linkedinDisconnect().then(function(){st.textContent='LinkedIn disconnected.'}).catch(function(){st.textContent='Could not disconnect. Try again.'});
 });
 
 /* Diary (draft autosaves while you type) */

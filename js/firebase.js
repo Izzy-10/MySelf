@@ -4,6 +4,7 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,getDoc,getDocs,query,where,addDoc,updateDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* Paste your Firebase web app config here (Project settings > General > Your apps). */
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 
 /* Optional but recommended: reCAPTCHA v3 site key for Firebase App Check (stops bots on the forms). */
@@ -41,6 +42,9 @@ if(enabled){
   cloud.getProfile=async(u)=>{const s=await getDoc(doc(db,"profiles",u));return s.exists()?s.data():null};
   cloud.getEndorsements=async(u)=>(await getDocs(query(collection(db,"profiles",u,"endorsements"),where("approved","==",true)))).docs.map(d=>d.data());
   cloud.saveProfile=(p)=>setDoc(doc(db,"profiles",cloud.user.uid),p,{merge:true});
+  const fns=()=>getFunctions(app);
+  cloud.linkedinConnect=async()=>{const r=await httpsCallable(fns(),"linkedinAuthUrl")();location.href=r.data.url};
+  cloud.linkedinDisconnect=()=>httpsCallable(fns(),"linkedinDisconnect")();
   cloud.saveBio=(o)=>setDoc(doc(db,"users",cloud.user.uid,"settings","bio"),o);
   cloud.saveCV=(cv)=>setDoc(doc(db,"users",cloud.user.uid,"settings","cv"),cv);
   cloud.resolve=async(u)=>{const k=u.toLowerCase();if(/^[a-z0-9_]{3,20}$/.test(k)){try{const s=await getDoc(doc(db,"handles",k));if(s.exists())return s.data().uid}catch(e){}}return u};
@@ -52,6 +56,7 @@ if(enabled){
   cloud.saveTelegram=(ch)=>setDoc(doc(db,"users",cloud.user.uid,"settings","telegram"),{channel:ch});
   cloud.deleteAccount=async()=>{
     const uid=cloud.user.uid,wipe=async(...path)=>{const s=await getDocs(collection(db,...path));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)))};
+    try{await httpsCallable(fns(),"linkedinDisconnect")()}catch(e){}
     await wipe("users",uid,"posts");await wipe("users",uid,"diary");await wipe("users",uid,"settings");
     await wipe("profiles",uid,"endorsements");await wipe("profiles",uid,"messages");
     const pr=await getDoc(doc(db,"profiles",uid));
@@ -80,6 +85,7 @@ if(enabled){
       return;
     }
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","telegram"),(s)=>App.setTelegram(s.exists()?s.data().channel:""),()=>{}));
+    unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","linkedin"),(s)=>App.setLinkedIn(s.exists()?s.data():null),()=>{}));
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","bio"),(s)=>{if(s.exists())App.setBio(s.data())},()=>{}));
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","cv"),(s)=>{if(s.exists())App.setCV(s.data())},()=>{}));
     unsubs.push(onSnapshot(doc(db,"profiles",user.uid),(s)=>App.setProfile(s.exists()?s.data():null),()=>{}));
