@@ -45,6 +45,7 @@ if(enabled){
   const fns=()=>getFunctions(app);
   cloud.linkedinConnect=async()=>{const r=await httpsCallable(fns(),"linkedinAuthUrl")();location.href=r.data.url};
   cloud.linkedinDisconnect=()=>httpsCallable(fns(),"linkedinDisconnect")();
+  cloud.saveDiaryStyle=(o)=>setDoc(doc(db,"users",cloud.user.uid,"settings","diarystyle"),o);
   cloud.saveBio=(o)=>setDoc(doc(db,"users",cloud.user.uid,"settings","bio"),o);
   cloud.saveCV=(cv)=>setDoc(doc(db,"users",cloud.user.uid,"settings","cv"),cv);
   cloud.resolve=async(u)=>{const k=u.toLowerCase();if(/^[a-z0-9_]{3,20}$/.test(k)){try{const s=await getDoc(doc(db,"handles",k));if(s.exists())return s.data().uid}catch(e){}}return u};
@@ -86,6 +87,7 @@ if(enabled){
     }
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","telegram"),(s)=>App.setTelegram(s.exists()?s.data().channel:""),()=>{}));
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","linkedin"),(s)=>App.setLinkedIn(s.exists()?s.data():null),()=>{}));
+    unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","diarystyle"),(s)=>{if(s.exists())App.setDiaryStyle(s.data())},()=>{}));
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","bio"),(s)=>{if(s.exists())App.setBio(s.data())},()=>{}));
     unsubs.push(onSnapshot(doc(db,"users",user.uid,"settings","cv"),(s)=>{if(s.exists())App.setCV(s.data())},()=>{}));
     unsubs.push(onSnapshot(doc(db,"profiles",user.uid),(s)=>App.setProfile(s.exists()?s.data():null),()=>{}));

@@ -79,36 +79,6 @@ $('li-disconnect').addEventListener('click',function(){
   c.linkedinDisconnect().then(function(){st.textContent='LinkedIn disconnected.'}).catch(function(){st.textContent='Could not disconnect. Try again.'});
 });
 
-/* Diary (draft autosaves while you type) */
-var editDiary=null,DRAFT='myself.draft';
-function getDraft(){try{return localStorage.getItem(DRAFT)||''}catch(e){return ''}}
-function setDraft(v){try{if(v)localStorage.setItem(DRAFT,v);else localStorage.removeItem(DRAFT)}catch(e){}}
-function resetDiary(){editDiary=null;$('diary-form').reset();$('d-submit').textContent='Save entry';$('d-cancel').hidden=true}
-function drawDiary(){
-  var list=store.get('myself.diary').sort(function(a,b){return b.id-a.id}),box=$('diary-list');box.innerHTML='';
-  if(!list.length)empty(box,'No entries yet. Start with today.');
-  list.forEach(function(en){
-    var d=document.createElement('div');d.className='item';var l=document.createElement('div');
-    var sm=document.createElement('small');sm.textContent=new Date(en.id).toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var pp=document.createElement('p');pp.textContent=en.text;l.appendChild(sm);l.appendChild(pp);d.appendChild(l);
-    var g=document.createElement('div');
-    [['Edit',function(){editDiary=en.id;$('d-text').value=en.text;$('d-submit').textContent='Update entry';$('d-cancel').hidden=false;$('d-text').focus()}],
-     ['Delete',function(){if(editDiary===en.id)resetDiary();cloudDelete('diary',en.id);stamp($('d-status'),store.set('myself.diary',store.get('myself.diary').filter(function(z){return z.id!==en.id})));drawDiary()}]
-    ].forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.addEventListener('click',a[1]);g.appendChild(x);g.appendChild(document.createTextNode(' '))});
-    d.appendChild(g);box.appendChild(d);
-  });
-}
-$('d-text').addEventListener('input',function(){if(!editDiary)setDraft(this.value)});
-$('d-cancel').addEventListener('click',function(){resetDiary();$('d-text').value=getDraft()});
-$('diary-form').addEventListener('submit',function(e){
-  e.preventDefault();var l=store.get('myself.diary');
-  var it={id:editDiary||Date.now(),text:$('d-text').value.trim()};
-  if(editDiary){l=l.map(function(x){return x.id===editDiary?it:x})}else l.push(it);
-  var ok=store.set('myself.diary',l);cloudSave('diary',it);
-  if(ok&&!editDiary)setDraft('');
-  resetDiary();drawDiary();stamp($('d-status'),ok);
-});
-
 /* Dashboard */
 function dash(){
   var now=new Date().toISOString().slice(0,16);
@@ -141,7 +111,8 @@ $('import').addEventListener('change',function(){
         if(x&&typeof x.id==='number'&&typeof x.title==='string'&&typeof x.plat==='string'&&typeof x.when==='string'&&!pid[x.id]){var it={id:x.id,title:x.title.slice(0,120),plat:x.plat.slice(0,30),when:x.when.slice(0,16)};posts.push(it);cloudSave('posts',it);pid[x.id]=1;np++}
       });
       (Array.isArray(d.diary)?d.diary:[]).forEach(function(x){
-        if(x&&typeof x.id==='number'&&typeof x.text==='string'&&!did[x.id]){var it={id:x.id,text:x.text.slice(0,2000)};diary.push(it);cloudSave('diary',it);did[x.id]=1;nd++}
+        var it=diaryClean(x);
+        if(it&&!did[it.id]){diary.push(it);cloudSave('diary',it);did[it.id]=1;nd++}
       });
       var ok=store.set('myself.posts',posts)&&store.set('myself.diary',diary);
       $('b-msg').textContent=ok?'Restored '+np+' posts and '+nd+' diary entries. Existing items were kept.':'Could not save the restored items. Storage is blocked in this browser.';

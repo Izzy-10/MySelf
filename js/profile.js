@@ -125,12 +125,7 @@ function renderPublic(p,list){
 });
 var cv=p.cv&&p.cvPublic!==false?p.cv:null,cb=$('pb-cv');cb.innerHTML='';
   $('pb-cv-s').hidden=!cv;$('a-cv').hidden=!cv;
-  if(cv){
-    [cv.title,[cv.location,cv.email,cv.phone].filter(Boolean).join(' · ')].forEach(function(t){if(t)cb.appendChild(el('p',t))});
-    [['Professional summary','summary'],['Experience','experience'],['Education','education'],['Skills','skills'],['References','references']].forEach(function(x){
-      if(cv[x[1]]){cb.appendChild(el('h4',x[0]));cb.appendChild(el('p',String(cv[x[1]])))}
-    });
-  }
+  if(cv&&window.MySelfCV)cb.appendChild(window.MySelfCV.renderWeb(cv));
   $('pf-copy').textContent='\u00a9 '+new Date().getFullYear()+' '+nm+'. All rights reserved.';
 }
 function pubSubmit(formId,statusId,webId,build,ok,call){
