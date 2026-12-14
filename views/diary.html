@@ -1,11 +1,64 @@
 <div class="view" id="v-diary"><div class="page">
   <h2 class="title">My Diary</h2>
-  <p class="lead">Write down your day, your ideas and your content plans.</p>
-  <form class="form" id="diary-form">
-    <label for="d-text">Today</label><textarea id="d-text" required maxlength="2000" placeholder="Good food, good music, a great movie..."></textarea>
+  <p class="lead">Write it your way. Choose your font, size and colours, use a prompt when you are stuck, and keep every day in one place.</p>
+  <div class="dy-stats" id="dy-stats" aria-live="polite"></div>
+  <form class="dy-editor" id="diary-form">
+    <div class="dy-row">
+      <div class="dy-col"><label for="d-date">Date</label><input id="d-date" type="date" required></div>
+      <div class="dy-col grow"><label for="d-title">Title (optional)</label><input id="d-title" maxlength="80" placeholder="A day to remember"></div>
+    </div>
+    <label id="d-mood-l">How was your day?</label>
+    <div class="dy-moods" id="d-mood" role="group" aria-labelledby="d-mood-l"></div>
+
+    <details class="cv-acc" id="dy-style">
+      <summary>Style your page: font, size and colours</summary>
+      <div class="cv-acc-body">
+        <p class="note" style="margin-top:0">Try a ready-made look, then change anything you like.</p>
+        <div class="cv-chips" id="dy-presets"></div>
+        <label for="d-font">Font</label><select id="d-font"></select>
+        <label for="d-size" id="d-size-l">Text size</label><input id="d-size" type="range" min="14" max="30" step="1">
+        <label>Text colour</label>
+        <div class="sw" id="d-inks" role="group" aria-label="Text colour"></div>
+        <label>Paper colour</label>
+        <div class="sw" id="d-papers" role="group" aria-label="Paper colour"></div>
+        <div class="dy-custom">
+          <span><label for="d-ink-c">Any text colour</label><input id="d-ink-c" type="color"></span>
+          <span><label for="d-paper-c">Any paper colour</label><input id="d-paper-c" type="color"></span>
+        </div>
+        <p class="note" id="d-contrast" role="status"></p>
+      </div>
+    </details>
+
+    <details class="cv-acc">
+      <summary>Need a nudge? Prompts and templates</summary>
+      <div class="cv-acc-body">
+        <p class="note" style="margin-top:0">Tap a prompt to add it to your page.</p>
+        <div class="cv-chips" id="d-prompts"></div>
+        <p class="note">Or start from a template:</p>
+        <div class="cv-chips" id="d-templates"></div>
+      </div>
+    </details>
+
+    <label for="d-text">Your entry</label>
+    <textarea id="d-text" required maxlength="5000" placeholder="Good food, good music, a great movie..."></textarea>
+    <p class="note dy-count" id="d-count">0 words</p>
+
+    <label for="d-tag-in">Tags (press Enter to add)</label>
+    <input id="d-tag-in" maxlength="20" placeholder="Gratitude, Ideas, Goals">
+    <div class="cv-chips" id="d-tags" aria-label="Your tags"></div>
+    <div class="cv-chips" id="d-tag-sugg" aria-label="Suggested tags"></div>
+
     <button class="btn" type="submit" id="d-submit">Save entry</button> <button class="linkbtn" type="button" id="d-cancel" hidden>Cancel edit</button>
     <p class="note" id="d-status" role="status"></p>
   </form>
-  <div class="list" id="diary-list"></div>
-  <p class="note">Your draft saves as you type, and entries stay on this device. Use Export backup on the Dashboard to keep a copy.</p>
+
+  <h3 class="cv-h">Your entries</h3>
+  <div class="dy-tools">
+    <input id="dy-search" type="search" placeholder="Search your diary" aria-label="Search your diary">
+    <select id="dy-mood-f" aria-label="Filter by mood"></select>
+    <select id="dy-tag-f" aria-label="Filter by tag"></select>
+    <button class="linkbtn" type="button" id="dy-export">Export as text</button>
+  </div>
+  <div class="dy-list" id="diary-list"></div>
+  <p class="note">Your draft saves as you type. Entries stay on this device, and sync to your account when you are logged in. Use Export as text or Export backup on the Dashboard to keep a copy.</p>
 </div></div>
