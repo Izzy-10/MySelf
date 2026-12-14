@@ -49,8 +49,10 @@ js/auth.js        login, sign up, Google sign-in, password reset
 js/profile.js     My Profile editor and the public profile page
 js/theme.js       page colors (South African flag)
 js/social.js      social links and the Share button
+js/diary.js       My Diary (style, prompts, mood, tags, search, export)
 js/hooks.js       delete account, bridge to Firebase, start-up
-js/cv-builder.js  CV Builder screen (private copy, optional public CV)
+js/cv-render.js   CV data cleaning and the four CV templates
+js/cv-builder.js  CV Builder screen (edit, design, suggestions, print, share)
 js/firebase.js    Firebase: accounts, cloud saving, handles (module)
 js/share.js       footer Share button
 404.html          short profile links on GitHub Pages
