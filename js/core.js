@@ -55,6 +55,7 @@ function route(){
   }
   document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('active',el.id==='v-'+v)});
   if(v==='cv'||v==='diary')loadAllFonts();
+  if(v==='link-in-bio')drawBioPreview();
   menu.querySelectorAll('a').forEach(function(a){a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page')});
   closeMenu();
   if(v==='home'&&h&&h!=='top'&&h!=='login'){var t=$(h);if(t)t.scrollIntoView()}else{window.scrollTo(0,0)}

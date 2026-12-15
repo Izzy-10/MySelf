@@ -189,36 +189,124 @@ $('m-save').addEventListener('click',function(){
   });
 });
 
-/* Link in bio: Save keeps it on this device and in your account; it can also show on your public page */
-var BIO_KEY='myself.bio',BIO_DEFAULT=['Shop the new drop','Latest playlist','Book a collab'];
+/* Link in bio: up to 8 links, icons, button look and ideas. Save keeps it on this device and in your account, and can show it on your public page. */
+var BIO_KEY='myself.bio',BIO_ICONS=['','\ud83d\udecd\ufe0f','\ud83c\udfb5','\ud83d\udcc5','\ud83d\udcac','\ud83d\udcc4','\ud83d\udcbb','\u25b6\ufe0f','\u2764\ufe0f','\u2709\ufe0f','\ud83d\udccd'];
+var BIO_IDEAS=[['Shop my store','\ud83d\udecd\ufe0f'],['Latest playlist','\ud83c\udfb5'],['Book me','\ud83d\udcc5'],['WhatsApp me','\ud83d\udcac'],['My CV','\ud83d\udcc4'],['Portfolio','\ud83d\udcbb'],['Latest video','\u25b6\ufe0f'],['Support my work','\u2764\ufe0f'],['Join my list','\u2709\ufe0f']];
+var BIO_SHAPES=[['pill','Pill'],['rounded','Rounded'],['square','Square']],BIO_FILLS=[['outline','Outline'],['solid','Solid'],['soft','Soft']],BIO_SIZES=[['compact','Compact'],['regular','Regular'],['large','Large']];
+var bio=bioClean(null);
+
+function bioStyleClean(o){
+  o=o&&typeof o==='object'?o:{};
+  function pick(list,v,d){return list.some(function(x){return x[0]===v})?v:d}
+  return {shape:pick(BIO_SHAPES,o.shape,'pill'),fill:pick(BIO_FILLS,o.fill,'outline'),size:pick(BIO_SIZES,o.size,'regular')};
+}
+/* Makes any saved link list safe. Also upgrades the first version (name and three links). */
+function bioClean(raw){
+  var b={title:'',links:[],public:false,style:bioStyleClean(null)};
+  if(!raw||typeof raw!=='object'){
+    b.links=[{label:'Shop my store',url:'',icon:BIO_ICONS[1]},{label:'Latest playlist',url:'',icon:BIO_ICONS[2]},{label:'Book me',url:'',icon:BIO_ICONS[3]}];return b;
+  }
+  b.title=typeof raw.title==='string'?raw.title.slice(0,40):'';
+  b.public=raw.public===true;b.style=bioStyleClean(raw.style);
+  b.links=(Array.isArray(raw.links)?raw.links:[]).slice(0,8).map(function(l){
+    return l&&typeof l==='object'?{label:typeof l.label==='string'?l.label.slice(0,40):'',url:typeof l.url==='string'?l.url.slice(0,300):'',icon:BIO_ICONS.indexOf(l.icon)>-1?l.icon:''}:null;
+  }).filter(Boolean);
+  return b;
+}
+/* A usable address: a real web address with a dot, or a mailto: or tel: link */
+function bioOk(u){
+  var h=safeUrl(u);if(!h)return '';if(/^(mailto|tel):/i.test(h))return h;
+  try{return new URL(h).hostname.indexOf('.')>0?h:''}catch(e){return ''}
+}
 function bioLocal(){try{return JSON.parse(localStorage.getItem(BIO_KEY))||null}catch(e){return null}}
+
+/* Draws the buttons. Used by the preview here and by the public page. */
+function bioButtons(host,links,style,t){
+  host.innerHTML='';host.className='bio-links bl-shape-'+style.shape+' bl-fill-'+style.fill+' bl-size-'+style.size;
+  if(t){host.style.setProperty('--bl',t.btn);host.style.setProperty('--bl-ink',t.ink);host.style.setProperty('--bl-tt',t.bt)}
+  links.forEach(function(l){
+    var a=document.createElement('a');a.className='bl-btn';
+    var h=bioOk(l.url);if(h){a.href=h;a.target='_blank';a.rel='noopener noreferrer'}else a.href='#link-in-bio';
+    if(l.icon){var i=document.createElement('span');i.className='bl-icon';i.textContent=l.icon;a.appendChild(i)}
+    var t2=document.createElement('span');t2.textContent=l.label;a.appendChild(t2);host.appendChild(a);
+  });
+}
 function drawBioPreview(){
-  $('bp-name').textContent=$('b-name').value||' ';
-  [1,2,3].forEach(function(i){
-    var a=$('bp-'+i),l=$('b-'+i).value.trim(),u=safeUrl($('b-u'+i).value);
-    a.textContent=l;a.hidden=!l;
-    if(u){a.href=u;a.target='_blank';a.rel='noopener noreferrer'}else{a.href='#link-in-bio';a.removeAttribute('target')}
+  var shown=bio.links.filter(function(l){return l.label.trim()});
+  $('bp-title').textContent=bio.title;$('bp-title').hidden=!bio.title;
+  bioButtons($('bp-links'),shown,bio.style,THEMES[theme]||THEMES.blue);
+  bioTips();
+}
+function bioTips(){
+  var ul=$('b-tips'),n=bio.links.filter(function(l){return l.label.trim()}).length,missing=bio.links.filter(function(l){return l.label.trim()&&!bioOk(l.url)}).length,tips=[];
+  if(!n)tips.push('Add your first link. Put the most important one at the top.');
+  if(missing)tips.push(missing+' link'+(missing===1?' has':'s have')+' no address yet, so '+(missing===1?'it opens':'they open')+' nothing.');
+  if(n>6)tips.push('Six links or fewer works best. Too many makes people choose less.');
+  if(n&&bio.links.some(function(l){return l.label.trim().length>28}))tips.push('Keep link names short. Short names fit on one line.');
+  var urls=bio.links.map(function(l){return bioOk(l.url)}).filter(Boolean);
+  if(urls.some(function(u,i){return urls.indexOf(u)!==i}))tips.push('Two links go to the same place.');
+  if(!tips.length&&n)tips.push('Looks good. Start with action words like Shop, Book, Watch or Join.');
+  ul.innerHTML='';tips.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+}
+function bioSeg(id,list,key){
+  var g=$(id);g.innerHTML='';
+  list.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('data-v',o[0]);
+    b.addEventListener('click',function(){bio.style[key]=o[0];bioSegUi();drawBioPreview()});g.appendChild(b)});
+}
+function bioSegUi(){
+  [['b-shape','shape'],['b-fill','fill'],['b-size','size']].forEach(function(x){
+    Array.prototype.forEach.call($(x[0]).children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===bio.style[x[1]]?'true':'false')});
   });
 }
-function fillBio(o){
-  o=o||{};
-  $('b-name').value=o.name!=null?o.name:'Your Brand';
-  [1,2,3].forEach(function(i){
-    var l=(o.links||[])[i-1]||{};
-    $('b-'+i).value=l.label!=null?l.label:BIO_DEFAULT[i-1];$('b-u'+i).value=l.url||'';
+function paintBioLinks(focusIdx){
+  var host=$('b-links');host.innerHTML='';
+  bio.links.forEach(function(l,i){
+    var row=document.createElement('div');row.className='lb-item';
+    var top=document.createElement('div');top.className='lb-top';
+    var ic=document.createElement('select');ic.setAttribute('aria-label','Icon for link '+(i+1));
+    BIO_ICONS.forEach(function(e){var o=document.createElement('option');o.value=e;o.textContent=e||'No icon';ic.appendChild(o)});ic.value=l.icon;
+    ic.addEventListener('change',function(){l.icon=ic.value;drawBioPreview()});
+    var lab=document.createElement('input');lab.maxLength=40;lab.value=l.label;lab.placeholder='Link name, e.g. Shop my store';lab.setAttribute('aria-label','Name of link '+(i+1));
+    lab.addEventListener('input',function(){l.label=lab.value;drawBioPreview()});
+    top.appendChild(ic);top.appendChild(lab);row.appendChild(top);
+    var url=document.createElement('input');url.maxLength=300;url.value=l.url;url.placeholder='Address, e.g. https://...';url.setAttribute('aria-label','Address of link '+(i+1));
+    var hint=document.createElement('small');hint.className='lb-hint';
+    function check(){hint.textContent=!l.url.trim()?'':(bioOk(l.url)?'Address looks good.':'That does not look like a web address. Try https://example.com');hint.className='lb-hint'+(l.url.trim()&&!bioOk(l.url)?' bad':'')}
+    url.addEventListener('input',function(){l.url=url.value;check();drawBioPreview()});check();
+    row.appendChild(url);row.appendChild(hint);
+    var bar=document.createElement('div');bar.className='cv-entry-bar';
+    function mk(t,fn){var b=document.createElement('button');b.type='button';b.className='linkbtn';b.textContent=t;b.addEventListener('click',fn);bar.appendChild(b)}
+    function move(j){if(j<0||j>=bio.links.length)return;var x=bio.links[i];bio.links[i]=bio.links[j];bio.links[j]=x;paintBioLinks();drawBioPreview()}
+    mk('Move up',function(){move(i-1)});mk('Move down',function(){move(i+1)});
+    mk('Test',function(){var h=bioOk(l.url);if(h)window.open(h,'_blank','noopener');else hint.textContent='Add a working address first.'});
+    mk('Remove',function(){bio.links.splice(i,1);paintBioLinks();drawBioPreview()});
+    row.appendChild(bar);host.appendChild(row);
   });
-  $('b-public').checked=o.public===true;drawBioPreview();
+  if(bio.links.length<8){var add=document.createElement('button');add.type='button';add.className='btn ghost cv-add';add.textContent='+ Add a link';
+    add.addEventListener('click',function(){bio.links.push({label:'',url:'',icon:''});paintBioLinks();drawBioPreview();var ins=host.querySelectorAll('.lb-top input');if(ins.length)ins[ins.length-1].focus()});host.appendChild(add)}
+  if(focusIdx!=null){}
 }
-['b-name','b-1','b-2','b-3','b-u1','b-u2','b-u3'].forEach(function(id){$(id).addEventListener('input',drawBioPreview)});
+function fillBio(raw){
+  bio=bioClean(raw);$('b-title').value=bio.title;$('b-public').checked=bio.public;
+  paintBioLinks();bioSegUi();drawBioPreview();
+}
+function bioInit(){
+  bioSeg('b-shape',BIO_SHAPES,'shape');bioSeg('b-fill',BIO_FILLS,'fill');bioSeg('b-size',BIO_SIZES,'size');
+  BIO_IDEAS.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='cv-chip';b.textContent=x[1]+' '+x[0];
+    b.addEventListener('click',function(){if(bio.links.length>=8)return;bio.links.push({label:x[0],url:'',icon:x[1]});paintBioLinks();drawBioPreview()});$('b-ideas').appendChild(b)});
+  $('b-title').addEventListener('input',function(){bio.title=$('b-title').value;drawBioPreview()});
+  $('b-public').addEventListener('change',function(){bio.public=$('b-public').checked});
+}
+bioInit();
 $('b-save').addEventListener('click',function(){
-  var st=$('b-status'),links=[1,2,3].map(function(i){return {label:$('b-'+i).value.trim().slice(0,40),url:$('b-u'+i).value.trim().slice(0,300)}});
-  for(var i=0;i<3;i++){if(links[i].url&&!safeUrl(links[i].url)){st.textContent='Link '+(i+1)+' address does not look right. Use https://, mailto: or tel:.';return}}
-  var o={name:$('b-name').value.trim().slice(0,40),links:links,public:$('b-public').checked},ok=true;
+  var st=$('b-status'),bad=bio.links.findIndex(function(l){return l.url.trim()&&!bioOk(l.url)});
+  if(bad>-1){st.textContent='The address for "'+(bio.links[bad].label||'link '+(bad+1))+'" does not look right. Use a web address like https://example.com, or mailto: or tel:.';return}
+  var o=JSON.parse(JSON.stringify(bio)),ok=true;o.v=2;
   try{localStorage.setItem(BIO_KEY,JSON.stringify(o))}catch(e){ok=false}
   var c=cloud();
   if(!c){stamp(st,ok);return}
-  var pub=o.public?links.filter(function(l){return l.label&&safeUrl(l.url)}).map(function(l){return {label:l.label,url:safeUrl(l.url).slice(0,300)}}):[];
-  c.saveBio(o).then(function(){return c.saveProfile({bioLinks:pub,bioLinksPublic:o.public})})
+  var pub=o.public?o.links.filter(function(l){return l.label.trim()&&bioOk(l.url)}).map(function(l){return {label:l.label.trim(),url:bioOk(l.url).slice(0,300),icon:l.icon}}):[];
+  c.saveBio(o).then(function(){return c.saveProfile({bioLinks:pub,bioLinksPublic:o.public,bioStyle:o.style,bioTitle:o.title})})
     .then(function(){st.textContent=o.public?'Saved. Your links show on your public page.':'Saved privately.'})
     .catch(function(){st.textContent='Saved on this device. It could not reach your account.'});
 });

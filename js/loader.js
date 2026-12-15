@@ -1,7 +1,7 @@
 /* loader.js: loads each screen from views/*.html, then the app scripts in order. */
 (function(){
   var VIEWS=['home','dashboard','calendar','media','link-in-bio','influencers','diary','cv','guide','privacy','terms','gate','profile','public'];
-  var SCRIPTS=['core','planner','diary','auth','profile','theme','social','hooks','cv-render','cv-builder'];
+  var SCRIPTS=['core','planner','diary','auth','profile','theme','pagedesign','social','hooks','cv-render','cv-builder'];
   var main=document.getElementById('top');
 
   function load(src,isModule){

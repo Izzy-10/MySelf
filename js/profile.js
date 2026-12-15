@@ -57,6 +57,7 @@ function showLink(){
   var b=el('button','Copy link','linkbtn');b.type='button';b.style.marginLeft='.6rem';
   b.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(l).then(function(){b.textContent='Copied'})});
   box.appendChild(b);
+  var tip=document.createElement('div');tip.className='note';tip.textContent='To change fonts, colours, buttons and layout, open your public page and tap Customize.';box.appendChild(tip);
 }
 $('pf-save').addEventListener('click',function(){
   var c=cloud(),st=$('pf-status');
@@ -94,7 +95,7 @@ function setOwner(kind,list){
   });
 }
 function renderPublic(p,list){
-  pubTheme=p&&THEMES[p.theme]?p.theme:'blue';applyTheme(pubTheme);drawPubSw();updateThemeBtn();
+  pubTheme=p&&THEMES[p.theme]?p.theme:'blue';pdCur=pdClean(p&&p.design);pdApply(pdCur);drawPubSw();updateThemeBtn();
   $('pb-miss').hidden=!!p;$('pb-body').hidden=!p;
   if(!p){$('pb-name').textContent='Profile';$('pb-head').textContent='';return}
   $('pb-name').textContent=p.name||'My Self member';$('pb-head').textContent=p.headline||'';
@@ -118,11 +119,10 @@ function renderPublic(p,list){
   $('pf-tag').textContent=p.headline||'';$('pf-tag').hidden=!p.headline;
   $('pf-avail-t').textContent=p.status||'';$('pf-avail-line').hidden=!p.status;
   $('a-bio').hidden=!p.bio;$('a-edu').hidden=!es.length;
-  var bl=$('pb-links');bl.innerHTML='';
-(Array.isArray(p.bioLinks)&&p.bioLinksPublic!==false?p.bioLinks:[]).slice(0,3).forEach(function(l){
-  var h=safeUrl(l&&l.url);if(!h||!l.label)return;
-  var a=el('a',String(l.label).slice(0,40),'btn ghost');a.href=h;a.target='_blank';a.rel='noopener noreferrer';bl.appendChild(a);
-});
+  var bl=$('pb-links'),links=(Array.isArray(p.bioLinks)&&p.bioLinksPublic!==false?p.bioLinks:[]).slice(0,8).filter(function(l){return l&&l.label&&safeUrl(l.url)});
+bioButtons(bl,links.map(function(l){return {label:String(l.label).slice(0,40),url:l.url,icon:BIO_ICONS.indexOf(l.icon)>-1?l.icon:''}}),bioStyleClean(p.bioStyle),null);
+bl.hidden=!links.length;
+if(links.length&&p.bioTitle){var bh=el('p',String(p.bioTitle).slice(0,40),'bio-head');bl.insertBefore(bh,bl.firstChild)}
 var cv=p.cv&&p.cvPublic!==false?p.cv:null,cb=$('pb-cv');cb.innerHTML='';
   $('pb-cv-s').hidden=!cv;$('a-cv').hidden=!cv;
   if(cv&&window.MySelfCV)cb.appendChild(window.MySelfCV.renderWeb(cv));
