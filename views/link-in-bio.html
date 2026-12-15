@@ -1,25 +1,34 @@
 <div class="view" id="v-link-in-bio"><div class="page">
   <h2 class="title">Link in bio</h2>
-  <p class="lead">Edit the fields, watch your page update, then tap Save.</p>
-  <div class="split">
+  <p class="lead">One tidy list of links for your social media bio. Add your links, choose how the buttons look, then tap Save.</p>
+  <div class="split lb-split">
     <div class="form">
-      <label for="b-name">Name</label><input id="b-name" value="Your Brand" maxlength="40">
-      <label for="b-1">Link 1 text</label><input id="b-1" value="Shop the new drop" maxlength="40">
-      <label for="b-u1">Link 1 address</label><input id="b-u1" maxlength="300" placeholder="https://...">
-      <label for="b-2">Link 2 text</label><input id="b-2" value="Latest playlist" maxlength="40">
-      <label for="b-u2">Link 2 address</label><input id="b-u2" maxlength="300" placeholder="https://...">
-      <label for="b-3">Link 3 text</label><input id="b-3" value="Book a collab" maxlength="40">
-      <label for="b-u3">Link 3 address</label><input id="b-u3" maxlength="300" placeholder="https://...">
-      <label><input id="b-public" type="checkbox"> Show these links on my public page</label>
+      <label for="b-title">Heading above your links (optional)</label>
+      <input id="b-title" maxlength="40" placeholder="Find me here">
+
+      <h3 class="cv-h">Your links</h3>
+      <div id="b-links"></div>
+      <p class="note">Need ideas? Tap one to add it:</p>
+      <div class="cv-chips" id="b-ideas"></div>
+
+      <h3 class="cv-h">How the buttons look</h3>
+      <div class="pd-f"><label>Shape</label><div class="cv-seg" id="b-shape" role="group" aria-label="Button shape"></div></div>
+      <div class="pd-f"><label>Style</label><div class="cv-seg" id="b-fill" role="group" aria-label="Button style"></div></div>
+      <div class="pd-f"><label>Size</label><div class="cv-seg" id="b-size" role="group" aria-label="Button size"></div></div>
+      <p class="note">The colour follows your page colour. Change it on your public page with Customize.</p>
+
+      <label class="cv-check"><input id="b-public" type="checkbox"> Show these links on my public page</label>
       <button class="btn" type="button" id="b-save">Save</button>
       <p class="note" id="b-status" role="status"></p>
+      <ul class="cv-tips" id="b-tips"></ul>
     </div>
-    <div class="bio">
-      <div class="av" aria-hidden="true"></div>
-      <b id="bp-name">Your Brand</b><br><small>Durban, South Africa</small>
-      <a href="#link-in-bio" id="bp-1">Shop the new drop</a>
-      <a href="#link-in-bio" id="bp-2">Latest playlist</a>
-      <a href="#link-in-bio" id="bp-3">Book a collab</a>
+    <div class="lb-preview" aria-label="Preview of your links">
+      <p class="note" style="margin-top:0;text-align:center">Preview</p>
+      <div class="lb-phone">
+        <div class="av" aria-hidden="true"></div>
+        <p class="bio-head" id="bp-title"></p>
+        <div class="bio-links" id="bp-links"></div>
+      </div>
     </div>
   </div>
 </div></div>
