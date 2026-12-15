@@ -48,6 +48,7 @@ js/planner.js     calendar, Telegram channel, diary, dashboard, backups, media, 
 js/auth.js        login, sign up, Google sign-in, password reset
 js/profile.js     My Profile editor and the public profile page
 js/theme.js       page colors (South African flag)
+js/pagedesign.js  Customize panel for the public page (fonts, shapes, layout, sections)
 js/social.js      social links and the Share button
 js/diary.js       My Diary (style, prompts, mood, tags, search, export)
 js/hooks.js       delete account, bridge to Firebase, start-up
