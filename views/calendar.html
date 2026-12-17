@@ -6,7 +6,11 @@
     <label for="p-plat">Platform</label>
     <select id="p-plat"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Pinterest</option><option>LinkedIn</option><option>Threads</option><option>YouTube Shorts</option><option>Snapchat</option><option>Telegram</option></select>
     <label for="p-when">Date and time</label><input id="p-when" type="datetime-local" required>
-    <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
+    <label>Photos or videos (optional)</label>
+        <div class="p-media" id="p-media"></div>
+        <button class="linkbtn" type="button" id="p-attach">+ Attach from my library</button>
+        <p class="note" style="margin-top:.4rem">Up to 4 files from your Media library. On your phone, Post now shares them straight to an app.</p>
+        <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
     <p class="note" id="p-status" role="status"></p>
   </form>
   <div class="sec" style="margin-top:1.5rem;max-width:30rem">
@@ -25,5 +29,11 @@
     <p class="note" id="li-status" role="status"></p>
   </div>
   <div class="list" id="post-list"></div>
+  <dialog id="media-pick" aria-labelledby="mp-title">
+    <h2 id="mp-title">Choose from your library</h2>
+    <p class="note" id="mp-note" style="margin-top:0" role="status"></p>
+    <div class="mgrid mp-grid" id="mp-grid"></div>
+    <p><button class="btn" type="button" id="mp-done">Done</button> <button class="linkbtn" type="button" id="mp-cancel">Cancel</button></p>
+  </dialog>
   <p class="note">Posts save automatically and sync across your devices when you are logged in. Auto-posting to Instagram, TikTok and the other platforms is not available yet.</p>
 </div></div>
