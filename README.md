@@ -208,6 +208,41 @@ Good to know:
 ### 2c. TikTok
 Not switched on yet. See `docs/TIKTOK-SETUP.md` for how to register and apply, with paste-ready answers and a demo video script.
 
+### 2d. Cloud storage for the Media library
+Photos and videos are saved in Cloud Storage for Firebase, in `users/{uid}/media`. Cloud Storage needs the **Blaze** (pay as you go) plan, and some free usage is still included each month. Check firebase.google.com/pricing for the current allowance.
+
+1. In Firebase, open Build, then **Storage**, then Get started.
+2. Choose production mode, and a location. A US location (for example `us-central1`) is covered by the always-free tier, as the Firebase pricing page describes.
+3. Open the **Rules** tab, paste this and Publish:
+   ```
+   rules_version = '2';
+   service firebase.storage {
+     match /b/{bucket}/o {
+       match /users/{uid}/media/{file} {
+         allow read: if request.auth != null && request.auth.uid == uid;
+         allow create, update: if request.auth != null && request.auth.uid == uid
+           && request.resource.size < 50 * 1024 * 1024
+           && request.resource.contentType.matches('(image|video)/.*');
+         allow delete: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+   ```
+4. Set a budget alert in Google Cloud so a bill can never surprise you.
+
+Good to know:
+- Each file has a long web address with a secret token. Anyone who has that exact address can open the file, so people should not share those addresses.
+- Deleting an account also deletes the person's files.
+- The website limits each person to 60 files, 25 MB per photo and 50 MB per video.
+
+**One more step for sharing files from a post (CORS):** when someone taps Post now on a post with attached files, My Self downloads the files in the browser and hands them to the phone's share sheet. Your Storage bucket must allow that. Without this step, the files open in new tabs instead.
+1. Open Google Cloud Shell for your project (console.cloud.google.com, then the terminal icon).
+2. Upload `docs/cors.json` (the three-dot menu, then Upload), and add your own website address to it if it is different.
+3. Run this, replacing the bucket name with the one shown on your Firebase Storage page:
+   ```bash
+   gcloud storage buckets update gs://mutation-soon.firebasestorage.app --cors-file=cors.json
+   ```
+
 ### 3. Short profile links
 Pick a page name in My Profile and share `https://izzy-10.github.io/my-self/yourname`. The `404.html` file makes that work on GitHub Pages, so keep it in the repo root.
 
