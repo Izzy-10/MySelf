@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://myself-social.vercel.app", "https://izzy-10.github.io"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]
