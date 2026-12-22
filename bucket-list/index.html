@@ -844,6 +844,30 @@ rebuildItems();buildList();
 render();
 try{if(localStorage.getItem("bucket-lang")==="zu")setLang("zu")}catch(e){}
 </script>
+ (function syncMySelfTheme() {
+  // Replace 'myself_theme' with the exact localStorage key used in your My Self pages
+  const THEME_KEY = 'myself_theme'; 
+
+  function applyTheme(theme) {
+    const validThemes = ['red', 'blue', 'white', 'green', 'black', 'yellow'];
+    const chosen = validThemes.includes(theme) ? theme : 'blue';
+    document.documentElement.setAttribute('data-theme', chosen);
+    localStorage.setItem(THEME_KEY, chosen);
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.setTheme === chosen);
+    });
+  }
+
+  // Load saved theme from My Self on page load
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'blue';
+  applyTheme(savedTheme);
+
+  // Listen for swatch clicks inside Bucket List
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+  });
+})();
 </body>
 </html>
 <a href="/">← Back to My Self</a>
