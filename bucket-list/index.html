@@ -174,6 +174,74 @@ h1{padding-right:56px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
+:root {
+  --theme-red: #A8271F;
+  --theme-blue: #001489;
+  --theme-white: #FFFFFF;
+  --theme-green: #007749;
+  --theme-black: #111111;
+  --theme-yellow: #FFB81C;
+  --theme-accent: var(--theme-blue);
+  --theme-accent-ink: #FFFFFF;
+}
+
+[data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: #FFFFFF; }
+[data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: #FFFFFF; }
+[data-theme="white"] { --theme-accent: var(--theme-white); --theme-accent-ink: #111111; }
+[data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: #FFFFFF; }
+[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: #FFFFFF; }
+[data-theme="yellow"] { --theme-accent: var(--theme-yellow); --theme-accent-ink: #111111; }
+
+/* Map My Self theme variables to Our Bucket List elements */
+button.primary,
+.btn:not(.ghost),
+.add-ticket-btn,
+.connect-btn,
+.tab.active,
+.stamp-badge {
+  background: var(--theme-accent) !important;
+  color: var(--theme-accent-ink) !important;
+  border-color: var(--theme-accent) !important;
+}
+
+.btn.ghost,
+.menu-btn,
+.preset-btn,
+.swatch,
+.theme-btn,
+input:focus,
+select:focus {
+  border-color: var(--theme-accent) !important;
+}
+
+.logo,
+.brand span,
+h1, h2, h3,
+.fcols h4,
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: var(--theme-accent);
+}
+
+/* Theme Swatch Bar Styling */
+.theme-swatches {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  padding: 0;
+}
+.swatch[aria-pressed="true"] {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--theme-black);
+} 
 <body>
 <main>
 <button type="button" class="menubtn" id="menubtn" aria-label="Menu">☰</button>
