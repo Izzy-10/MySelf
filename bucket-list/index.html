@@ -843,11 +843,7 @@ document.getElementById("tback").addEventListener("click",function(){if(tutI>0){
 rebuildItems();buildList();
 render();
 try{if(localStorage.getItem("bucket-lang")==="zu")setLang("zu")}catch(e){}
-</script>
- (function syncMySelfTheme() {
-  // Replace 'myself_theme' with the exact localStorage key used in your My Self pages
-  const THEME_KEY = 'myself_theme'; 
-
+</script> 
   function applyTheme(theme) {
     const validThemes = ['red', 'blue', 'white', 'green', 'black', 'yellow'];
     const chosen = validThemes.includes(theme) ? theme : 'blue';
