@@ -37,7 +37,21 @@ button.primary,
   color: var(--theme-accent-ink) !important;
   border-color: var(--theme-accent) !important;
 }
+  function applyTheme(theme) {
+    const validThemes = ['red', 'blue', 'white', 'green', 'black', 'yellow'];
+    const chosen = validThemes.includes(theme) ? theme : 'blue';
+    document.documentElement.setAttribute('data-theme', chosen);
+    localStorage.setItem(THEME_KEY, chosen);
 
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.setTheme === chosen);
+    });
+  }
+  // Listen for swatch clicks inside Bucket List
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+  });
+})();
 .btn.ghost,
 .menu-btn,
 .preset-btn,
