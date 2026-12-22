@@ -1,12 +1,16 @@
 /* My Self styles. Colors, layout, forms, public profile page and user guide. */
 :root{
-  color-scheme:light dark;
-  --bg:#FFFFFF; --panel:#F4F4F5; --line:#E2E2E4;
-  --gold:#D9A93E; --gold-soft:#C99A2E; --gold-ink:#8A6410;
-  --text:#111111; --muted:#5E5E63;
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
-  --serif:Georgia,"Times New Roman",serif;
+  color-scheme: light;
+  --bg: #FFFFFF !important;
+  --panel: #F4F4F5 !important;
+  --line: #E2E2E4 !important;
+  --text: #111111 !important;
+  --muted: #5E5E63 !important;
+}
+
+body {
+  background: #FFFFFF !important;
+  color: #111111 !important;
 }
 @media (prefers-color-scheme:dark){
   :root{
