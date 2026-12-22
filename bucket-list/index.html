@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Bucket List</title>
+<meta name="theme-color" content="#0D1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A1%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6B1A2B;--navy:#0D1530;--purple:#5B2A86;--gold:#C9A84C;--ink:#F6EFD9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
+background-image:radial-gradient(circle at 15% 0%,rgba(91,42,134,.45),transparent 45%),radial-gradient(circle at 90% 8%,rgba(107,26,43,.55),transparent 40%)}
+main{max-width:520px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(2.4rem,11vw,3.4rem);line-height:1;margin:0 0 10px;color:var(--gold)}
+.sub{margin:0 0 20px;opacity:.85;line-height:1.5}
+.pair{display:flex;gap:8px;align-items:center;margin-bottom:18px}
+.pair input{flex:1;min-width:0;background:rgba(246,239,217,.07);border:1px solid var(--gold);color:var(--ink);
+border-radius:10px;padding:11px 12px;font:500 1rem 'DM Sans',sans-serif;text-align:center}
+.pair input::placeholder{color:rgba(246,239,217,.5)}
+.pair span{font-size:1.3rem}
+.bar{height:10px;border-radius:99px;background:rgba(246,239,217,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--maroon),var(--purple),var(--gold));transition:width .5s}
+.count{margin:8px 0 26px;font-weight:700;color:var(--gold)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li>button{all:unset;box-sizing:border-box;display:flex;width:100%;cursor:pointer;border-radius:14px;overflow:hidden;position:relative;
+border:1.5px solid var(--gold);transition:transform .15s}
+li>button:active{transform:scale(.98)}
+li>button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.stub{flex:0 0 64px;display:grid;place-items:center;font-size:1.9rem;border-right:2px dashed var(--gold);position:relative}
+.stub::before,.stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--navy);border:1.5px solid var(--gold)}
+.stub::before{top:-9px}.stub::after{bottom:-9px}
+.body{padding:16px 16px 16px 18px;flex:1;line-height:1.35}
+.body b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.12rem;margin-bottom:3px}
+.body small{opacity:.8;font-size:.9rem}
+li:nth-child(3n+1)>button{background:var(--maroon)}
+li:nth-child(3n+2)>button{background:var(--purple)}
+li:nth-child(3n)>button{background:#16224A}
+.stamp{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-14deg) scale(1.6);opacity:0;
+border:3px solid var(--gold);color:var(--gold);border-radius:8px;padding:2px 10px;font:800 1.05rem 'Fraunces',serif;
+letter-spacing:.08em;background:rgba(13,21,48,.55);transition:all .25s}
+li.done .stamp{opacity:1;transform:translateY(-50%) rotate(-14deg) scale(1)}
+li.done .body{opacity:.6}
+li.done .body b{text-decoration:line-through;text-decoration-color:var(--gold)}
+footer{margin-top:30px;text-align:center;font-family:'Fraunces',serif;font-style:italic;color:var(--gold)}
+footer.win{font-size:1.2rem}
+.tabs{display:flex;gap:6px;background:rgba(246,239,217,.08);padding:5px;border-radius:99px;margin-bottom:20px}
+.tabs button{all:unset;flex:1;text-align:center;padding:11px 8px;border-radius:99px;cursor:pointer;font-weight:700;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--navy)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d6d;margin-right:7px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+.chips button{all:unset;flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;font-size:1.5rem;border-radius:50%;border:1.5px solid rgba(201,168,76,.45);cursor:pointer}
+.chips button[aria-current=true]{border-color:var(--gold);background:var(--maroon)}
+.chips button:focus-visible{outline:3px solid var(--gold)}
+.card{background:linear-gradient(160deg,var(--maroon),var(--purple));border:1.5px solid var(--gold);border-radius:18px;padding:20px}
+.card h2{font-family:'Fraunces',Georgia,serif;font-size:1.6rem;margin:6px 0 4px}
+.card p{margin:0 0 16px;opacity:.85}
+.clock{font:800 3rem 'Fraunces',Georgia,serif;color:var(--gold);text-align:center;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;margin-bottom:18px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px 14px;border-radius:12px;font-weight:700;border:1.5px solid var(--gold);color:var(--ink);flex:1}
+.btn.main{background:var(--gold);color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.steps button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px;border-radius:12px;background:rgba(13,21,48,.55);cursor:pointer}
+.steps button:focus-visible{outline:3px solid var(--gold)}
+.box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--navy);font-weight:800}
+.steps .on .box{background:var(--gold)}
+.steps .on span+span{text-decoration:line-through;opacity:.6}
+.allset{text-align:center;padding:30px 10px;font-family:'Fraunces',serif;font-size:1.3rem;color:var(--gold)}
+.tabs button{font-size:.8rem;padding:11px 2px}
+.mcard{background:linear-gradient(160deg,#16224A,var(--purple));border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.mh{display:flex;gap:10px;align-items:center;font-family:'Fraunces',Georgia,serif;font-size:1.1rem}
+.mh span{font-size:1.6rem}
+.mcard label{display:grid;gap:4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.mcard input{box-sizing:border-box;width:100%;background:rgba(13,21,48,.6);border:1px solid rgba(201,168,76,.6);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem 'DM Sans',sans-serif;text-transform:none;letter-spacing:0;color-scheme:dark}
+.mcard input:focus-visible{outline:3px solid var(--gold)}
+.body .when{display:block;color:var(--gold);font-weight:700;margin-top:5px;opacity:1}
+.next{display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--navy);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.next span{font-size:1.8rem}.next div{flex:1;line-height:1.25}
+.next small{display:block;font-weight:700;letter-spacing:.1em;font-size:.7rem}
+.next b{font-family:'Fraunces',Georgia,serif;font-size:1.05rem}
+.next em{font-style:normal;font-weight:800;text-align:right}
+.pl{display:grid;gap:4px;margin-bottom:14px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.pl input{box-sizing:border-box;width:100%;background:rgba(13,21,48,.6);border:1px solid rgba(201,168,76,.6);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem 'DM Sans',sans-serif;color-scheme:dark}
+.pl input:focus-visible{outline:3px solid var(--gold)}
+.sync{font-size:.8rem;text-align:right;margin:-8px 0 10px;color:var(--gold);min-height:1em}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.mini{all:unset;cursor:pointer;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(201,168,76,.6);color:var(--gold)}
+.mini:focus-visible{outline:3px solid var(--gold)}
+.ph{width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1.5px solid var(--gold);display:block}
+#win{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(13,21,48,.94);text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+#win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wbox{position:relative;display:grid;gap:12px;max-width:420px}
+.wbox h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(3rem,16vw,4.5rem);line-height:1;margin:0;color:var(--gold)}
+.wbox p{margin:0;font-size:1.1rem}
+.sh{font-family:'Fraunces',Georgia,serif;font-size:2.4rem;color:var(--gold);margin:0}
+.sn{margin:4px 0 18px;font-style:italic;min-height:1em}
+.sc{background:linear-gradient(160deg,#16224A,var(--purple));border:1.5px solid var(--gold);border-radius:16px;padding:18px;margin-bottom:14px;display:grid;gap:10px}
+.sc:nth-child(3n+1){background:linear-gradient(160deg,var(--maroon),#16224A)}
+.sc .sd{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.sc h3{font-family:'Fraunces',Georgia,serif;font-size:1.3rem;margin:0}
+.sc .nt{margin:0;font-style:italic;line-height:1.45}
+.sc .sg{color:var(--gold);font-weight:700}
+.syncbox{border:1px solid rgba(201,168,76,.5);border-radius:12px;padding:10px 14px;margin:-4px 0 14px;display:grid;gap:8px}
+.syncbox summary{cursor:pointer;color:var(--gold);font-weight:700}
+.syncbox input{box-sizing:border-box;width:100%;background:rgba(13,21,48,.6);border:1px solid rgba(201,168,76,.6);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem 'DM Sans',sans-serif}
+.syncbox p{margin:0;font-size:.9rem}.rl{word-break:break-all;opacity:.85}
+.gs{border:1px solid rgba(201,168,76,.6);background:rgba(201,168,76,.08);border-radius:14px;padding:12px 16px;margin:0 0 18px;display:grid;gap:10px}
+.gs summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:1.05rem}
+.gs p{margin:0;line-height:1.5}
+.gs ol{margin:0;padding-left:1.2em;line-height:1.55;display:grid;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.st{background:rgba(246,239,217,.07);border:1px solid rgba(201,168,76,.4);border-radius:12px;padding:8px 4px;text-align:center;display:grid;gap:2px}
+.st b{font-family:'Fraunces',Georgia,serif;font-size:1.25rem;color:var(--gold)}.st span{font-size:.68rem;opacity:.85}
+.st.wide{grid-column:1/-1;display:flex;justify-content:center;gap:8px;align-items:baseline;padding:8px}
+.since{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.85rem;color:var(--gold);font-weight:700}
+.since input,.mcard select{box-sizing:border-box;background:rgba(13,21,48,.6);border:1px solid rgba(201,168,76,.6);color:var(--ink);border-radius:10px;padding:9px 10px;font:500 1rem 'DM Sans',sans-serif;color-scheme:dark}
+.mcard select{width:100%;padding:11px 12px}
+#filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+.fl{all:unset;cursor:pointer;flex:0 0 auto;padding:8px 12px;border-radius:99px;border:1px solid rgba(201,168,76,.5);font-size:.85rem;font-weight:700}
+.fl[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.fl:focus-visible,.tag:focus-visible{outline:3px solid var(--gold)}
+.mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mt:empty{display:none}
+.tag{all:unset;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.5);color:var(--gold)}
+button.tag,a.tag{cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--gold)}
+.credit{text-align:center;font-size:.85rem;margin:14px 0 0;opacity:.9}.credit a{color:var(--gold)}
+.menubtn{all:unset;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:40;width:44px;height:44px;display:grid;place-items:center;font-size:1.4rem;border-radius:50%;background:rgba(13,21,48,.85);border:1.5px solid var(--gold);color:var(--gold);cursor:pointer}
+.menubtn:focus-visible,.mi:focus-visible,.sbox .x:focus-visible{outline:3px solid var(--gold)}
+h1{padding-right:56px}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.8);display:grid;place-items:end center;padding:0}
+.sbox{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(160deg,#16224A,#2A0F2E);border:1.5px solid var(--gold);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.sbox h2{font-family:'Fraunces',Georgia,serif;color:var(--gold);margin:0 0 4px;font-size:1.6rem}
+.sbox p{margin:0;line-height:1.55}
+.sbox .x{all:unset;position:absolute;top:14px;right:16px;cursor:pointer;font-size:1.3rem;color:var(--gold)}
+.mi{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px;border-radius:12px;border:1px solid rgba(201,168,76,.5);cursor:pointer;font-weight:700}
+.site{margin-top:34px;padding-top:26px;border-top:1px solid rgba(201,168,76,.35);text-align:left;font-style:normal;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:grid;gap:14px}
+.site .brand{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:1.7rem;letter-spacing:.12em}.site .brand span{color:var(--gold)}
+.site p{margin:0;line-height:1.5}
+.avail{display:flex;align-items:center;gap:10px}.avail i{width:12px;height:12px;border-radius:50%;background:#b5412b;flex:0 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.cols h4{margin:0 0 10px;color:var(--gold);letter-spacing:.14em;font-size:.8rem;font-weight:500}
+.cols a{display:block;color:var(--ink);text-decoration:none;padding:7px 0;font-size:1.02rem}.cols a.g{color:var(--gold)}
+.site hr{border:0;border-top:1px solid rgba(201,168,76,.25);width:100%;margin:4px 0}
+.site .fine{opacity:.7;font-size:.88rem}
+#tv{display:grid;gap:10px;text-align:center}
+#tv .art{background:rgba(13,21,48,.6);border:1px solid rgba(201,168,76,.5);border-radius:16px;padding:18px 14px;display:grid;place-items:center;gap:12px;min-height:130px}
+#tv h2{margin:4px 0 0}
+.rw{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pl{padding:8px 14px;border-radius:12px;border:1px solid rgba(201,168,76,.7);background:rgba(246,239,217,.08);font-size:.9rem}
+.pl.g{color:var(--gold);font-weight:700;border-radius:99px}
+.tk2{width:100%;box-sizing:border-box;position:relative;border:1.5px solid var(--gold);border-radius:12px;padding:14px;font-family:'Fraunces',Georgia,serif;font-weight:700;background:var(--maroon);text-align:left}
+.tk2.pu{background:var(--purple)}
+.sp{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-12deg);border:3px solid var(--gold);color:var(--gold);border-radius:8px;padding:1px 8px;font-size:.95rem;background:rgba(13,21,48,.6)}
+.bar2{width:100%;height:10px;border-radius:99px;background:rgba(246,239,217,.12);overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--purple),var(--gold))}
+.clk{font:800 2.4rem 'Fraunces',Georgia,serif;color:var(--gold)}
+.ph2,.ph3{width:64px;height:64px;border-radius:12px;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:1.8rem;background:rgba(201,168,76,.12)}
+.poster{width:100%;box-sizing:border-box;border:2px solid var(--gold);border-radius:14px;padding:14px;background:linear-gradient(180deg,#0D1530,#2A0F2E);display:grid;gap:6px;text-align:left}
+.poster b{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;color:var(--gold)}
+.poster span{background:var(--maroon);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:.9rem}
+#tdots{display:flex;gap:7px;justify-content:center;margin:6px 0}#tdots i{width:8px;height:8px;border-radius:50%;background:rgba(201,168,76,.3)}#tdots i.on{background:var(--gold)}
+#stut .rw2{display:flex;gap:10px}#stut .rw2 .mi{text-align:center}
+.mi.gold{background:var(--gold);color:var(--navy);text-align:center;text-decoration:none}
+.dm{border:1px solid rgba(201,168,76,.6);background:rgba(201,168,76,.08);border-radius:14px;padding:14px;display:grid;gap:10px}
+.dm a{display:block}
+.cols a.em{word-break:break-all;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<button type="button" class="menubtn" id="menubtn" aria-label="Menu">☰</button>
+<h1>Our Bucket List</h1>
+<p class="sub">Your tickets. Two people. Tap a ticket when you've done it together.</p>
+<details class="gs" id="gs" open><summary>Getting started</summary>
+<p><b>This is an example bucket list.</b> Edit it into your own plan: change the tickets, add yours, and delete what doesn't fit.</p>
+<ol>
+<li>Add your names in the two boxes below.</li>
+<li>Tap Edit or Delete under a ticket, or use Add your own ticket at the bottom of the list.</li>
+<li>Tap a ticket when you've done it together to stamp it.</li>
+<li>Live now helps you do one: a timer, simple steps and a plan date.</li>
+<li>Memories keeps a date, a note, a song and a photo for each ticket you finish.</li>
+<li>Story turns your memories into one picture you can save and share.</li>
+<li>Tip: in your browser menu, choose Add to Home screen to open it like an app.</li>
+<li>Sync your phones (under your names) lets both of you see the same list.</li>
+</ol>
+<p>Or load a ready-made list:</p>
+<div class="row"><button type="button" class="btn" data-tpl="couples">Couples</button><button type="button" class="btn" data-tpl="besties">Besties</button><button type="button" class="btn" data-tpl="family">Family</button></div>
+<button type="button" class="btn main" id="gsdone">Got it, start planning</button>
+<button type="button" class="btn" id="gsclear">Start with a blank list</button></details>
+<div class="pair"><input id="a" placeholder="Your name" aria-label="Your name"><span>🧡</span><input id="b" placeholder="Their name" aria-label="Friend's name"></div>
+<div class="sync" id="sync"></div>
+<details class="syncbox" id="syncbox" hidden><summary>Sync your phones</summary>
+<p>Type the same secret code on both phones, or send the link below to your partner.</p>
+<input id="roomin" placeholder="e.g. our-secret-code-2026" autocomplete="off">
+<button type="button" class="btn main" id="roomgo">Connect</button>
+<p id="roomlink" class="rl"></p>
+<button type="button" class="btn" id="roomcopy" hidden>Copy invite link</button></details>
+<div class="next" id="next" hidden></div>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" data-tab="list">The list</button><button role="tab" id="t2" aria-selected="false" data-tab="live"><i class="dot"></i>Live now</button><button role="tab" id="t3" aria-selected="false" data-tab="mem">Memories</button><button role="tab" id="t4" aria-selected="false" data-tab="story">Story</button></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="count" id="count">0 of 10 done</div>
+<div id="listtop"><div class="stats" id="stats"></div><label class="since">Together since <input type="date" id="since"></label><div id="filt"></div></div>
+<ul id="list"></ul>
+<div class="mcard" id="addbox" style="margin-top:18px"><div class="mh"><span>➕</span><b id="ah">Add your own ticket</b></div>
+<label>Emoji<input id="ne" maxlength="8" placeholder="⭐"></label>
+<label>What do you want to do?<input id="nt" maxlength="60" placeholder="Learn to dance together"></label>
+<label>A little detail<input id="ns" maxlength="80" placeholder="Optional"></label>
+<label>Category<select id="nc"><option value="">None</option><option value="food">🍽️ Food</option><option value="music">🎶 Music</option><option value="travel">✈️ Travel</option><option value="adventure">🔥 Adventure</option><option value="chill">😌 Chill</option><option value="together">💞 Together</option></select></label>
+<label>When<select id="nw"><option value="">Anytime</option><option value="year">This year</option><option value="someday">Someday</option></select></label>
+<label>Budget (R)<input id="nb" type="number" min="0" inputmode="numeric" placeholder="Optional"></label>
+<label>Place<input id="np" maxlength="60" placeholder="e.g. Durban beachfront"></label>
+<button type="button" class="btn main" id="addbtn" data-add="add">Add ticket</button>
+<button type="button" class="btn" id="cancel" data-add="cancel" hidden>Cancel</button>
+<button type="button" class="btn" id="restore" data-add="restore" hidden>Restore deleted tickets</button></div>
+<section id="live" hidden></section>
+<section id="mem" hidden></section>
+<input type="file" id="pf" accept="image/*" hidden>
+<section id="story" hidden></section>
+<footer id="foot">Good food. Good music. Good people.</footer>
+<footer class="site">
+<div class="brand">OUR BUCKET <span>LIST</span></div>
+<p>Plan it. Do it together. Remember it.</p>
+<p class="avail"><i></i>Available for projects &amp; collaborations</p>
+<div class="row"><button type="button" class="btn main" data-go="tut">Get started →</button><button type="button" class="btn" id="fshare">Share this list</button></div>
+<div class="cols"><div><h4>PAGES</h4><a href="#" data-go="home">Home</a><a href="#" data-go="about">About</a><a href="https://wa.me/qr/FZLHEACFAODGC1" target="_blank" rel="noopener">Support</a><a href="#" data-go="privacy">Privacy</a></div>
+<div><h4>CONNECT</h4><a class="g" href="https://tiktok.com/@sizwesibiya7" target="_blank" rel="noopener">Follow me on TikTok</a><a class="g" href="https://github.com/Izzy-10" target="_blank" rel="noopener">Follow me on GitHub</a><a class="g em" href="mailto:ssibiya026m@ai.wethinkcode.co.za">ssibiya026m@ai.wethinkcode.co.za</a></div></div>
+<div class="dm"><p>Want this bucket list customised for you? Send me a DM.</p><a class="btn main" href="https://tiktok.com/@sizwesibiya7" target="_blank" rel="noopener">Send me a DM</a></div>
+<hr><p class="fine">© 2026 Our Bucket List. All rights reserved.</p>
+<p class="fine">Built by Sizwe Sicelimilo Sibiya · Durban, South Africa</p>
+</footer>
+</main>
+<div id="sheet" hidden role="dialog" aria-modal="true"><div class="sbox">
+<button type="button" class="x" id="sclose" aria-label="Close">✕</button>
+<div id="smenu"><h2>Menu</h2>
+<button type="button" class="mi" data-go="list">The list</button>
+<button type="button" class="mi" data-go="live">Live now</button>
+<button type="button" class="mi" data-go="mem">Memories</button>
+<button type="button" class="mi" data-go="story">Story</button>
+<button type="button" class="mi" data-go="tut">How it works</button>
+<button type="button" class="mi" data-go="gs">Getting started</button>
+<button type="button" class="mi" data-go="sync">Sync your phones</button>
+<button type="button" class="mi" data-go="about">About</button>
+<button type="button" class="mi" data-go="privacy">Privacy</button>
+<button type="button" class="mi" id="langbtn" aria-label="Language">🌍 isiZulu</button></div>
+<div id="stut" hidden><div id="tv"></div><div id="tdots"></div><div class="rw2"><button type="button" class="mi" id="tback">Back</button><button type="button" class="mi gold" id="tnext">Next</button></div></div>
+<div id="sabout" hidden><h2>About</h2><p>Our Bucket List is a free page for planning what you want to do together and remembering it afterwards. Made in Durban, South Africa by Sizwe Sicelimilo Sibiya.</p><p>To have it customised for you, send me a DM.</p><button type="button" class="mi" data-go="menu">Back</button></div>
+<div id="spriv" hidden><h2>Privacy</h2><p>Your list, photos and notes are saved on your own device. If you turn on sync, they are also stored in a private room in a Firebase database, and anyone with your secret code can see and edit them. Don't share the code with people you don't trust. We don't sell or share your data.</p><button type="button" class="mi" data-go="menu">Back</button></div>
+</div></div>
+<div id="win" hidden role="dialog" aria-label="All tickets done"><canvas id="cf"></canvas><div class="wbox"><div style="font-size:3rem">🧡</div><h2>We did it</h2><p id="wn"></p><p>Every ticket stamped.</p><button type="button" class="btn main" id="wstory">See our story</button><button type="button" class="btn" id="wclose">Close</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+/* LIVE SYNC (optional): paste your Firebase web app config here. Leave projectId empty to stay on-device only. */
+var FIREBASE_CONFIG={apiKey:"AIzaSyC2CgzWlexoCIMFQClWuMkqcC5jQkcd-VQ",authDomain:"our-bucket-list-f77dd.firebaseapp.com",projectId:"our-bucket-list-f77dd",storageBucket:"our-bucket-list-f77dd.firebasestorage.app",messagingSenderId:"148723313485",appId:"1:148723313485:web:0b41bcaac68bcd45c3a504"};
+var fs=null,roomId="",fetching={};
+/* Photos and downloads: stored on this device, and in your Firebase project when sync is on. */
+var PH={};try{PH=JSON.parse(localStorage.getItem("bucket-sim-photos")||"{}")}catch(e){}
+function blobUrl(id){return PH[id]||""}
+var LOCALASSETS={
+ upload:function(blob){return new Promise(function(res,rej){
+  var fr=new FileReader();
+  fr.onerror=function(){rej({code:"read_failed",message:"read"})};
+  fr.onload=function(){
+   var id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),data=fr.result,cloud=!!(fs&&roomId);
+   PH[id]=data;
+   try{localStorage.setItem("bucket-sim-photos",JSON.stringify(PH))}
+   catch(e){if(!cloud){delete PH[id];rej({code:"storage_full",message:"storage"});return}}
+   if(cloud){fs.collection("rooms").doc(roomId).collection("photos").doc(id).set({d:data}).then(function(){res({id:id})},function(){rej({code:"cloud_failed",message:"cloud"})})}
+   else res({id:id});
+  };
+  fr.readAsDataURL(blob);
+ })},
+ delete:function(id){delete PH[id];if(fs&&roomId){try{fs.collection("rooms").doc(roomId).collection("photos").doc(id).delete().catch(function(){})}catch(e){}}try{localStorage.setItem("bucket-sim-photos",JSON.stringify(PH))}catch(e){}return Promise.resolve({deleted:true})}
+};
+var LOCALDL={save:function(o){return new Promise(function(res){
+ var u=URL.createObjectURL(o.data),a=document.createElement("a");
+ a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(u)},4000);res({saved:true});
+})}};
+</script>
+<script>
+var items=[
+["🎶","Amapiano event or festival","Dance until the playlist runs out"],
+["🍗","Rice and chicken cook-off","Cook it twice, rate each other's"],
+["🎬","Action and thriller marathon","All night, snacks ready"],
+["🌅","Sunrise or sunset at the Durban beachfront","Phones down for ten minutes"],
+["🚗","Spontaneous road trip","With a playlist we built together"],
+["🏡","Visit Jozini","Show each other where we come from"],
+["📸","Same-spot photo, every year","Same pose, new year"],
+["💻","Build something together","A site, an app or a small business"],
+["😴","Do-nothing day","Good food, good music, solid sleep"],
+["💌","Letters for 5 years from now","Seal them. Open them together."]
+];
+var state={done:[],a:"",b:""};
+try{var s=JSON.parse(localStorage.getItem("bucket-sim")||"null");if(s)state=s}catch(e){}
+var list=document.getElementById("list");
+function buildList(){list.innerHTML="";items.forEach(function(it,i){
+ var li=document.createElement("li");
+ li.innerHTML='<button type="button" aria-pressed="false"><span class="stub" aria-hidden="true">'+it[0]+'</span><span class="body"><b>'+it[1]+'</b><small>'+it[2]+'</small><small class="when"></small></span><span class="stamp" aria-hidden="true">DONE</span></button><div class="mt"></div><div class="act"><button type="button" class="mini" data-ed="'+i+'">Edit</button><button type="button" class="mini" data-dl="'+i+'">Delete</button></div>';
+ li.firstChild.onclick=function(){state.done[i]=!state.done[i];save();render()};
+ list.appendChild(li);
+});}
+function save(){try{localStorage.setItem("bucket-sim",JSON.stringify(state))}catch(e){}schedulePush()}
+function render(){
+ var n=0;
+ [].forEach.call(list.children,function(li,i){
+  var d=!!state.done[i];if(d&&!isDel(i))n++;li.hidden=isDel(i)||(FILT!=="all"&&catOf(i)!==FILT);li.querySelector(".mt").innerHTML=metaHtml(i,d);
+  li.classList.toggle("done",d);li.firstChild.setAttribute("aria-pressed",d);
+  var pw=state.plan[i];li.querySelector(".when").textContent=(!d&&pw)?"\ud83d\udcc5 "+niceDate(pw)+" \u00b7 "+whenLabel(pw):"";
+ });
+ document.getElementById("fill").style.width=(n*100/Math.max(1,total()))+"%";
+ renderLive();renderMem();renderNext();renderStats();checkWin(n);document.getElementById("restore").hidden=!Object.keys(state.del||{}).some(function(k){return state.del[k]});
+ document.getElementById("count").textContent=n+" of "+total()+" done";
+ var f=document.getElementById("foot"),a=state.a||"We",b=state.b;
+ if(n===total()&&n>0){f.className="win";f.textContent=(b?a+" & "+b+": ":"")+"Every ticket stamped. Legends. 🧡"}
+ else{f.className="";f.textContent="Good food. Good music. Good people."}
+}
+["a","b"].forEach(function(k){
+ var el=document.getElementById(k);el.value=state[k]||"";
+ el.oninput=function(){state[k]=el.value;save();render()};
+});
+var steps=[
+["Pick the event and the date","Get tickets or plan the crew","Choose outfits","Take one photo together"],
+["Choose the recipe","Shop the ingredients","Cook side by side","Score each other's plate out of 10"],
+["Pick 3 movies","Prep the snacks","Phones away, lights off","Vote for the best one"],
+["Pick the spot on the beachfront","Check sunrise or sunset time","Get there early","Stay 10 minutes, no phones"],
+["Choose a destination","Build the playlist together","Fill up and pack snacks","Make one random stop"],
+["Plan the trip to Jozini","Pick three places to show","Eat something local","Take a photo at each place"],
+["Choose the spot","Choose the pose","Take the photo","Save it as Year 1"],
+["Pick the idea","Split the roles","Build the first version","Show it to one person"],
+["Clear the whole day","Cook or order your favourite food","Queue the playlist","Sleep with no alarm"],
+["Write your letter","Seal it","Pick the date, 5 years ahead","Swap letters"]
+];
+state.cur=(typeof state.cur==="number")?state.cur:-1;state.sd=state.sd||{};state.sec=state.sec||{};
+var tick=null,run=false,lv=document.getElementById("live");
+function firstUndone(){for(var i=0;i<items.length;i++)if(!state.done[i]&&!isDel(i))return i;return -1}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function curIdx(){var c=state.cur;if(c<0||state.done[c]||isDel(c))c=firstUndone();return c}
+function stopT(){run=false;clearInterval(tick)}
+function renderLive(){
+ var c=curIdx(),h="";
+ if(c<0){lv.innerHTML='<div class="allset">Every ticket is stamped. Nothing left to do but enjoy it. 🧡</div>';return}
+ h+='<div class="chips">';
+ items.forEach(function(it,i){if(!state.done[i]&&!isDel(i))h+='<button type="button" data-act="pick" data-i="'+i+'" aria-label="'+it[1]+'"'+(i===c?' aria-current="true"':'')+'>'+it[0]+'</button>'});
+ h+='</div><div class="card"><div>'+items[c][0]+'</div><h2>'+items[c][1]+'</h2><p>'+items[c][2]+'</p><label class="pl">Plan it for<input type="date" data-plan="1" value="'+esc(state.plan[c])+'"></label>';
+ h+='<div class="clock" id="clock">'+fmt(state.sec[c]||0)+'</div><div class="row"><button type="button" class="btn main" data-act="timer">'+(run?"Pause":((state.sec[c]||0)?"Resume":"Start"))+'</button><button type="button" class="btn" data-act="reset">Reset</button></div>';
+ h+='<ul class="steps">';
+ (steps[c]||defSteps).forEach(function(t,j){var on=state.sd[c+"-"+j];h+='<li><button type="button" data-act="step" data-j="'+j+'" aria-pressed="'+!!on+'" class="'+(on?"on":"")+'"><span class="box">'+(on?"✓":"")+'</span><span>'+t+'</span></button></li>'});
+ h+='</ul><button type="button" class="btn main" data-act="finish" style="width:100%">We did it. Stamp it.</button></div>';
+ lv.innerHTML=h;
+}
+lv.addEventListener("click",function(e){
+ var b=e.target.closest("[data-act]");if(!b)return;
+ var a=b.getAttribute("data-act"),c=curIdx();
+ if(a==="pick"){stopT();state.cur=+b.getAttribute("data-i")}
+ else if(a==="step"){var k=c+"-"+b.getAttribute("data-j");state.sd[k]=!state.sd[k]}
+ else if(a==="reset"){stopT();state.sec[c]=0}
+ else if(a==="timer"){
+  if(run){stopT()}else{run=true;tick=setInterval(function(){state.sec[c]=(state.sec[c]||0)+1;var el=document.getElementById("clock");if(el)el.textContent=fmt(state.sec[c]);if(state.sec[c]%10===0)save()},1000)}
+ }
+ else if(a==="finish"){stopT();state.done[c]=true;state.cur=-1;state.mem=state.mem||{};state.mem[c]=state.mem[c]||{};if(!state.mem[c].d)state.mem[c].d=new Date().toISOString().slice(0,10)}
+ save();render();
+});
+var mm=document.getElementById("mem");state.mem=state.mem||{};
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderMem(){
+ var h="",n=0;
+ items.forEach(function(it,i){
+  if(!state.done[i]||isDel(i))return;n++;var m=state.mem[i]||{};
+  h+='<div class="mcard"><div class="mh"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>'+photoHtml(i,m)
+  +'<label>Date<input type="date" data-i="'+i+'" data-f="d" value="'+esc(m.d)+'"></label>'
+  +'<label>One line to remember<input type="text" maxlength="120" data-i="'+i+'" data-f="n" value="'+esc(m.n)+'" placeholder="What made it special?"></label>'
+  +'<label>Song of the day<input type="text" maxlength="80" data-i="'+i+'" data-f="s" value="'+esc(m.s)+'" placeholder="Artist - song"></label></div>';
+ });
+ if(!n)h='<div class="allset">Stamp your first ticket and its memory card shows up here.</div>';
+ mm.innerHTML=h;
+}
+mm.addEventListener("input",function(e){
+ var t=e.target,i=t.getAttribute("data-i");if(i===null)return;
+ state.mem[i]=state.mem[i]||{};state.mem[i][t.getAttribute("data-f")]=t.value;save();
+});
+document.querySelector(".tabs").addEventListener("click",function(e){
+ var b=e.target.closest("[data-tab]");if(!b)return;
+ var v=b.getAttribute("data-tab");
+ ["t1","t2","t3","t4"].forEach(function(id){var el=document.getElementById(id);el.setAttribute("aria-selected",el.getAttribute("data-tab")===v)});
+ list.hidden=v!=="list";document.getElementById("addbox").hidden=v!=="list";document.getElementById("listtop").hidden=v!=="list";lv.hidden=v!=="live";mm.hidden=v!=="mem";document.getElementById("story").hidden=v!=="story";if(v==="story")renderStory();
+});
+state.plan=state.plan||{};
+function dd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dayDiff(s){var t=new Date();return Math.round((dd(s)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)}
+function whenLabel(s){var n=dayDiff(s);return n===0?"Today!":n===1?"Tomorrow":n>1?"in "+n+" days":Math.abs(n)+" day"+(n===-1?"":"s")+" ago"}
+function niceDate(s){return dd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+function renderNext(){
+ var el=document.getElementById("next"),best=-1,bd=1e9;
+ items.forEach(function(it,i){var p=state.plan[i];if(state.done[i]||isDel(i)||!p)return;var n=dayDiff(p);if(n>=0&&n<bd){bd=n;best=i}});
+ if(best<0){el.hidden=true;return}
+ el.hidden=false;
+ el.innerHTML='<span>'+items[best][0]+'</span><div><small>NEXT UP</small><b>'+items[best][1]+'</b></div><em>'+whenLabel(state.plan[best])+'</em>';
+}
+lv.addEventListener("change",function(e){
+ var t=e.target;if(t.getAttribute("data-plan")===null)return;
+ state.plan[curIdx()]=t.value;save();render();
+});
+var defSteps=["Plan it together","Pick the date","Do it","Take a photo"];
+(state.custom||[]).forEach(function(c){items.push(c)});
+document.getElementById("addbox").addEventListener("click",function(e){
+ var b=e.target.closest("[data-add]");if(!b)return;
+ if(b.getAttribute("data-add")==="add"){
+  var t=document.getElementById("nt").value.trim();if(!t)return;
+  var em=document.getElementById("ne").value.trim()||"⭐",sub=document.getElementById("ns").value.trim()||"Our own idea";
+  var it=[esc(em),esc(t),esc(sub)];state.custom=state.custom||[];state.custom.push(it);items.push(it);state.ed[items.length-1]=Object.assign({e:it[0],t:it[1],s:it[2]},xf());
+  ["ne","nt","ns","nc","nw","nb","np"].forEach(function(id){document.getElementById(id).value=""});
+ }else{
+  var cu=state.custom||[];if(!cu.length)return;
+  cu.pop();items.pop();var i=items.length;
+  state.done[i]=false;state.mem[i]={d:"",n:"",s:""};state.plan[i]="";state.ed[i]=null;state.del[i]=false;delete state.sec[i];
+  for(var j=0;j<4;j++)state.sd[i+"-"+j]=false;
+  if(state.cur>=items.length)state.cur=-1;
+ }
+ save();buildList();render();
+});
+var ORIG=items.slice(0,10),BASE=10,EMPTY={done:{},custom:[],plan:{},mem:{},sd:{},ed:{},del:{},a:"",b:""};
+state.ed=state.ed||{};state.del=state.del||{};
+var editing=-1;
+function isDel(i){return !!state.del[i]}
+function total(){var n=0;items.forEach(function(x,i){if(!isDel(i))n++});return n}
+function boolMap(o){var r={};Object.keys(o||{}).forEach(function(k){r[k]=!!o[k]});return r}
+function unesc(s){return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function rebuildItems(){
+ items.length=0;
+ ORIG.forEach(function(x){items.push(x)});
+ (state.custom||[]).forEach(function(x){items.push(x)});
+ Object.keys(state.ed||{}).forEach(function(k){var o=state.ed[k];if(o&&+k<items.length)items[+k]=[o.e,o.t,o.s]});
+}
+function setEditUI(){
+ document.getElementById("ah").textContent=editing>=0?"Edit ticket":"Add your own ticket";
+ document.getElementById("addbtn").textContent=editing>=0?"Save changes":"Add ticket";
+ document.getElementById("cancel").hidden=editing<0;
+}
+function exitEdit(){editing=-1;["ne","nt","ns","nc","nw","nb","np"].forEach(function(id){document.getElementById(id).value=""});setEditUI()}
+function startEdit(i){
+ editing=i;
+ document.getElementById("ne").value=unesc(items[i][0]);
+ document.getElementById("nt").value=unesc(items[i][1]);
+ document.getElementById("ns").value=unesc(items[i][2]);
+ var o=xo(i);document.getElementById("nc").value=catOf(i);document.getElementById("nw").value=o.w||"";document.getElementById("nb").value=o.b||"";document.getElementById("np").value=unesc(o.p||"");
+ setEditUI();
+ document.getElementById("addbox").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("nt").focus();
+}
+list.addEventListener("click",function(e){
+ var b=e.target.closest("[data-ed],[data-dl],[data-ics]");if(!b)return;
+ if(b.hasAttribute("data-ics")){icsFor(+b.getAttribute("data-ics"));return}
+ if(b.hasAttribute("data-ed")){startEdit(+b.getAttribute("data-ed"));return}
+ var i=+b.getAttribute("data-dl");
+ if(b.getAttribute("data-armed")){state.del[i]=true;if(state.cur===i){stopT();state.cur=-1}save();render();return}
+ b.setAttribute("data-armed","1");b.textContent="Tap again to delete";
+ setTimeout(function(){b.removeAttribute("data-armed");b.textContent="Delete"},3000);
+});
+document.getElementById("addbox").addEventListener("click",function(e){
+ var b=e.target.closest("[data-add]");if(!b)return;
+ var k=b.getAttribute("data-add");
+ if(k==="cancel"){e.stopPropagation();exitEdit();return}
+ if(k==="restore"){e.stopPropagation();Object.keys(state.del).forEach(function(x){state.del[x]=false});save();render();return}
+ if(k==="add"&&editing>=0){
+  e.stopPropagation();
+  var t=document.getElementById("nt").value.trim();if(!t)return;
+  var em=document.getElementById("ne").value.trim()||"⭐",sub=document.getElementById("ns").value.trim()||"Our own idea";
+  state.ed[editing]=Object.assign({e:esc(em),t:esc(t),s:esc(sub)},xf());
+  exitEdit();rebuildItems();save();buildList();render();
+ }
+},true);
+var db=null,ref=null,remoteExists=false,lastObj=null,pushTimer=null,pushing=false,pendingRemote=null,canWrite=true;
+var syncEl=document.getElementById("sync");
+function setSync(t){syncEl.textContent=t}
+function ss(o){return JSON.stringify(o,function(k,v){if(v&&typeof v==="object"&&!Array.isArray(v)){var r={};Object.keys(v).sort().forEach(function(x){r[x]=v[x]});return r}return v})}
+function shared(){
+ var dn={},sd={};
+ state.done.forEach(function(v,i){dn[i]=!!v});
+ Object.keys(state.sd||{}).forEach(function(k){sd[k]=!!state.sd[k]});
+ return {done:dn,custom:(state.custom||[]).map(function(x){return {e:x[0],t:x[1],s:x[2]}}),plan:JSON.parse(JSON.stringify(state.plan||{})),mem:JSON.parse(JSON.stringify(state.mem||{})),sd:sd,ed:JSON.parse(JSON.stringify(state.ed||{})),del:boolMap(state.del),a:state.a||"",b:state.b||""};
+}
+function norm(d){return {done:d.done||{},custom:d.custom||[],plan:d.plan||{},mem:d.mem||{},sd:d.sd||{},ed:d.ed||{},del:d.del||{},a:d.a||"",b:d.b||""}}
+function diff(cur,old){
+ var p={},ch=false;
+ ["done","plan","sd","mem","ed","del"].forEach(function(f){
+  var o={},n=0,om=old[f]||{};
+  Object.keys(cur[f]).forEach(function(k){if(ss(cur[f][k])!==ss(om[k])){o[k]=cur[f][k];n++}});
+  if(n){p[f]=o;ch=true}
+ });
+ ["a","b"].forEach(function(f){if(cur[f]!==old[f]){p[f]=cur[f];ch=true}});
+ if(ss(cur.custom)!==ss(old.custom)){p.custom=cur.custom;ch=true}
+ return ch?p:null;
+}
+function schedulePush(){
+ if(!db||!canWrite)return;
+ clearTimeout(pushTimer);pushTimer=setTimeout(doPush,700);
+}
+async function doPush(){
+ pushTimer=null;
+ if(pushing){schedulePush();return}
+ var cur=shared(),p=cur;
+ if(remoteExists){p=diff(cur,lastObj||EMPTY);if(!p)return}
+ pushing=true;
+ try{
+  var wasSet=!remoteExists;
+  if(remoteExists)await ref.update(p);else{await ref.set(cur);remoteExists=true}
+  lastObj=wasSet?cur:mergeLocal(lastObj||EMPTY,p);setSync("\u25cf Synced live");pushing=false;
+  if(diff(shared(),lastObj||EMPTY))schedulePush();
+ }catch(e){
+  pushing=false;
+  if(e&&e.code==="not-found"){remoteExists=false;schedulePush()}
+  else if(e&&e.code==="permission-denied"){canWrite=false;setSync("Sync blocked: check the Firebase rules")}
+  else setSync("Saved on this phone");
+ }
+}
+function applyRemote(d,base){
+ var dn=[];
+ Object.keys(d.done||{}).forEach(function(k){dn[+k]=!!d.done[k]});
+ state.done=dn;
+ state.custom=(d.custom||[]).map(function(o){return [o.e,o.t,o.s]});
+ state.plan=d.plan||{};state.mem=d.mem||{};state.sd=d.sd||{};
+ state.a=d.a||"";state.b=d.b||"";state.ed=d.ed||{};state.del=d.del||{};
+ rebuildItems();
+ lastObj=base||shared();
+ try{localStorage.setItem("bucket-sim",JSON.stringify(state))}catch(e){}
+ document.getElementById("a").value=state.a;document.getElementById("b").value=state.b;
+ buildList();render();fetchPhotos();
+}
+function mergeLocal(remote,patch){
+ if(!patch)return remote;
+ var m=JSON.parse(JSON.stringify(remote));
+ ["done","plan","sd","mem","ed","del"].forEach(function(f){if(patch[f]){m[f]=m[f]||{};Object.keys(patch[f]).forEach(function(k){m[f][k]=patch[f][k]})}});
+ ["a","b","custom"].forEach(function(f){if(patch[f]!==undefined)m[f]=patch[f]});
+ return m;
+}
+function applySnap(d){
+ var rn=norm(d),patch=lastObj?diff(shared(),lastObj):null,m=mergeLocal(rn,patch);
+ if(ss(m)===ss(shared())){lastObj=rn;return}
+ var a=document.activeElement;
+ if(a&&a.tagName==="INPUT"){pendingRemote=d;return}
+ applyRemote(m,rn);
+}
+function onSnap(snap){
+ remoteExists=snap.exists;
+ setSync(canWrite?"\u25cf Synced live":"View only: ask to be invited as a Contributor");
+ if(!snap.exists){if(!lastObj&&ss(shared())!==ss(EMPTY))schedulePush();return}
+ applySnap(snap.data()||{});
+}
+document.addEventListener("focusout",function(){setTimeout(function(){
+ var a=document.activeElement;
+ if(pendingRemote&&!(a&&a.tagName==="INPUT")){var p=pendingRemote;pendingRemote=null;applySnap(p)}
+},50)});
+function makeDb(store,room){
+ var ref=store.collection("rooms").doc(room);
+ return {doc:function(){return {
+  onSnapshot:function(ok,err){return ref.onSnapshot(function(snap){ok({exists:snap.exists,data:function(){return snap.data()},metadata:{hasPendingWrites:snap.metadata.hasPendingWrites}})},err)},
+  set:function(o){return ref.set(o)},
+  update:function(p){
+   var args=[];
+   Object.keys(p).forEach(function(f){
+    var v=p[f];
+    if(f==="custom"||f==="a"||f==="b"){args.push(f,v)}
+    else Object.keys(v).forEach(function(k){args.push(new firebase.firestore.FieldPath(f,k),v[k])});
+   });
+   return ref.update.apply(ref,args);
+  }
+ }}};
+}
+function fetchPhotos(){
+ if(!fs||!roomId)return;
+ Object.keys(state.mem||{}).forEach(function(k){
+  var id=state.mem[k]&&state.mem[k].p;
+  if(!id||PH[id]||fetching[id])return;
+  fetching[id]=1;
+  fs.collection("rooms").doc(roomId).collection("photos").doc(id).get().then(function(sn){
+   delete fetching[id];
+   if(sn.exists&&sn.data().d){
+    PH[id]=sn.data().d;
+    try{localStorage.setItem("bucket-sim-photos",JSON.stringify(PH))}catch(e){}
+    renderMem();if(!document.getElementById("story").hidden)renderStory();
+   }
+  },function(){delete fetching[id]});
+ });
+}
+(function initSync(){
+ var cfg=FIREBASE_CONFIG||{};
+ try{var q=new URLSearchParams(location.search).get("room");if(q)localStorage.setItem("bucket-room",q)}catch(e){}
+ try{roomId=localStorage.getItem("bucket-room")||""}catch(e){}
+ if(!cfg.projectId){setSync("Saved on this phone");return}
+ var box=document.getElementById("syncbox");box.hidden=false;
+ document.getElementById("roomin").value=roomId;
+ var link=roomId?location.origin+location.pathname+"?room="+encodeURIComponent(roomId):"";
+ document.getElementById("roomlink").textContent=link;
+ document.getElementById("roomcopy").hidden=!link;
+ document.getElementById("roomcopy").addEventListener("click",function(){
+  try{navigator.clipboard.writeText(link).then(function(){setSync("Link copied")})}catch(e){}
+ });
+ document.getElementById("roomgo").addEventListener("click",function(){
+  var v=document.getElementById("roomin").value.trim();
+  if(v.length<8){setSync("Use a code with at least 8 characters");return}
+  try{localStorage.setItem("bucket-room",v)}catch(e){}
+  location.href=location.pathname+"?room="+encodeURIComponent(v);
+ });
+ if(!roomId){setSync("Saved on this phone. Add a sync code to share.");return}
+ if(!window.firebase){setSync("Saved on this phone (sync not loaded)");return}
+ try{
+  firebase.initializeApp(cfg);
+  fs=firebase.firestore();
+  setSync("Connecting...");
+  firebase.auth().signInAnonymously().then(function(){
+   db=makeDb(fs,roomId);ref=db.doc();
+   ref.onSnapshot(onSnap,function(){setSync("Saved on this phone (sync error)")});
+   fetchPhotos();
+  }).catch(function(){setSync("Saved on this phone (sign-in failed)")});
+ }catch(e){setSync("Saved on this phone")}
+})();
+var assets=LOCALASSETS,pf=document.getElementById("pf"),photoFor=-1;
+function photoHtml(i,m){
+ var h="";
+ if(m.p)h+=blobUrl(m.p)?'<img class="ph" src="'+blobUrl(m.p)+'" alt="Photo from this memory" loading="lazy">':'<small>Loading photo...</small>';
+ if(assets)h+='<div class="act" style="justify-content:flex-start"><button type="button" class="mini" data-photo="'+i+'">'+(m.p?"Change photo":"Add photo")+'</button>'+(m.p?'<button type="button" class="mini" data-rmphoto="'+i+'">Remove photo</button>':'')+'</div>';
+ return h;
+}
+function delAsset(id){try{Promise.resolve(assets.delete(id)).catch(function(){})}catch(e){}}
+function shrink(file){return new Promise(function(res,rej){
+ var fr=new FileReader();
+ fr.onerror=function(){rej(new Error("read"))};
+ fr.onload=function(){
+  var img=new Image();
+  img.onerror=function(){rej(new Error("img"))};
+  img.onload=function(){
+   var s=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");
+   c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   c.toBlob(function(b){b?res(b):rej(new Error("blob"))},"image/jpeg",0.7);
+  };
+  img.src=fr.result;
+ };
+ fr.readAsDataURL(file);
+})}
+mm.addEventListener("click",function(e){
+ var b=e.target.closest("[data-photo],[data-rmphoto]");if(!b)return;
+ if(b.hasAttribute("data-photo")){photoFor=+b.getAttribute("data-photo");pf.value="";pf.click();return}
+ var m=state.mem[+b.getAttribute("data-rmphoto")];
+ if(m&&m.p){var id=m.p;m.p="";save();renderMem();if(assets)delAsset(id)}
+});
+pf.addEventListener("change",async function(){
+ var f=pf.files&&pf.files[0];if(!f||photoFor<0||!assets)return;
+ var i=photoFor;setSync("Uploading photo...");
+ try{
+  var blob;try{blob=await shrink(f)}catch(e){blob=f}
+  var r,sh=blob!==f;
+  try{r=sh?await assets.upload(blob,{type:"image/jpeg"}):await assets.upload(blob)}catch(e1){if(e1&&e1.code==="store_unavailable")r=sh?await assets.upload(blob,{type:"image/jpeg"}):await assets.upload(blob);else throw e1}
+  state.mem[i]=state.mem[i]||{};
+  var old=state.mem[i].p;state.mem[i].p=r.id;save();renderMem();
+  setSync(db&&canWrite?"\u25cf Synced live":"Saved on this phone");
+  if(old)delAsset(old);
+ }catch(e){setSync("Photo could not upload"+(e&&e.code?" ("+e.code+")":e&&e.message?" ("+String(e.message).slice(0,40)+")":""))}
+});
+var dl=LOCALDL,wasWin=null;
+function checkWin(n){
+ var w=n===total()&&n>0;
+ if(!document.getElementById("story").hidden)renderStory();
+ if(wasWin===null){wasWin=w;return}
+ if(w&&!wasWin)celebrate();
+ wasWin=w;
+}
+function confetti(cv){
+ var c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#C9A84C","#A3294A","#8B4FCB","#F6EFD9","#C9A84C"],P=[],i;
+ for(i=0;i<160;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.7,w:6+Math.random()*7,h:10+Math.random()*10,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[i%cols.length]});
+ var t0=performance.now();
+ (function f(t){
+  c.clearRect(0,0,W,H);var alive=false;
+  P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20)alive=true;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()});
+  if(alive&&t-t0<9000&&!document.getElementById("win").hidden)requestAnimationFrame(f);else c.clearRect(0,0,W,H);
+ })(t0);
+}
+function celebrate(){
+ var w=document.getElementById("win");
+ document.getElementById("wn").textContent=(state.a&&state.b)?state.a+" & "+state.b:"";
+ w.hidden=false;
+ if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))confetti(document.getElementById("cf"));
+}
+document.getElementById("wclose").addEventListener("click",function(){document.getElementById("win").hidden=true});
+document.getElementById("wstory").addEventListener("click",function(){document.getElementById("win").hidden=true;document.getElementById("t4").click()});
+function storyEntries(){
+ var a=[];
+ items.forEach(function(it,i){if(state.done[i]&&!isDel(i))a.push({i:i,m:state.mem[i]||{}})});
+ a.sort(function(x,y){var dx=x.m.d||"9999",dy=y.m.d||"9999";return dx<dy?-1:dx>dy?1:x.i-y.i});
+ return a;
+}
+function renderStory(){
+ var es=storyEntries(),h="",nm=(state.a&&state.b)?esc(state.a)+" &amp; "+esc(state.b):"";
+ h+='<h2 class="sh">Our Story</h2><p class="sn">'+nm+'</p>';
+ var gp=es.filter(function(x){return x.m.p&&blobUrl(x.m.p)});
+ if(gp.length>1)h+='<div class="gal">'+gp.map(function(x){return '<img src="'+blobUrl(x.m.p)+'" alt="">'}).join("")+'</div>';
+ if(!es.length)h+='<div class="allset">Stamp your first ticket and our story starts here.</div>';
+ es.forEach(function(x){
+  var it=items[x.i],m=x.m;
+  h+='<article class="sc">'+(m.d?'<div class="sd">'+esc(niceDate(m.d))+'</div>':'')+'<h3>'+it[0]+' '+it[1]+'</h3>'
+  +(m.p&&blobUrl(m.p)?'<img class="ph" src="'+blobUrl(m.p)+'" alt="" loading="lazy">':'')
+  +(m.n?'<p class="nt">'+esc(m.n)+'</p>':'')
+  +(m.s?'<div class="sg">\u266a '+esc(m.s)+'</div>':'')+'</article>';
+ });
+ if(dl&&es.length)h+='<button type="button" class="btn main" data-story="save" style="width:100%">Save our story as an image</button>';
+ document.getElementById("story").innerHTML=h;
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function loadImg(src){return new Promise(function(res,rej){var im=new Image();im.crossOrigin="anonymous";im.onload=function(){res(im)};im.onerror=function(){rej(new Error("img"))};im.src=src})}
+function layoutPoster(g,es,imgs,names,draw,H){
+ var W=1080,P=70,IW=W-2*P,TW=IW-72,y=P+30,SANS="'DM Sans', system-ui, sans-serif",SERIF="Fraunces, Georgia, serif",cols=["#6B1A2B","#5B2A86","#16224A"];
+ function wrap(t,font,mw){g.font=font;var ws=String(t).split(" "),ln="",o=[];ws.forEach(function(w){var s=ln?ln+" "+w:w;if(g.measureText(s).width>mw&&ln){o.push(ln);ln=w}else ln=s});if(ln)o.push(ln);return o}
+ if(draw){
+  var bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#0D1530");bg.addColorStop(1,"#2A0F2E");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle="#C9A84C";g.lineWidth=4;rr(g,24,24,W-48,H-48,28);g.stroke();
+ }
+ g.textBaseline="top";
+ g.font="800 104px "+SERIF;
+ if(draw){g.fillStyle="#C9A84C";g.fillText("Our Story",P,y)}
+ y+=130;
+ if(names){g.font="italic 600 40px "+SERIF;if(draw){g.fillStyle="#F6EFD9";g.fillText(names,P,y)}y+=64}
+ y+=26;
+ es.forEach(function(x,k){
+  var it=items[x.i],m=x.m,img=imgs[k];
+  var tt=wrap(unesc(it[0])+" "+unesc(it[1]),"700 46px "+SERIF,TW);
+  var nl=m.n?wrap(m.n,"italic 500 36px "+SANS,TW):[];
+  var sl=m.s?wrap("\u266a "+m.s,"700 32px "+SANS,TW):[];
+  var dt=m.d?dd(m.d).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):"";
+  var h=36+(dt?44:0)+tt.length*58+(img?504:0)+(nl.length?nl.length*50+8:0)+sl.length*44+36;
+  if(draw){
+   g.fillStyle=cols[k%3];rr(g,P,y,IW,h,28);g.fill();
+   g.strokeStyle="#C9A84C";g.lineWidth=2;rr(g,P,y,IW,h,28);g.stroke();
+   var cx=P+36,cy=y+36;
+   if(dt){g.font="700 28px "+SANS;g.fillStyle="#C9A84C";g.fillText(dt.toUpperCase(),cx,cy);cy+=44}
+   g.font="700 46px "+SERIF;g.fillStyle="#F6EFD9";
+   tt.forEach(function(l){g.fillText(l,cx,cy);cy+=58});
+   if(img){
+    var tr=TW/480,sw,sh,sx,sy;
+    if(img.width/img.height>tr){sh=img.height;sw=sh*tr;sx=(img.width-sw)/2;sy=0}else{sw=img.width;sh=sw/tr;sx=0;sy=(img.height-sh)/2}
+    g.save();rr(g,cx,cy,TW,480,20);g.clip();g.drawImage(img,sx,sy,sw,sh,cx,cy,TW,480);g.restore();cy+=504;
+   }
+   if(nl.length){g.font="italic 500 36px "+SANS;g.fillStyle="#F6EFD9";nl.forEach(function(l){g.fillText(l,cx,cy);cy+=50});cy+=8}
+   if(sl.length){g.font="700 32px "+SANS;g.fillStyle="#C9A84C";sl.forEach(function(l){g.fillText(l,cx,cy);cy+=44})}
+  }
+  y+=h+30;
+ });
+ y+=10;
+ if(draw){g.font="italic 600 36px "+SERIF;g.fillStyle="#C9A84C";g.fillText(es.length+" of "+total()+" tickets done together",P,y)}
+ y+=56;
+ return y+P;
+}
+async function makePoster(){
+ if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+ var es=storyEntries(),skipped=0;
+ var imgs=await Promise.all(es.map(function(x){return x.m.p?loadImg(blobUrl(x.m.p)).catch(function(){skipped++;return null}):Promise.resolve(null)}));
+ var names=(state.a&&state.b)?state.a+" & "+state.b:"";
+ var c=document.createElement("canvas");c.width=1080;c.height=100;
+ var H=layoutPoster(c.getContext("2d"),es,imgs,names,false,0);
+ c.height=H;
+ layoutPoster(c.getContext("2d"),es,imgs,names,true,H);
+ var blob=await new Promise(function(res){c.toBlob(res,"image/png")});
+ if(!blob)throw new Error("blob");
+ return {blob:blob,skipped:skipped};
+}
+document.getElementById("story").addEventListener("click",async function(e){
+ var b=e.target.closest("[data-story]");if(!b||!dl)return;
+ b.textContent="Making your image...";
+ try{
+  var r=await makePoster();
+  await dl.save({filename:"our-story.png",data:r.blob});
+  if(r.skipped)setSync(r.skipped+" photo(s) could not be included");
+ }catch(err){
+  if(!(err&&err.code==="declined"))setSync("Could not make the image");
+ }
+ b.textContent="Save our story as an image";
+});
+var CATS=[["food","🍽️","Food"],["music","🎶","Music"],["travel","✈️","Travel"],["adventure","🔥","Adventure"],["chill","😌","Chill"],["together","💞","Together"]];
+var DEFCAT=["music","food","chill","together","travel","travel","together","adventure","chill","together"],FILT="all";
+var TPL={
+besties:[["🍕","Try a new restaurant","Pick somewhere neither of us has been","food"],["🎤","Karaoke night","Songs we know every word to","music"],["🏖️","Beach day","Snacks, music, no schedule","chill"],["🏕️","Weekend away","Pack light, plan nothing","travel"],["🎂","Surprise each other","On a birthday, with a small gift","together"],["📸","Photo booth session","Props are compulsory","together"],["🎮","Game night marathon","Loser makes the food","chill"],["🥾","Sunrise hike","Start before the sun does","adventure"]],
+family:[["🍖","Big family braai","Everyone brings one dish","food"],["🏞️","Day at a nature reserve","Pack a picnic","adventure"],["🎬","Family movie night","Everyone takes a turn to choose","chill"],["🍰","Bake something together","Even if it goes wrong","food"],["🚗","Road trip to see relatives","Make a playlist for the road","travel"],["🎳","Bowling or mini golf","Winner picks dessert","adventure"],["📖","Share family stories","Record an elder telling one","together"],["📸","Family photo","Same place, every year","together"]]
+};
+function xo(i){return state.ed[i]||{}}
+function catOf(i){return xo(i).c||DEFCAT[i]||""}
+function catLabel(k){for(var j=0;j<CATS.length;j++)if(CATS[j][0]===k)return CATS[j][1]+" "+CATS[j][2];return ""}
+function money(n){return "R"+Math.round(n).toLocaleString("en-ZA")}
+function xf(){var g=function(id){return document.getElementById(id).value.trim()};return {c:g("nc"),w:g("nw"),b:g("nb"),p:esc(g("np"))}}
+function metaHtml(i,d){
+ var o=xo(i),h="",c=catOf(i);
+ if(c)h+='<span class="tag">'+catLabel(c)+'</span>';
+ if(o.w)h+='<span class="tag">'+(o.w==="year"?"This year":"Someday")+'</span>';
+ if(+o.b)h+='<span class="tag">'+money(+o.b)+'</span>';
+ if(o.p)h+='<a class="tag" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(unesc(o.p))+'">📍 '+o.p+'</a>';
+ if(!d&&state.plan[i])h+='<button type="button" class="tag" data-ics="'+i+'">📅 Add to calendar</button>';
+ return h;
+}
+function icsFor(i){
+ var p=state.plan[i];if(!p)return;
+ var a=p.replace(/-/g,""),e=dd(p);e.setDate(e.getDate()+1);
+ var b=e.getFullYear()+("0"+(e.getMonth()+1)).slice(-2)+("0"+e.getDate()).slice(-2);
+ var t=unesc(items[i][1]).replace(/[,;\\]/g," "),loc=xo(i).p?unesc(xo(i).p).replace(/[,;\\]/g," "):"";
+ var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Our Bucket List//EN","BEGIN:VEVENT","UID:bucket-"+i+"-"+a+"@ourbucketlist","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+b,"SUMMARY:"+t];
+ if(loc)L.push("LOCATION:"+loc);
+ L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+t,"TRIGGER:-P1D","END:VALARM","END:VEVENT","END:VCALENDAR");
+ LOCALDL.save({filename:"bucket-ticket.ics",data:new Blob([L.join("\r\n")],{type:"text/calendar"})});
+}
+function renderStats(){
+ var tot=0,done=0,planned=0,mems=0,left=0,spent=0;
+ items.forEach(function(it,i){
+  if(isDel(i))return;tot++;var b=+xo(i).b||0;
+  if(state.done[i]){done++;spent+=b;var m=state.mem[i]||{};if(m.n||m.p||m.s)mems++}
+  else{left+=b;var p=state.plan[i];if(p&&dayDiff(p)>=0)planned++}
+ });
+ var sc=state.plan.since,days=sc?Math.max(0,-dayDiff(sc)):"-";
+ var T=[[done+"/"+tot,"Done"],[planned,"Planned"],[mems,"Memories"],[days,"Days together"]];
+ var h=T.map(function(x){return '<div class="st"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+ if(left||spent)h+='<div class="st wide"><b>'+money(left)+'</b><span>still to budget'+(spent?" · "+money(spent)+" spent":"")+'</span></div>';
+ document.getElementById("stats").innerHTML=h;
+ var si=document.getElementById("since");if(si!==document.activeElement)si.value=state.plan.since||"";
+ var f='<button type="button" class="fl" data-f="all" aria-pressed="'+(FILT==="all")+'">All</button>';
+ CATS.forEach(function(c){f+='<button type="button" class="fl" data-f="'+c[0]+'" aria-pressed="'+(FILT===c[0])+'">'+c[1]+' '+c[2]+'</button>'});
+ document.getElementById("filt").innerHTML=f;
+}
+document.getElementById("filt").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;FILT=b.getAttribute("data-f");render()});
+document.getElementById("since").addEventListener("change",function(e){state.plan.since=e.target.value;save();render()});
+function loadTpl(name){
+ if(name==="couples"){items.forEach(function(x,i){state.del[i]=i>=10})}
+ else{
+  items.forEach(function(x,i){state.del[i]=true});
+  state.custom=state.custom||[];
+  TPL[name].forEach(function(t){var it=[esc(t[0]),esc(t[1]),esc(t[2])];state.custom.push(it);items.push(it);state.ed[items.length-1]={e:it[0],t:it[1],s:it[2],c:t[3],w:"",b:"",p:""}});
+ }
+ state.cur=-1;FILT="all";save();buildList();render();
+}
+document.getElementById("gs").addEventListener("click",function(e){
+ var b=e.target.closest("[data-tpl]");if(!b)return;
+ if(!b.getAttribute("data-armed")){var t0=b.textContent;b.setAttribute("data-armed","1");b.textContent="Tap again";setTimeout(function(){b.removeAttribute("data-armed");b.textContent=t0},3500);return}
+ b.removeAttribute("data-armed");loadTpl(b.getAttribute("data-tpl"));
+});
+var LANG="en",ORIGT=new WeakMap(),ORIGA=new WeakMap(),applying=false,langTimer=null;
+var ZU={"How it works": "Indlela esebenza ngayo", "Next": "Okulandelayo", "Finish": "Qeda", "Want this bucket list customised for you? Send me a DM.": "Ufuna lolu hlu lwenziwe ngokuthanda kwakho? Ngithumelele umlayezo.", "Send me a DM": "Ngithumelele umlayezo", "To have it customised for you, send me a DM.": "Ukuze ilungiselelwe wena, ngithumelele umlayezo.", "Follow me on GitHub": "Ngilandele ku-GitHub", "1. Add your names": "1. Faka amagama enu", "Type your name and your partner's name at the top. They appear on your Story and the celebration screen.": "Bhala igama lakho nelomlingani wakho phezulu. Avela ku-Indaba yenu nasesikrinini somgubho.", "2. Make it yours": "2. Yenze ibe yakho", "Tap Edit or Delete under any ticket, add your own at the bottom, or load a Couples, Besties or Family list.": "Thinta Hlela noma Susa ngaphansi kwanoma yiliphi ithikithi, engeza elakho ekugcineni, noma layisha uhlu Lwabathandanayo, Lwabangani noma Lomndeni.", "3. Stamp it": "3. Liphawule", "Tap a ticket when you've done it together. The gold stamp lands and the progress bar grows.": "Thinta ithikithi uma senizenzile ndawonye. Uphawu lwegolide luyafika futhi ibha yenqubekelaphambili iyakhula.", "4. Do it live": "4. Yenza manje", "Open Live now to start a timer, tick simple steps and set a plan date with a countdown.": "Vula Manje ukuze uqale isikhathi, uthikhe izinyathelo ezilula futhi ubeke usuku lokuhlela nokubala ngemuva.", "5. Keep the memory": "5. Gcina isikhumbuzo", "After a ticket is done, add a date, a one-line note, a song and a photo in Memories.": "Ithikithi seliphelile, engeza usuku, inothi elifushane, ingoma nesithombe ku-Izikhumbuzo.", "6. See your story": "6. Buka indaba yenu", "Story gathers every memory into one picture you can save and send.": "Indaba iqoqa zonke izikhumbuzo zibe yisithombe esisodwa ongasigcina futhi usithumele.", "7. Share it": "7. Yabelana ngayo", "Tap Sync your phones in the menu and type the same secret code on both phones. Tip: choose Add to Home screen in your browser to open it like an app.": "Thinta Hlanganisa amafoni enu kumenyu bese ubhala ikhodi efanayo ezifonini zombili. Isiphakamiso: khetha Engeza esikrinini sasekhaya kusiphequluli ukuze livulwe njenge-app.", "8. Want it customised?": "8. Uyafuna ibe yakho?", "Send me a DM and I'll customise this bucket list for you.": "Ngithumelele umlayezo ngizokwenzela lolu hlu ngokuthanda kwakho.", "Date": "Usuku", "Note": "Inothi","Our Bucket List": "Uhlu Lwethu Lwamaphupho", "Your tickets. Two people. Tap a ticket when you've done it together.": "Amathikithi akho. Abantu ababili. Thinta ithikithi uma senizenzile ndawonye.", "Getting started": "Ukuqala", "This is an example bucket list.": "Lolu uhlu oluyisibonelo.", "Edit it into your own plan: change the tickets, add yours, and delete what doesn't fit.": "Lushintshe lube uhlelo lwakho: shintsha amathikithi, engeza awakho, ususe angadingeki.", "Add your names in the two boxes below.": "Faka amagama enu emabhokisini amabili aphansi.", "Tap Edit or Delete under a ticket, or use Add your own ticket at the bottom of the list.": "Thinta Hlela noma Susa ngaphansi kwethikithi, noma usebenzise Engeza ithikithi lakho ekugcineni kohlu.", "Tap a ticket when you've done it together to stamp it.": "Thinta ithikithi uma senizenzile ndawonye ukuliphawula.", "Live now helps you do one: a timer, simple steps and a plan date.": "Manje ikusiza ukwenza elilodwa: isikhathi, izinyathelo ezilula nosuku lokuhlela.", "Memories keeps a date, a note, a song and a photo for each ticket you finish.": "Izikhumbuzo zigcina usuku, inothi, ingoma nesithombe sethikithi ngalinye elicwengekile.", "Story turns your memories into one picture you can save and share.": "Indaba iguqula izikhumbuzo zenu zibe yisithombe esisodwa ongasigcina futhi usabelane naso.", "Tip: in your browser menu, choose Add to Home screen to open it like an app.": "Isiphakamiso: kumenyu yesiphequluli, khetha Engeza esikrinini sasekhaya ukuze liqale njenge-app.", "Sync your phones (under your names) lets both of you see the same list.": "Hlanganisa amafoni enu (ngaphansi kwamagama) ukuze nobabili nibone uhlu olufanayo.", "Or load a ready-made list:": "Noma layisha uhlu olulungisiwe:", "Couples": "Abathandanayo", "Besties": "Abangani", "Family": "Umndeni", "Tap again": "Thinta futhi", "Got it, start planning": "Ngiyezwa, ake siqale ukuhlela", "Start with a blank list": "Qala ngohlu olungenalutho", "Tap again to clear all tickets": "Thinta futhi ukususa onke amathikithi", "Your name": "Igama lakho", "Their name": "Igama lomlingani wakho", "Together since": "Sinomunye kusukela", "The list": "Uhlu", "Live now": "Manje", "Memories": "Izikhumbuzo", "Story": "Indaba", "Done": "Kwenziwe", "Planned": "Okuhlelwe", "Days together": "Izinsuku ndawonye", "All": "Konke", "🍽️ Food": "🍽️ Ukudla", "🎶 Music": "🎶 Umculo", "✈️ Travel": "✈️ Uhambo", "🔥 Adventure": "🔥 Ukuzijabulisa", "😌 Chill": "😌 Ukuphumula", "💞 Together": "💞 Ndawonye", "Edit": "Hlela", "Delete": "Susa", "Tap again to delete": "Thinta futhi ukususe", "DONE": "KWENZIWE", "📅 Add to calendar": "📅 Faka kukhalenda", "This year": "Kulo nyaka", "Someday": "Ngelinye ilanga", "Anytime": "Noma nini", "None": "Lutho", "Add your own ticket": "Engeza ithikithi lakho", "Edit ticket": "Hlela ithikithi", "Emoji": "I-emoji", "What do you want to do?": "Ufuna ukwenzani?", "A little detail": "Incazelo emfushane", "Category": "Isigaba", "When": "Nini", "Budget (R)": "Isabelomali (R)", "Place": "Indawo", "Add ticket": "Engeza ithikithi", "Save changes": "Gcina izinguquko", "Cancel": "Khansela", "Restore deleted tickets": "Buyisela amathikithi asusiwe", "Optional": "Akubalulekile", "Learn to dance together": "Funda ukudansa ndawonye", "e.g. Durban beachfront": "isib. Ogwini lwaseThekwini", "Plan it for": "Hlela ngomhla", "Start": "Qala", "Pause": "Misa", "Resume": "Qhubeka", "Reset": "Setha kabusha", "We did it. Stamp it.": "Siyenzile. Qamba uphawu.", "Date": "Usuku", "One line to remember": "Umugqa owodwa wokukhumbula", "Song of the day": "Ingoma yosuku", "Add photo": "Engeza isithombe", "Change photo": "Shintsha isithombe", "Remove photo": "Susa isithombe", "Loading photo...": "Iyalayisha isithombe...", "What made it special?": "Yini eyenze kwaba okukhethekile?", "Artist - song": "Umculi - ingoma", "Stamp your first ticket and its memory card shows up here.": "Phawula ithikithi lakho lokuqala, ikhadi lalo lesikhumbuzo livele lapha.", "Stamp your first ticket and our story starts here.": "Phawula ithikithi lakho lokuqala, indaba yethu iqale lapha.", "Our Story": "Indaba Yethu", "Save our story as an image": "Gcina indaba yethu njengesithombe", "Making your image...": "Iyakha isithombe sakho...", "We did it": "Siyenzile", "Every ticket stamped.": "Onke amathikithi aphawuliwe.", "See our story": "Buka indaba yethu", "Close": "Vala", "Today!": "Namuhla!", "Tomorrow": "Kusasa", "Sync your phones": "Hlanganisa amafoni enu", "Type the same secret code on both phones, or send the link below to your partner.": "Bhala ikhodi efanayo ezifonini zombili, noma uthumele isixhumanisi esingezansi komlingani wakho.", "Connect": "Xhuma", "Copy invite link": "Kopisha isixhumanisi sesimemo", "Saved on this phone": "Kugciniwe kule foni", "Saved on this phone. Add a sync code to share.": "Kugciniwe kule foni. Engeza ikhodi ukuze wabelane.", "● Synced live": "● Kuvumelanisiwe", "Good food. Good music. Good people.": "Ukudla okuhle. Umculo omuhle. Abantu abahle.", "Menu": "Imenyu", "Back": "Emuva", "About": "Mayelana", "Privacy": "Ubumfihlo", "Home": "Ikhaya", "Support": "Usizo", "PAGES": "AMAPHEJI", "CONNECT": "XHUMANA", "Follow me on TikTok": "Ngilandele ku-TikTok", "Plan it. Do it together. Remember it.": "Hlela. Yenzeni ndawonye. Khumbulani.", "Available for projects & collaborations": "Ngiyatholakala emiprojekthi nokubambisana", "Get started →": "Qala →", "Share this list": "Yabelana ngalolu hlu", "© 2026 Our Bucket List. All rights reserved.": "© 2026 Uhlu Lwethu Lwamaphupho. Wonke amalungelo agodliwe.", "Built by Sizwe Sicelimilo Sibiya · Durban, South Africa": "Yakhiwe nguSizwe Sicelimilo Sibiya · eThekwini, eNingizimu Afrika", "Our Bucket List is a free page for planning what you want to do together and remembering it afterwards. Made in Durban, South Africa by Sizwe Sicelimilo Sibiya.": "Uhlu Lwethu Lwamaphupho yikhasi lamahhala lokuhlela ongathanda ukukwenza ndawonye nokukukhumbula kamuva. Lakhiwe eThekwini, eNingizimu Afrika nguSizwe Sicelimilo Sibiya.", "Your list, photos and notes are saved on your own device. If you turn on sync, they are also stored in a private room in a Firebase database, and anyone with your secret code can see and edit them. Don't share the code with people you don't trust. We don't sell or share your data.": "Uhlu lwakho, izithombe namanothi kugcinwa kudivayisi yakho. Uma uvula ukuvumelanisa, kugcinwa nasekamelweni eliyimfihlo kudatha ye-Firebase, futhi noma ubani onekhodi yakho eyimfihlo angakubona futhi akuhlele. Ungayabelani ngekhodi nabantu ongabethembi. Asithengisi futhi asabelani ngedatha yakho.", "Amapiano event or festival": "Umcimbi noma umkhosi we-Amapiano", "Dance until the playlist runs out": "Dansa kuze kuphele uhlu lwezingoma", "Rice and chicken cook-off": "Umncintiswano wokupheka ilayisi nenkukhu", "Cook it twice, rate each other's": "Pheka kabili, nihlolane", "Action and thriller marathon": "Imibukiso ye-action ne-thriller ubusuku bonke", "All night, snacks ready": "Ubusuku bonke, ukudla okulula kulungile", "Sunrise or sunset at the Durban beachfront": "Ukuphuma noma ukushona kwelanga ogwini lwaseThekwini", "Phones down for ten minutes": "Amafoni phansi imizuzu eyishumi", "Spontaneous road trip": "Uhambo lwemoto olungahleliwe", "With a playlist we built together": "Nohlu lwezingoma esalwakha ndawonye", "Visit Jozini": "Vakashela eJozini", "Show each other where we come from": "Bonisana lapho sivela khona", "Same-spot photo, every year": "Isithombe endaweni efanayo, njalo ngonyaka", "Same pose, new year": "Isimo esifanayo, unyaka omusha", "Build something together": "Akha okuthile ndawonye", "A site, an app or a small business": "Iwebhusayithi, i-app noma ibhizinisi elincane", "Do-nothing day": "Usuku lokungenzi lutho", "Good food, good music, solid sleep": "Ukudla okuhle, umculo omuhle, ukulala kahle", "Letters for 5 years from now": "Izincwadi zeminyaka emi-5 ezayo", "Seal them. Open them together.": "Zivale. Nizivule ndawonye."};
+var PAT=[[/^(\d+) of (\d+) done$/,"$1 kwabangu-$2 kwenziwe"],[/in (\d+) days/,"ezinsukwini ezingu-$1"],[/(\d+) days? ago/,"ezinsukwini ezingu-$1 ezedlule"],[/still to budget/,"esasele esabelomalini"],[/ spent/," kusetshenzisiwe"]];
+function trT(s){var k=s.trim();if(!k)return s;if(ZU[k]!==undefined)return s.replace(k,ZU[k]);var r=s;PAT.forEach(function(p){r=r.replace(p[0],p[1])});return r}
+function applyLang(){
+ applying=true;
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,L=[];
+ while((n=w.nextNode())){var pn=n.parentNode.nodeName;if(pn!=="SCRIPT"&&pn!=="STYLE")L.push(n)}
+ L.forEach(function(n){
+  if(LANG==="zu"){var o=ORIGT.has(n)?ORIGT.get(n):n.nodeValue;if(!ORIGT.has(n))ORIGT.set(n,o);var t=trT(o);if(n.nodeValue!==t)n.nodeValue=t}
+  else if(ORIGT.has(n)){var o2=ORIGT.get(n);if(n.nodeValue!==o2)n.nodeValue=o2}
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[placeholder],[aria-label]"),function(el){
+  var o=ORIGA.get(el);if(!o){o={placeholder:el.getAttribute("placeholder"),"aria-label":el.getAttribute("aria-label")};ORIGA.set(el,o)}
+  ["placeholder","aria-label"].forEach(function(a){var v=o[a];if(v===null)return;if(LANG==="zu"&&ZU[v]!==undefined)v=ZU[v];if(el.getAttribute(a)!==v)el.setAttribute(a,v)});
+ });
+ document.title=LANG==="zu"?ZU["Our Bucket List"]:"Our Bucket List";
+ applying=false;
+}
+function setLang(l){LANG=l;try{localStorage.setItem("bucket-lang",l)}catch(e){}document.documentElement.lang=l==="zu"?"zu":"en";applyLang();document.getElementById("langbtn").textContent=l==="zu"?"🌍 English":"🌍 isiZulu"}
+new MutationObserver(function(){if(applying||LANG!=="zu")return;clearTimeout(langTimer);langTimer=setTimeout(applyLang,40)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+var sheet=document.getElementById("sheet");
+function showSheet(id){["smenu","sabout","spriv","stut"].forEach(function(x){document.getElementById(x).hidden=x!==id});sheet.hidden=false}
+function closeSheet(){sheet.hidden=true}
+function go(k){
+ var tabs={list:"t1",live:"t2",mem:"t3",story:"t4"};
+ if(k==="menu"){showSheet("smenu");return}
+ if(k==="about"){showSheet("sabout");return}
+ if(k==="privacy"){showSheet("spriv");return}
+ if(k==="tut"){tutI=0;renderTut();showSheet("stut");return}
+ closeSheet();
+ if(tabs[k]){document.getElementById(tabs[k]).click();window.scrollTo(0,0)}
+ else if(k==="home"){document.getElementById("t1").click();window.scrollTo({top:0,behavior:"smooth"})}
+ else if(k==="gs"){document.getElementById("t1").click();var g=document.getElementById("gs");g.open=true;g.scrollIntoView({behavior:"smooth"})}
+ else if(k==="sync"){document.getElementById("t1").click();var sb=document.getElementById("syncbox");sb.hidden=false;sb.open=true;sb.scrollIntoView({behavior:"smooth"})}
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-go]");
+ if(b){e.preventDefault();go(b.getAttribute("data-go"));return}
+ if(e.target===sheet)closeSheet();
+});
+document.getElementById("menubtn").addEventListener("click",function(){showSheet("smenu")});
+document.getElementById("sclose").addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+document.getElementById("langbtn").addEventListener("click",function(){setLang(LANG==="zu"?"en":"zu")});
+document.getElementById("fshare").addEventListener("click",function(){
+ var u=location.origin+location.pathname,d={title:"Our Bucket List",text:"Plan it. Do it together. Remember it.",url:u};
+ if(navigator.share){navigator.share(d).catch(function(){})}else{try{navigator.clipboard.writeText(u);setSync("Link copied")}catch(e){}}
+});
+var TUT=[
+['<div class="rw"><span class="pl">Your name</span><span>🧡</span><span class="pl">Their name</span></div>',"1. Add your names","Type your name and your partner's name at the top. They appear on your Story and the celebration screen."],
+['<div class="tk2">🎶 Amapiano event or festival</div><div class="rw"><span class="pl g">Edit</span><span class="pl g">Delete</span></div>',"2. Make it yours","Tap Edit or Delete under any ticket, add your own at the bottom, or load a Couples, Besties or Family list."],
+['<div class="tk2 pu">🍗 Rice and chicken cook-off<b class="sp">DONE</b></div><div class="bar2"><i style="width:60%"></i></div>',"3. Stamp it","Tap a ticket when you've done it together. The gold stamp lands and the progress bar grows."],
+['<div class="clk">12:34</div><div class="rw"><span class="pl g">✓ Plan</span><span class="pl g">✓ Cook</span><span class="pl g">Today!</span></div>',"4. Do it live","Open Live now to start a timer, tick simple steps and set a plan date with a countdown."],
+['<div class="rw"><div class="ph2">📷</div><div class="rw"><span class="pl g">Date</span><span class="pl g">♪ Song</span></div></div>',"5. Keep the memory","After a ticket is done, add a date, a one-line note, a song and a photo in Memories."],
+['<div class="poster"><b>Our Story</b><span>🎶 Amapiano</span><span>🍗 Cook-off</span></div>',"6. See your story","Story gathers every memory into one picture you can save and send."],
+['<div class="rw"><span class="ph3">📱</span><span>⇄</span><span class="ph3">📱</span></div><span class="pl g">● Synced live</span>',"7. Share it","Tap Sync your phones in the menu and type the same secret code on both phones. Tip: choose Add to Home screen in your browser to open it like an app."],
+['<a class="mi gold" href="https://tiktok.com/@sizwesibiya7" target="_blank" rel="noopener">Send me a DM</a>',"8. Want it customised?","Send me a DM and I'll customise this bucket list for you."]
+],tutI=0;
+function renderTut(){
+ var s=TUT[tutI];
+ document.getElementById("tv").innerHTML='<div class="art">'+s[0]+'</div><h2>'+s[1]+'</h2><p>'+s[2]+'</p>';
+ document.getElementById("tdots").innerHTML=TUT.map(function(x,i){return '<i'+(i===tutI?' class="on"':'')+'></i>'}).join("");
+ document.getElementById("tback").hidden=tutI===0;
+ document.getElementById("tnext").textContent=tutI===TUT.length-1?"Finish":"Next";
+}
+document.getElementById("tnext").addEventListener("click",function(){if(tutI>=TUT.length-1){closeSheet();return}tutI++;renderTut()});
+document.getElementById("tback").addEventListener("click",function(){if(tutI>0){tutI--;renderTut()}});
+(function(){
+ var gs=document.getElementById("gs"),seen=false;
+ try{seen=localStorage.getItem("bucket-gs")==="1"}catch(e){}
+ if(seen)gs.open=false;
+ document.getElementById("gsdone").addEventListener("click",function(){gs.open=false;try{localStorage.setItem("bucket-gs","1")}catch(e){}window.scrollTo(0,0)});
+ var cl=document.getElementById("gsclear");
+ cl.addEventListener("click",function(){
+  if(!cl.getAttribute("data-armed")){cl.setAttribute("data-armed","1");cl.textContent="Tap again to clear all tickets";setTimeout(function(){cl.removeAttribute("data-armed");cl.textContent="Start with a blank list"},3500);return}
+  items.forEach(function(x,i){state.del[i]=true});state.cur=-1;save();render();
+  cl.removeAttribute("data-armed");cl.textContent="Cleared. Use Add your own ticket below.";
+ });
+})();
+rebuildItems();buildList();
+render();
+try{if(localStorage.getItem("bucket-lang")==="zu")setLang("zu")}catch(e){}
+</script>
+</body>
+</html>
