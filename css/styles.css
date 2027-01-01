@@ -1,16 +1,12 @@
 /* My Self styles. Colors, layout, forms, public profile page and user guide. */
 :root{
-  color-scheme: light;
-  --bg: #FFFFFF !important;
-  --panel: #F4F4F5 !important;
-  --line: #E2E2E4 !important;
-  --text: #111111 !important;
-  --muted: #5E5E63 !important;
-}
-
-body {
-  background: #FFFFFF !important;
-  color: #111111 !important;
+  color-scheme:light dark;
+  --bg:#FFFFFF; --panel:#F4F4F5; --line:#E2E2E4;
+  --gold:#D9A93E; --gold-soft:#C99A2E; --gold-ink:#8A6410;
+  --text:#111111; --muted:#5E5E63;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -422,3 +418,37 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 .theme-pop .pd-row .linkbtn{flex:none;min-width:2.6rem;text-align:right}
 .theme-pop .cv-seg{display:flex}
 .theme-pop .cv-seg button{flex:1}
+
+/* ===== Media library in the cloud ===== */
+.mgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.mgrid>div{aspect-ratio:auto;display:block;padding:0;background:none;border:0;overflow:visible}
+.mgrid>div>img,.mgrid>div>video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:block}
+.mbadge.ok{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.mplay{position:absolute;left:50%;top:calc(50% - 1rem);transform:translate(-50%,-50%);width:2rem;height:2rem;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;pointer-events:none}
+.mbar{position:absolute;left:4px;right:4px;bottom:2.2rem;display:flex;justify-content:flex-end;gap:.3rem}
+.mbar .mdel{position:static;text-decoration:none}
+.mname{display:block;margin-top:.3rem;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-progress{max-width:34rem;margin:.6rem 0}
+.m-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+#m-bar-fill{height:100%;width:0;background:var(--gold);transition:width .2s}
+.m-fallback .linkbtn{margin-top:0}
+.m-move{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;max-width:34rem}
+.m-move .btn{margin:.4rem 0 0}
+.mgrid .mbar{aspect-ratio:auto;background:none;border:0;border-radius:0;overflow:visible;padding:0;display:flex;align-items:center;justify-content:flex-end}
+
+/* ===== Files attached to posts ===== */
+.p-media{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0}
+.pmed{position:relative;display:inline-block}
+.pmed button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;line-height:1;font-size:14px}
+.pthumb{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.pthumb.sm{width:44px;height:44px;border-radius:8px}
+.pthumb img,.pthumb video{width:100%;height:100%;object-fit:cover}
+.pthumbs{display:flex;gap:.35rem;margin-top:.4rem}
+#media-pick{max-width:560px}
+.mp-grid{max-height:50vh;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.mp-item{background:none;border:2px solid transparent;border-radius:12px;padding:3px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.mp-item .pthumb{width:100%;height:auto;aspect-ratio:1}
+.mp-item small{display:block;color:var(--muted);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.2rem}
+.mp-item[aria-pressed="true"]{border-color:var(--gold);background:var(--panel)}
+.p-warn{color:#B3261E;font-weight:600}
+@media (prefers-color-scheme:dark){.p-warn{color:#FF8A80}}
