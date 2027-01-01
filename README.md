@@ -201,7 +201,9 @@ You do the LinkedIn side once. Each person who uses My Self then connects their 
 
 Good to know:
 - LinkedIn logins last about 60 days and cannot be renewed quietly. The page shows the date, and a post waits (up to a day) if the login has expired.
-- Text posts only for now. Photos and videos need online storage first.
+- **Photos and video:** a LinkedIn post can carry 1 to 4 JPG, PNG or GIF photos, or one MP4 video, attached from the Media library. LinkedIn does not allow photos and a video together. The calendar warns about this when you attach files. The server reads the files from Cloud Storage, so Storage must be set up first (see 2d).
+- The server only reads files from the poster's own library folder, so nobody can attach another person's file.
+- Videos are sent in 4 MB parts. The website limits videos to 50 MB. A larger video may need more time or memory than the default, so keep videos short.
 - The token is kept in a server-only collection (`linkedinTokens`). The Firestore rules do not open it to the website, so leave it that way.
 - If LinkedIn retires the API version used, change `API_VERSION` in `functions/linkedin.js`.
 
