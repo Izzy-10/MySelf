@@ -160,14 +160,56 @@ exports.linkedinDisconnect = onCall(async (request) => {
 });
 
 /* Every 5 minutes, post any due LinkedIn posts. A post waits (up to a day) if the login needs renewing. */
-exports.publishLinkedIn = onSchedule({ schedule: "every 5 minutes" }, async () => {
+/* Downloads an attached file from Cloud Storage and sends it to LinkedIn. Returns the media details for the post. */
+async function prepareLinkedInMedia(post, t, uid) {
+  const plan = li.planMedia(post.media);
+  if (plan.kind === "none") return undefined;
+  const owner = `urn:li:person:${t.sub}`;
+  const bucket = admin.storage().bucket();
+  const ids = [];
+  for (const m of plan.files) {
+    const path = String(m.path || "");
+    if (path.indexOf(`users/${uid}/media/`) !== 0 || path.includes("..")) throw new Error("An attached file has a wrong address.");
+    let bytes;
+    try {
+      [bytes] = await bucket.file(path).download();
+    } catch (e) {
+      throw new Error(`"${m.name || "A file"}" is no longer in your library. Attach it again.`);
+    }
+    ids.push(
+      plan.kind === "video"
+        ? await li.uploadVideo({ accessToken: t.accessToken, owner, bytes })
+        : await li.uploadImage({ accessToken: t.accessToken, owner, bytes })
+    );
+  }
+  return { kind: plan.kind, ids, alt: post.title };
+}
+
+/* LinkedIn may need a moment to process uploaded media, so try again a couple of times. */
+async function postWithRetry(args) {
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try {
+      return await li.postToLinkedIn(args);
+    } catch (err) {
+      last = err;
+      if (!args.media || /expired|Reconnect/i.test(err.message)) throw err;
+      await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+    }
+  }
+  throw last;
+}
+
+/* Every 5 minutes, post any due LinkedIn posts, with photos or a video when attached.
+   A post waits (up to a day) if the login needs renewing. */
+exports.publishLinkedIn = onSchedule({ schedule: "every 5 minutes", timeoutSeconds: 540, memory: "1GiB" }, async () => {
   const db = admin.firestore();
   const due = await db
     .collectionGroup("posts")
     .where("plat", "==", "LinkedIn")
     .where("status", "==", "scheduled")
     .where("at", "<=", Date.now())
-    .limit(50)
+    .limit(20)
     .get();
 
   for (const doc of due.docs) {
@@ -189,7 +231,8 @@ exports.publishLinkedIn = onSchedule({ schedule: "every 5 minutes" }, async () =
 
     await doc.ref.update({ status: "sending" });
     try {
-      await li.postToLinkedIn({ accessToken: t.accessToken, sub: t.sub, text: post.title });
+      const media = await prepareLinkedInMedia(post, t, uid);
+      await postWithRetry({ accessToken: t.accessToken, sub: t.sub, text: post.title, media });
       await doc.ref.update({ status: "sent", error: admin.firestore.FieldValue.delete() });
     } catch (err) {
       await doc.ref.update({ status: "failed", error: String(err.message || err).slice(0, 120) });

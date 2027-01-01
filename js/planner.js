@@ -1,9 +1,24 @@
 /* planner.js: Calendar and scheduling, Telegram channel, diary, dashboard, backups, media library and link in bio. */
 /* Calendar */
+/* What LinkedIn can post automatically: 1 to 4 JPG, PNG or GIF photos, or one MP4 video. Returns a problem, or '' when fine. */
+function liMediaIssue(list){
+  list=postMediaClean(list);if(!list.length)return '';
+  var vids=list.filter(function(m){return m.type.indexOf('video/')===0}),imgs=list.length-vids.length;
+  if(vids.length&&imgs)return 'LinkedIn cannot mix photos and a video in one post.';
+  if(vids.length>1)return 'LinkedIn allows one video per post.';
+  if(vids.length&&vids[0].type!=='video/mp4')return 'LinkedIn videos must be MP4.';
+  if(!vids.length&&list.some(function(m){return ['image/jpeg','image/png','image/gif'].indexOf(m.type)<0}))return 'LinkedIn accepts JPG, PNG and GIF photos only.';
+  return '';
+}
+function liMediaNote(list){
+  list=postMediaClean(list);if(!list.length)return '';
+  var v=list.some(function(m){return m.type.indexOf('video/')===0});
+  return v?' with a video':' with '+list.length+(list.length===1?' photo':' photos');
+}
 function postSub(p){
   var t=p.plat+' · '+fmt(p.when);
   if(p.status==='sent')t+=' · Sent';else if(p.status==='failed')t+=' · Failed: '+(p.error||'error');else if(p.plat==='Telegram')t+=' · Posts automatically';
-    else if(p.plat==='LinkedIn')t+=liActive()?' · Posts automatically':' · Connect LinkedIn to post automatically';
+    else if(p.plat==='LinkedIn')t+=liMediaIssue(p.media)?' · '+liMediaIssue(p.media)+' Use Post now or edit the files.':(liActive()?' · Posts automatically'+liMediaNote(p.media):' · Connect LinkedIn to post automatically');
     if(p.status==='scheduled'&&p.error)t+=' · '+p.error;
   return t;
 }
@@ -18,29 +33,134 @@ var POST_URL={
   'Snapchat':['https://www.snapchat.com/',false],
   'Telegram':['https://t.me/share/url?url=&text=',true]
 };
+/* ----- files attached to a post ----- */
+var POST_MEDIA_MAX=4,postMedia=[];
+function postMediaClean(list){
+  return (Array.isArray(list)?list:[]).filter(function(m){return m&&typeof m.id==='string'&&typeof m.name==='string'&&/^(image|video)\//.test(m.type||'')&&typeof m.path==='string'&&m.path.indexOf('users/')===0})
+    .slice(0,POST_MEDIA_MAX).map(function(m){return {id:m.id,name:m.name.slice(0,120),type:m.type,path:m.path}});
+}
+function mediaById(id){for(var i=0;i<mediaCloud.length;i++)if(mediaCloud[i].id===id)return mediaCloud[i];return null}
+function thumb(rec,small){
+  var u=rec&&rec.url,t=document.createElement('span');t.className='pthumb'+(small?' sm':'');
+  if(!u){t.textContent='?';t.title='This file is no longer in your library';return t}
+  var m;if(rec.type.indexOf('image/')===0){m=document.createElement('img');m.alt=rec.name}else{m=document.createElement('video');m.muted=true;m.preload='metadata';m.setAttribute('playsinline','')}
+  m.src=u;t.appendChild(m);return t;
+}
+function drawPostMedia(){
+  var box=$('p-media');box.innerHTML='';
+  postMedia.forEach(function(m,i){
+    var w=document.createElement('span');w.className='pmed';w.appendChild(thumb(mediaById(m.id)||{type:m.type,name:m.name}));
+    var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Remove '+m.name);x.addEventListener('click',function(){postMedia.splice(i,1);drawPostMedia()});w.appendChild(x);
+    box.appendChild(w);
+  });
+  $('p-attach').hidden=postMedia.length>=POST_MEDIA_MAX;
+  postMediaWarn();
+}
+function postMediaWarn(){
+  var w=$('p-media-warn'),msg=$('p-plat').value==='LinkedIn'?liMediaIssue(postMedia):'';
+  w.textContent=msg?msg+' Change the files, or use Post now.':'';w.hidden=!msg;
+}
+$('p-plat').addEventListener('change',postMediaWarn);
+function postThumbs(p){
+  var list=postMediaClean(p.media);if(!list.length)return null;
+  var w=document.createElement('div');w.className='pthumbs';
+  list.forEach(function(m){w.appendChild(thumb(mediaById(m.id)||{type:m.type,name:m.name},true))});return w;
+}
+var mpSel=[];
+function openMediaPick(){
+  var dlg=$('media-pick'),note=$('mp-note'),grid=$('mp-grid');grid.innerHTML='';
+  if(!cloudMediaOn()||!mediaCloud.length){
+    note.textContent=cloudMediaOn()?'Your library is empty. Save photos or videos in the Media library first.':'Attaching files needs your account media library. Log in and turn on cloud storage first.';
+    $('mp-done').hidden=true;
+  }else{
+    $('mp-done').hidden=false;mpSel=postMedia.map(function(m){return m.id});
+    function count(){note.textContent=mpSel.length+' of '+POST_MEDIA_MAX+' selected. Tap a file to choose it.'}
+    mediaCloud.slice().sort(function(a,b){return b.added-a.added}).forEach(function(r){
+      var b=document.createElement('button');b.type='button';b.className='mp-item';b.setAttribute('aria-pressed',mpSel.indexOf(r.id)>-1?'true':'false');b.setAttribute('aria-label',r.name);
+      b.appendChild(thumb(r));var n=document.createElement('small');n.textContent=r.name;b.appendChild(n);
+      b.addEventListener('click',function(){
+        var i=mpSel.indexOf(r.id);
+        if(i>-1)mpSel.splice(i,1);else if(mpSel.length<POST_MEDIA_MAX)mpSel.push(r.id);
+        b.setAttribute('aria-pressed',mpSel.indexOf(r.id)>-1?'true':'false');count();
+      });
+      grid.appendChild(b);
+    });
+    count();
+  }
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+$('p-attach').addEventListener('click',openMediaPick);
+$('mp-cancel').addEventListener('click',function(){$('media-pick').close()});
+$('mp-done').addEventListener('click',function(){
+  postMedia=mpSel.map(function(id){var r=mediaById(id);return r?{id:r.id,name:r.name,type:r.type,path:r.path}:null}).filter(Boolean);
+  $('media-pick').close();drawPostMedia();
+});
+
+/* ----- Post now: share the text and files straight to an app on phones ----- */
+function postStatus(text,actions){
+  var st=$('p-status');st.textContent=text;
+  (actions||[]).forEach(function(a){
+    st.appendChild(document.createTextNode(' '));
+    var el=document.createElement(a.href?'a':'button');
+    if(a.href){el.href=a.href;if(a.download)el.download=a.download;else{el.target='_blank';el.rel='noopener noreferrer'}}else{el.type='button';el.addEventListener('click',a.fn)}
+    el.className='linkbtn';el.style.marginTop='0';el.textContent=a.label;st.appendChild(el);
+  });
+}
+function fetchPostFiles(list){
+  return Promise.all(list.map(function(m){
+    var rec=mediaById(m.id);if(!rec)return Promise.reject(new Error('missing'));
+    return fetch(rec.url).then(function(r){if(!r.ok)throw new Error('http');return r.blob()}).then(function(b){return new File([b],m.name,{type:m.type})});
+  }));
+}
+function postWithFiles(p,t,list){
+  postStatus('Getting your files ready...');
+  fetchPostFiles(list).then(function(files){
+    function share(){return navigator.share({files:files,text:p.title,title:p.title})}
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
+      share().then(function(){postStatus('Shared. Finish and post in the app you chose. Your text is also copied.')})
+        .catch(function(e){
+          if(e&&e.name==='AbortError')postStatus('Sharing was cancelled.');
+          else postStatus('Tap to choose an app for your files.',[{label:'Share now',fn:function(){share().then(function(){postStatus('Shared. Finish and post in the app you chose.')}).catch(function(){postStatus('Could not share the files.')})}}]);
+        });
+      return;
+    }
+    /* Computers: download the files, then open the platform */
+    var acts=files.map(function(f){return {label:'Download '+f.name,href:URL.createObjectURL(f),download:f.name}});
+    acts.push({label:'Open '+p.plat,href:t[0]+(t[1]?encodeURIComponent(p.title):'')});
+    postStatus('Your text is copied. Download your files, open '+p.plat+', then add them to your post.',acts);
+  }).catch(function(e){
+    var missing=e&&e.message==='missing';
+    postStatus(missing?'One of the files is no longer in your library. Edit the post and attach it again.':'Your files could not be fetched. Sharing files straight from the library needs one setup step (see the README). Open your files here:',
+      missing?[]:list.map(function(m){var r=mediaById(m.id);return r?{label:m.name,href:r.url}:null}).filter(Boolean));
+  });
+}
 function postNow(p){
   var t=POST_URL[p.plat],st=$('p-status');if(!t)return;
   if(navigator.clipboard)navigator.clipboard.writeText(p.title).catch(function(){});
+  var files=postMediaClean(p.media);
+  if(files.length){postWithFiles(p,t,files);return}
   window.open(t[0]+(t[1]?encodeURIComponent(p.title):''),'_blank','noopener');
   st.textContent=t[1]?'Opened '+p.plat+' with your text ready. Check it and tap Post there.':'Your text is copied. Paste it into '+p.plat+', add your photo or video, then post.';
 }
 var editPost=null;
-function resetPost(){editPost=null;$('post-form').reset();$('p-submit').textContent='Schedule post';$('p-cancel').hidden=true}
+function resetPost(){editPost=null;postMedia=[];drawPostMedia();$('post-form').reset();$('p-submit').textContent='Schedule post';$('p-cancel').hidden=true}
 function drawPosts(){
   var list=store.get('myself.posts').sort(function(a,b){return a.when<b.when?-1:1}),box=$('post-list');box.innerHTML='';
   if(!list.length)empty(box,'No posts scheduled yet.');
   list.forEach(function(p){
-    box.appendChild(item(p.title,postSub(p),[
+    var row=item(p.title,postSub(p),[
       ['Post now',function(){postNow(p)}],
-      ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus()}],
+      ['Edit',function(){editPost=p.id;$('p-title').value=p.title;$('p-plat').value=p.plat;$('p-when').value=p.when;$('p-submit').textContent='Update post';$('p-cancel').hidden=false;$('p-title').focus();postMedia=postMediaClean(p.media);drawPostMedia()}],
       ['Delete',function(){if(editPost===p.id)resetPost();cloudDelete('posts',p.id);stamp($('p-status'),store.set('myself.posts',store.get('myself.posts').filter(function(x){return x.id!==p.id})));drawPosts()}]
-    ]));
+    ]);
+    var th=postThumbs(p);if(th)row.firstChild.appendChild(th);
+    box.appendChild(row);
   });
 }
 $('p-cancel').addEventListener('click',resetPost);
 $('post-form').addEventListener('submit',function(e){
   e.preventDefault();var l=store.get('myself.posts');
-  var it={id:editPost||Date.now(),title:$('p-title').value.trim(),plat:$('p-plat').value,when:$('p-when').value,at:new Date($('p-when').value).getTime(),status:'scheduled'};
+  var it={id:editPost||Date.now(),title:$('p-title').value.trim(),plat:$('p-plat').value,when:$('p-when').value,at:new Date($('p-when').value).getTime(),status:'scheduled',media:postMedia.slice()};
   if(editPost){l=l.map(function(x){return x.id===editPost?it:x})}else l.push(it);
   var ok=store.set('myself.posts',l);cloudSave('posts',it);resetPost();drawPosts();stamp($('p-status'),ok);
 });
@@ -123,8 +243,15 @@ $('import').addEventListener('change',function(){
   rd.readAsText(f);
 });
 
-/* Media library: Save to library keeps files on this device (IndexedDB) */
-var MEDIA_MAX=24,MEDIA_MB=25,mediaPending=[],mediaUrls=[],mediaTok=0;
+/* Media library. Logged in: files go to Cloud Storage in your account. Otherwise (or if you choose) they stay on this device. */
+var MEDIA_MAX_LOCAL=24,MEDIA_MAX_CLOUD=60,MEDIA_MB_IMG=25,MEDIA_MB_VID=50,MEDIA_MB_LOCAL=25;
+var mediaPending=[],mediaUrls=[],mediaTok=0,mediaCloud=[],mediaBusy=false;
+function cloudMediaOn(){var c=cloud();return !!(c&&c.mediaUpload&&c.mediaSave)}
+function mediaCloudClean(list){
+  return (Array.isArray(list)?list:[]).filter(function(r){
+    return r&&typeof r.id==='string'&&typeof r.name==='string'&&typeof r.path==='string'&&typeof r.url==='string'&&/^https:\/\//.test(r.url)&&/^(image|video)\//.test(r.type||'');
+  }).map(function(r){return {id:r.id,name:r.name.slice(0,120),type:r.type,size:Number(r.size)||0,path:r.path,url:r.url,added:Number(r.added)||0}});
+}
 function mediaTx(mode,fn){
   return new Promise(function(ok,fail){
     if(!window.indexedDB){fail(new Error('no storage'));return}
@@ -142,50 +269,136 @@ function mediaAll(){return mediaTx('readonly',function(st){return st.getAll()}).
 function mediaPutAll(list){return mediaTx('readwrite',function(st){list.forEach(function(r){st.put(r)})})}
 function mediaDel(id){return mediaTx('readwrite',function(st){st.delete(id)})}
 function mediaClear(){return mediaTx('readwrite',function(st){st.clear()})}
-function mediaTile(rec,pending,onRemove){
-  var d=document.createElement('div'),u=URL.createObjectURL(rec.blob),m;mediaUrls.push(u);
-  if(rec.type.indexOf('image/')===0){m=document.createElement('img');m.src=u;m.alt=rec.name}
-  else if(rec.type.indexOf('video/')===0){m=document.createElement('video');m.src=u;m.muted=true;m.preload='metadata'}
-  else d.textContent=rec.name;
-  if(m)d.appendChild(m);
-  if(pending){var t=document.createElement('span');t.className='mbadge';t.textContent='Not saved';d.appendChild(t)}
-  var b=document.createElement('button');b.type='button';b.className='mdel';b.textContent='Remove';b.setAttribute('aria-label','Remove '+rec.name);
-  b.addEventListener('click',onRemove);d.appendChild(b);return d;
+function mbytes(n){return n>=1048576?(n/1048576).toFixed(n>=10485760?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+
+/* kind: 'pending' (not saved yet), 'cloud' or 'device' */
+function mediaTile(rec,kind,onRemove){
+  var d=document.createElement('div'),u=rec.url,m;
+  if(!u){u=URL.createObjectURL(rec.blob);mediaUrls.push(u)}
+  if(rec.type.indexOf('image/')===0){m=document.createElement('img');m.src=u;m.alt=rec.name;m.loading='lazy'}
+  else{m=document.createElement('video');m.src=u;m.muted=true;m.preload='metadata';m.setAttribute('playsinline','')}
+  d.appendChild(m);
+  var t=document.createElement('span');t.className='mbadge'+(kind==='pending'?'':' ok');t.textContent=kind==='pending'?'Not saved':(kind==='cloud'?'In your account':'This device only');d.appendChild(t);
+  if(rec.type.indexOf('video/')===0){var v=document.createElement('span');v.className='mplay';v.textContent='\u25b6';d.appendChild(v)}
+  var bar=document.createElement('div');bar.className='mbar';
+  if(kind==='cloud'){var o=document.createElement('a');o.href=rec.url;o.target='_blank';o.rel='noopener noreferrer';o.textContent='Open';o.className='mdel';bar.appendChild(o)}
+  var b=document.createElement('button');b.type='button';b.className='mdel';b.textContent='Remove';b.setAttribute('aria-label','Remove '+rec.name);b.addEventListener('click',onRemove);bar.appendChild(b);
+  d.appendChild(bar);
+  var n=document.createElement('small');n.className='mname';n.textContent=rec.name;d.appendChild(n);return d;
 }
 function drawMedia(){
-  var tok=++mediaTok,g=$('m-grid');
+  var tok=++mediaTok,g=$('m-grid'),on=cloudMediaOn();
   mediaUrls.forEach(function(u){URL.revokeObjectURL(u)});mediaUrls=[];g.innerHTML='';
-  function paint(saved){
+  function paint(local){
     if(tok!==mediaTok)return;
-    mediaPending.forEach(function(r,i){g.appendChild(mediaTile(r,true,function(){mediaPending.splice(i,1);drawMedia()}))});
-    saved.sort(function(a,b){return b.added-a.added}).forEach(function(r){g.appendChild(mediaTile(r,false,function(){mediaDel(r.id).then(drawMedia).catch(function(){})}))});
-    $('m-empty').hidden=!!(mediaPending.length||saved.length);
+    mediaPending.forEach(function(r,i){g.appendChild(mediaTile(r,'pending',function(){mediaPending.splice(i,1);drawMedia()}))});
+    var cl=on?mediaCloud.slice().sort(function(a,b){return b.added-a.added}):[];
+    cl.forEach(function(r){g.appendChild(mediaTile(r,'cloud',function(){
+      var c=cloud();if(!c)return;$('m-status').textContent='Removing...';
+      c.mediaRemove(r).then(function(){$('m-status').textContent='Removed.'}).catch(function(){$('m-status').textContent='Could not remove it. Try again.'});
+    }))});
+    local.sort(function(a,b){return b.added-a.added}).forEach(function(r){g.appendChild(mediaTile(r,'device',function(){mediaDel(r.id).then(drawMedia).catch(function(){})}))});
+    $('m-empty').hidden=!!(mediaPending.length||cl.length||local.length);
+    var total=cl.reduce(function(n,r){return n+r.size},0);
+    $('m-usage').textContent=on?(cl.length?cl.length+(cl.length===1?' file':' files')+' in your account, '+mbytes(total)+' used.':''):'';
+    $('m-move').hidden=!(on&&local.length);
+    $('m-move-text').textContent=local.length+(local.length===1?' file is':' files are')+' only on this device.';
+    $('m-note').textContent=on
+      ?'Saved files are private to your account. Up to '+MEDIA_MAX_CLOUD+' files, '+MEDIA_MB_IMG+' MB per photo and '+MEDIA_MB_VID+' MB per video.'
+      :'You are saving on this device only. Log in to keep your files in your account. Up to '+MEDIA_MAX_LOCAL+' files, '+MEDIA_MB_LOCAL+' MB each.';
   }
-  mediaAll().then(paint).catch(function(){
-    paint([]);$('m-status').textContent='Saving files on this device is not available in this browser.';
-  });
+  mediaAll().then(paint).catch(function(){paint([])});
+}
+function mediaOkFile(f,cloudOn){
+  var img=f.type.indexOf('image/')===0,vid=f.type.indexOf('video/')===0;
+  if(!img&&!vid)return false;
+  return f.size<=(cloudOn?(vid?MEDIA_MB_VID:MEDIA_MB_IMG):MEDIA_MB_LOCAL)*1048576;
 }
 $('m-file').addEventListener('change',function(){
-  var st=$('m-status'),files=Array.prototype.slice.call(this.files),skipped=0;this.value='';
+  var st=$('m-status'),on=cloudMediaOn(),files=Array.prototype.slice.call(this.files),skipped=0;this.value='';
   files.forEach(function(f){
-    var ok=(f.type.indexOf('image/')===0||f.type.indexOf('video/')===0)&&f.size<=MEDIA_MB*1048576;
-    if(!ok){skipped++;return}
-    mediaPending.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name:f.name,type:f.type,blob:f,added:Date.now()});
+    if(!mediaOkFile(f,on)){skipped++;return}
+    mediaPending.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name:f.name,type:f.type,size:f.size,blob:f,added:Date.now()});
   });
-  st.textContent=skipped?skipped+' file'+(skipped===1?'':'s')+' skipped. Only photos and videos up to '+MEDIA_MB+' MB are allowed.':(mediaPending.length?'Tap Save to library to keep your files.':'');
-  drawMedia();
+  st.textContent=skipped?skipped+' file'+(skipped===1?'':'s')+' skipped. Only photos and videos are allowed, up to '+(on?MEDIA_MB_IMG+' MB (photos) or '+MEDIA_MB_VID+' MB (videos).':MEDIA_MB_LOCAL+' MB.'):(mediaPending.length?'Tap Save to library to keep your files.':'');
+  $('m-fallback').hidden=true;drawMedia();
 });
+function mediaProgress(text,pct){
+  var box=$('m-progress');box.hidden=text==null;if(text==null)return;
+  $('m-progress-text').textContent=text;$('m-bar-fill').style.width=(pct||0)+'%';
+}
+function mediaCloudError(e){
+  var code=e&&e.code||'';
+  if(code==='storage/unauthorized'||code==='storage/unauthenticated')return 'Cloud storage is not allowed yet. The storage rules need to be published (see the README).';
+  if(code==='storage/canceled')return 'The upload was cancelled.';
+  if(code==='storage/quota-exceeded')return 'The cloud storage allowance is full.';
+  if(code==='storage/retry-limit-exceeded'||code==='storage/network-request-failed')return 'The connection dropped. Check your data or Wi-Fi and try again.';
+  return 'Cloud storage is not switched on yet, or could not be reached. You can save on this device instead.';
+}
+/* Uploads one record. Resolves when the file and its details are saved in the account. */
+function mediaUploadOne(rec,label){
+  var c=cloud();
+  return c.mediaUpload(rec.blob,rec.id,function(p){mediaProgress(label+' '+p+'%',p)}).then(function(r){
+    return c.mediaSave({id:rec.id,name:rec.name,type:rec.type,size:rec.size,path:r.path,url:r.url,added:rec.added});
+  });
+}
+function mediaUploadAll(list,label,done){
+  var i=0,st=$('m-status');mediaBusy=true;$('m-save').disabled=true;
+  function next(){
+    if(i>=list.length){mediaProgress(null);mediaBusy=false;$('m-save').disabled=false;done(null);return}
+    var rec=list[i];
+    mediaUploadOne(rec,label+' '+(i+1)+' of '+list.length+': '+rec.name).then(function(){rec.saved=true;i++;next()}).catch(function(e){
+      mediaProgress(null);mediaBusy=false;$('m-save').disabled=false;done(e);
+    });
+  }
+  next();
+}
 $('m-save').addEventListener('click',function(){
-  var st=$('m-status');
+  var st=$('m-status'),on=cloudMediaOn();
+  if(mediaBusy)return;
   if(!mediaPending.length){st.textContent='Choose photos or videos first, then tap Save to library.';return}
+  if(on){
+    if(mediaCloud.length+mediaPending.length>MEDIA_MAX_CLOUD){st.textContent='Your library holds up to '+MEDIA_MAX_CLOUD+' files. Remove some first.';return}
+    var batch=mediaPending.slice();$('m-fallback').hidden=true;st.textContent='';
+    mediaUploadAll(batch,'Uploading',function(err){
+      var okIds={};batch.forEach(function(r){if(r.saved)okIds[r.id]=1});
+      mediaPending=mediaPending.filter(function(r){return !okIds[r.id]});
+      if(err){st.textContent=mediaCloudError(err);$('m-fallback').hidden=false}
+      else st.textContent='Saved '+batch.length+' file'+(batch.length===1?'':'s')+' to your account.';
+      drawMedia();
+    });
+    return;
+  }
+  mediaSaveLocal();
+});
+function mediaSaveLocal(){
+  var st=$('m-status');
   mediaAll().then(function(saved){
-    if(saved.length+mediaPending.length>MEDIA_MAX)throw {limit:true};
+    if(saved.length+mediaPending.length>MEDIA_MAX_LOCAL)throw {limit:true};
+    var tooBig=mediaPending.filter(function(r){return r.size>MEDIA_MB_LOCAL*1048576});
+    if(tooBig.length)throw {big:true};
     return mediaPutAll(mediaPending);
   }).then(function(){
-    var n=mediaPending.length;mediaPending=[];
-    st.textContent='Saved '+n+' file'+(n===1?'':'s')+' to your library on this device.';drawMedia();
+    var n=mediaPending.length;mediaPending=[];$('m-fallback').hidden=true;
+    st.textContent='Saved '+n+' file'+(n===1?'':'s')+' on this device.';drawMedia();
   }).catch(function(e){
-    st.textContent=e&&e.limit?'Your library holds up to '+MEDIA_MAX+' files. Remove some first.':'Could not save. Your browser may be out of space.';
+    st.textContent=e&&e.limit?'This device holds up to '+MEDIA_MAX_LOCAL+' files. Remove some first.':(e&&e.big?'Files over '+MEDIA_MB_LOCAL+' MB can only be saved in your account.':'Could not save. Your browser may be out of space.');
+  });
+}
+$('m-local').addEventListener('click',mediaSaveLocal);
+$('m-move-btn').addEventListener('click',function(){
+  if(mediaBusy||!cloudMediaOn())return;
+  var st=$('m-status');
+  mediaAll().then(function(local){
+    if(mediaCloud.length+local.length>MEDIA_MAX_CLOUD){st.textContent='Your account library holds up to '+MEDIA_MAX_CLOUD+' files.';return}
+    var list=local.filter(function(r){return mediaOkFile({type:r.type,size:r.size||r.blob.size},true)});
+    list.forEach(function(r){r.size=r.size||r.blob.size});
+    mediaUploadAll(list,'Moving',function(err){
+      var moved=list.filter(function(r){return r.saved});
+      Promise.all(moved.map(function(r){return mediaDel(r.id)})).then(function(){
+        st.textContent=err?mediaCloudError(err):'Moved '+moved.length+' file'+(moved.length===1?'':'s')+' to your account.';drawMedia();
+      });
+    });
   });
 });
 
