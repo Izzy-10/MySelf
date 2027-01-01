@@ -1,6 +1,6 @@
 <div class="view" id="v-calendar"><div class="page">
   <h2 class="title">Calendar and scheduling</h2>
-  <p class="lead">Plan a post and pick when it goes out. Telegram posts, and LinkedIn posts once you connect your account, go out by themselves. For every other platform, tap <b>Post now</b> on a post: your text is copied and the app opens so you can finish and post.</p>
+  <p class="lead">Plan a post and pick when it goes out. Telegram posts, and LinkedIn posts once you connect your account (with up to 4 photos or one MP4 video), go out by themselves. For every other platform, tap <b>Post now</b> on a post: your text is copied and the app opens so you can finish and post.</p>
   <form class="form" id="post-form">
     <label for="p-title">Post idea</label><input id="p-title" required maxlength="120" placeholder="Sim Wear drop teaser">
     <label for="p-plat">Platform</label>
@@ -9,6 +9,7 @@
     <label>Photos or videos (optional)</label>
         <div class="p-media" id="p-media"></div>
         <button class="linkbtn" type="button" id="p-attach">+ Attach from my library</button>
+        <p class="note p-warn" id="p-media-warn" role="status" hidden></p>
         <p class="note" style="margin-top:.4rem">Up to 4 files from your Media library. On your phone, Post now shares them straight to an app.</p>
         <button class="btn" type="submit" id="p-submit">Schedule post</button> <button class="linkbtn" type="button" id="p-cancel" hidden>Cancel edit</button>
     <p class="note" id="p-status" role="status"></p>
